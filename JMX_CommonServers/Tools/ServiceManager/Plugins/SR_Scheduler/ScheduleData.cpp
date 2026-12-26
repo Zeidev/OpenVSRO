@@ -365,12 +365,12 @@ LRESULT Schedule_OnListCustomDraw(HWND hDlg, NMLVCUSTOMDRAW* pDraw)
     DWORD dwStage = pDraw->nmcd.dwDrawStage;
     if (dwStage == CDDS_PREPAINT || dwStage == CDDS_ITEMPREPAINT)
     {
-        SetWindowLongA(hDlg, DWL_MSGRESULT, CDRF_NOTIFYSUBITEMDRAW);
+        SetWindowLongPtrA(hDlg, DWLP_MSGRESULT, CDRF_NOTIFYSUBITEMDRAW);
         return CDRF_NOTIFYSUBITEMDRAW;
     }
     if (dwStage != (CDDS_ITEMPREPAINT | CDDS_SUBITEM))
     {
-        SetWindowLongA(hDlg, DWL_MSGRESULT, CDRF_DODEFAULT);
+        SetWindowLongPtrA(hDlg, DWLP_MSGRESULT, CDRF_DODEFAULT);
         return 0;
     }
 
@@ -398,6 +398,6 @@ LRESULT Schedule_OnListCustomDraw(HWND hDlg, NMLVCUSTOMDRAW* pDraw)
     else
         Gdi_TextOutColoredf(pDraw->nmcd.hdc, rc.left + 5, rc.top, 0, "^%d%s",
                             (int)item.lParam >> 24, szText);
-    SetWindowLongA(hDlg, DWL_MSGRESULT, CDRF_SKIPDEFAULT);
+    SetWindowLongPtrA(hDlg, DWLP_MSGRESULT, CDRF_SKIPDEFAULT);
     return CDRF_SKIPDEFAULT;
 }

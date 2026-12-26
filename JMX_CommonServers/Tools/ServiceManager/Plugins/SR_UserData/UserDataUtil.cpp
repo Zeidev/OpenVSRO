@@ -301,6 +301,6 @@ LRESULT UserDataItemNotification(ServerFramework::CWin32Dialog& page, HWND list,
         break;
     }
     }
-    SetWindowLongA(page.m_hWnd, DWL_MSGRESULT, result);
+    SetWindowLongPtrA(page.m_hWnd, DWLP_MSGRESULT, result);
     return result;
 }

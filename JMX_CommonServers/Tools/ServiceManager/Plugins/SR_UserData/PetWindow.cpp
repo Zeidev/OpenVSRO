@@ -112,12 +112,12 @@ LRESULT CPetWindow::OnNotify(WPARAM wParam, LPARAM lParam)
         if (pDraw->nmcd.dwDrawStage == CDDS_PREPAINT ||
             pDraw->nmcd.dwDrawStage == CDDS_ITEMPREPAINT)
         {
-            SetWindowLongA(m_hWnd, DWL_MSGRESULT, CDRF_NOTIFYSUBITEMDRAW);
+            SetWindowLongPtrA(m_hWnd, DWLP_MSGRESULT, CDRF_NOTIFYSUBITEMDRAW);
             return CDRF_NOTIFYSUBITEMDRAW;
         }
         if (pDraw->nmcd.dwDrawStage != (CDDS_SUBITEM | CDDS_ITEMPREPAINT))
         {
-            SetWindowLongA(m_hWnd, DWL_MSGRESULT, CDRF_DODEFAULT);
+            SetWindowLongPtrA(m_hWnd, DWLP_MSGRESULT, CDRF_DODEFAULT);
             return 0;
         }
 
@@ -161,7 +161,7 @@ LRESULT CPetWindow::OnNotify(WPARAM wParam, LPARAM lParam)
                 pszFormat = "^2%s";
         }
         Gdi_TextOutColoredf(pDraw->nmcd.hdc, rc.left + 5, rc.top, 0, pszFormat, szText);
-        SetWindowLongA(m_hWnd, DWL_MSGRESULT, CDRF_SKIPDEFAULT);
+        SetWindowLongPtrA(m_hWnd, DWLP_MSGRESULT, CDRF_SKIPDEFAULT);
         return CDRF_SKIPDEFAULT;
     }
     return 0;

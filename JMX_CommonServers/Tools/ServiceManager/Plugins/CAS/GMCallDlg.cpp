@@ -56,8 +56,8 @@ bool CGMCallDlg::Create()
 {
     if (!CWin32Dialog::Create(m_hDlgInstance, IDD_GMCALL, (CWindowBase*)NULL))
         return false;
-    g_pfnPrevEditProc = (WNDPROC)SetWindowLongA(GetItem(IDC_GC_MESSAGE), GWL_WNDPROC,
-                                                (LONG)ChatEditProc);
+    g_pfnPrevEditProc = (WNDPROC)SetWindowLongPtrA(GetItem(IDC_GC_MESSAGE), GWLP_WNDPROC,
+                                                   (LONG_PTR)ChatEditProc);
     InsertMsgHandler(WM_CLOSE, &CGMCallDlg::OnClose);
     InsertMsgHandler(CAS_WM_GMCALL_SEND, &CGMCallDlg::OnSend);
     InsertCommandHandler(IDC_GC_SEND, &CGMCallDlg::OnSend);

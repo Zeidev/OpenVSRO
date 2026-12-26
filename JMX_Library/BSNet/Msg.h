@@ -212,6 +212,13 @@ public:
 
     CMsg& operator<<(const char* psz);
     CMsg& operator<<(const wchar_t* psz);
+#if _MSC_VER >= 1900
+    // A character array goes out as a string, as with VC++ 2005. A compiler that follows the
+    // standard (/permissive-) prefers the template above for an array that is not const, which
+    // would send the raw array.
+    template <size_t N> CMsg& operator<<(char (&sz)[N])     { return *this << (const char*)sz; }
+    template <size_t N> CMsg& operator<<(wchar_t (&sz)[N])  { return *this << (const wchar_t*)sz; }
+#endif
     CMsg& operator<<(const std::string& s);
     CMsg& operator>>(std::string& s);
     CMsg& operator>>(std::wstring& s);

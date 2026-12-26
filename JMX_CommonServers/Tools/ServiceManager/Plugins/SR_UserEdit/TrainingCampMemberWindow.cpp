@@ -209,17 +209,17 @@ LRESULT CTrainingCampMemberWindow::OnNotify(WPARAM wParam, LPARAM lParam)
     const DWORD stage = draw->nmcd.dwDrawStage;
     if (stage == CDDS_PREPAINT)
     {
-        SetWindowLongA(m_hWnd, DWL_MSGRESULT, CDRF_NOTIFYSUBITEMDRAW);
+        SetWindowLongPtrA(m_hWnd, DWLP_MSGRESULT, CDRF_NOTIFYSUBITEMDRAW);
         return CDRF_NOTIFYSUBITEMDRAW;
     }
     if (stage == CDDS_ITEMPREPAINT)
     {
-        SetWindowLongA(m_hWnd, DWL_MSGRESULT, CDRF_NOTIFYSUBITEMDRAW);
+        SetWindowLongPtrA(m_hWnd, DWLP_MSGRESULT, CDRF_NOTIFYSUBITEMDRAW);
         return CDRF_NOTIFYSUBITEMDRAW;
     }
     if (stage != (CDDS_ITEMPREPAINT | CDDS_SUBITEM))
     {
-        SetWindowLongA(m_hWnd, DWL_MSGRESULT, CDRF_DODEFAULT);
+        SetWindowLongPtrA(m_hWnd, DWLP_MSGRESULT, CDRF_DODEFAULT);
         return 0;
     }
 
@@ -251,7 +251,7 @@ LRESULT CTrainingCampMemberWindow::OnNotify(WPARAM wParam, LPARAM lParam)
     else
         Gdi_TextOutColoredf(draw->nmcd.hdc, cell.left + 5, cell.top, 0, "^%d%s",
                             static_cast<int>(item.lParam) >> 24, text);
-    SetWindowLongA(m_hWnd, DWL_MSGRESULT, CDRF_SKIPDEFAULT);
+    SetWindowLongPtrA(m_hWnd, DWLP_MSGRESULT, CDRF_SKIPDEFAULT);
     return CDRF_SKIPDEFAULT;
 }
 

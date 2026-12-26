@@ -10,6 +10,14 @@ that the object writes into or reads from a message, a byte stream or a referenc
 (JMX_Library\BSLib\WireCheck.h). Per object, both builds must hold the same types with the same
 sizes: a DWORD that became a DWORD_PTR is another type, a struct with a pointer has another size,
 and a pointer itself is refused in both. Exit code 1 with a list when something differs.
+
+The same comparison between compilers shows a call that takes another overload (a character array
+sent raw instead of as a string is the type char[N] in one build only):
+
+    build.cmd WIRE_CHECK=1 TOOLSET=vc80 servers gameserver
+    python tools\check_packets.py build\vc80\wire\obj build\wire\obj
+
+Here the objects that only one build has are not counted.
 """
 
 import os
@@ -48,7 +56,9 @@ def wire_types(path):
     with open(path, 'rb') as f:
         data = f.read()
     # A type local to a function carries the function's signature, which has pointers: cut it.
-    return {re.sub(r'(@\?\w+@?\?\?.*?@@).*(?=\$0)', r'\1', m.group(1).decode('latin-1'))
+    # An unnamed namespace has a hash that every build makes anew.
+    return {re.sub(r'\?A0x[0-9a-f]{8}', '?A',
+                   re.sub(r'(@\?\w+@?\?\?.*?@@).*(?=\$0)', r'\1', m.group(1).decode('latin-1')))
             for m in map(MARK.match, symbols(data)) if m}
 
 
@@ -95,15 +105,17 @@ def main():
         sys.exit(__doc__)
     x86, x64 = objects(roots[0]), objects(roots[1])
     errors = []
-    for name in sorted(set(x86) ^ set(x64)):
+    compilers = 'vc80' in roots[0] + roots[1]
+    for name in () if compilers else sorted(set(x86) ^ set(x64)):
         errors.append('%s: only in %s' % (name, roots[0] if name in x86 else roots[1]))
     total, types = 0, set()
+    left, right = ('first', 'second') if compilers else ('x86', 'x64')
     for name in sorted(set(x86) & set(x64)):
         a, b = x86[name], x64[name]
         total += len(a)
         types |= a
-        errors += ['%s: x86 only: %s' % (name, readable(t)) for t in sorted(a - b)]
-        errors += ['%s: x64 only: %s' % (name, readable(t)) for t in sorted(b - a)]
+        errors += ['%s: %s only: %s' % (name, left, readable(t)) for t in sorted(a - b)]
+        errors += ['%s: %s only: %s' % (name, right, readable(t)) for t in sorted(b - a)]
         errors += ['%s: a pointer in a packet: %s' % (name, readable(t))
                    for t in sorted(a & b) if t.startswith('P')]
     if not total:

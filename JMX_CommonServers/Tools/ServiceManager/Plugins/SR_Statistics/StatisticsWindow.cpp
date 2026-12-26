@@ -313,7 +313,7 @@ LRESULT CStatisticsWindow::OnCustomDraw(WPARAM wParam, LPARAM lParam)
                                 (int)item.lParam >> 24, szText);
         nResult = CDRF_SKIPDEFAULT;
     }
-    SetWindowLongA(m_hWnd, DWL_MSGRESULT, nResult);
+    SetWindowLongPtrA(m_hWnd, DWLP_MSGRESULT, nResult);
     return nResult;
 }
 

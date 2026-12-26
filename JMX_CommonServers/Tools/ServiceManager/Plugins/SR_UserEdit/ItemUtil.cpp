@@ -346,6 +346,6 @@ LRESULT UserEditItemList::Draw(HWND dialog, LPARAM data) const
         break;
     }
     }
-    SetWindowLongA(dialog, DWL_MSGRESULT, result);
+    SetWindowLongPtrA(dialog, DWLP_MSGRESULT, result);
     return result;
 }

@@ -733,6 +733,7 @@ def describe(b, o):
         b.command(res, [src + '\\' + rc, src + '\\resource.h'],
                   'rc /i%s /fo%s %s\\%s' % (src, res, src, rc), 'RC')
     MSGEXC = ['/DBSNET_MSG_EXCEPTIONS']
+    # (An x64 build is no copy of the originals, so it leaves out what nothing calls.)
     CNETENGINE = '/INCLUDE:??0CNetEngine@@QAE@XZ'
     CREGISTRY = '/INCLUDE:??0CRegistry@@QAE@XZ'
     POPUPMENU = '/INCLUDE:??0CWin32Control_PopupMenu@ServerFramework@@QAE@XZ'
@@ -743,7 +744,7 @@ def describe(b, o):
     SMC_OBJ = OBJ + '\\SMC'
     cc = b.compiler(CFLAGS, SMC_OBJ, {SMC_T + '\\SMC': '', SMC_T + '\\Framework': ''})
     smc_rc(SMC_OBJ + '\\SMC.res', SMC_T + '\\SMC', 'SMC.rc')
-    b.link(BIN + '\\smc.exe', LDFLAGS + [CREGISTRY],
+    b.link(BIN + '\\smc.exe', LDFLAGS + ([] if x64 else [CREGISTRY]),
            cc([SMC_T + '\\SMC\\WinMain.cpp']) + cc(SMC) + [SMC_OBJ + '\\SMC.res'] + LIBS +
            ['kernel32.lib', 'user32.lib', 'advapi32.lib', 'comctl32.lib', 'ws2_32.lib',
             'winmm.lib', 'iphlpapi.lib', 'gdi32.lib', 'ole32.lib'], manifest=1)
@@ -753,11 +754,12 @@ def describe(b, o):
     CG_SRC, CG_OBJ = SMC_T + '\\CommonGuiControl', OBJ + '\\CommonGuiControl'
     cc = b.compiler(CFLAGS, CG_OBJ, {CG_SRC: ''})
     smc_rc(CG_OBJ + '\\CommonGuiControl.res', CG_SRC, 'CommonGuiControl.rc')
+    CG_DEF = CG_SRC + ('\\CommonGuiControl.x64.def' if x64 else '\\CommonGuiControl.def')
     b.link(BIN + '\\CommonGuiControl.dll',
-           LDFLAGS_ICF + ['/DLL', '/BASE:0x10000000', '/DEF:%s\\CommonGuiControl.def' % CG_SRC],
+           LDFLAGS_ICF + ['/DLL', '/BASE:0x10000000', '/DEF:' + CG_DEF],
            cc([CG_SRC + '\\AlarmWindow.cpp']) + [CG_OBJ + '\\CommonGuiControl.res'] + LIBS +
            ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'winmm.lib'], manifest=2,
-           deps=[CG_SRC + '\\CommonGuiControl.def'])
+           deps=[CG_DEF])
     b.alias('smc_commongui', BIN + '\\CommonGuiControl.dll')
 
     # SR_UserEdit's BSNet: the base library sources with the 42-slot IBSNet.
@@ -826,6 +828,8 @@ def describe(b, o):
         if rc:
             res = [pobj + '\\' + name + '.res']
             smc_rc(res[0], src, name + '.rc')
+        if x64:
+            extra = [e for e in extra if not e.startswith('/INCLUDE:')]
         dll = BIN + '\\SMPlugins\\' + name + '.dll'
         b.link(dll, DLLFLAGS + ['/DLL'] + extra, cc(sources) + res + libs + syslibs,
                manifest=manifest)
