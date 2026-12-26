@@ -26,7 +26,7 @@ static int SoundParam(const SoundMeshView* pMesh)
 // The 3D-sound manager reached through context -> device(+0xF8) -> manager(+0x14); slot 0 primes a track.
 struct SoundManagerVtbl
 {
-    int (__thiscall* PrepareTrack)(void* self, int a, int pDesc, int b);   // slot 0
+    int (__thiscall* PrepareTrack)(void* self, int a, INT_PTR pDesc, int b);   // slot 0
 };
 struct SoundManager { SoundManagerVtbl* vtbl; };
 
@@ -59,7 +59,7 @@ CRTModSound::CRTModSound()
 CRTModSound::~CRTModSound() {}
 
 // 0xC83FC0 (vslot 1)
-int CRTModSound::Initialize(int param0C, int context08, int param10, int param04, int param14)
+int CRTModSound::Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14)
 {
     if (!CRTMod::Initialize(param0C, context08, param10, param04, param14))
         return 0;
@@ -141,10 +141,10 @@ int CRTModSound::Reserved08(int index)
     SoundManager* pMgr = reinterpret_cast<SoundManager*>(pCtx->m_pMixer->m_pEventSink);
     SndTrack* pTrack = m_pSndSet->Tracks[index];          // _SECURE_SCL range-checked
 
-    int result = reinterpret_cast<int>(&*m_pSndSet->Tracks.begin());
+    int result = (int)reinterpret_cast<INT_PTR>(&*m_pSndSet->Tracks.begin());
     if (pMgr)
     {
-        result = pMgr->vtbl->PrepareTrack(pMgr, 0, reinterpret_cast<int>(&pTrack->m_name), 0);
+        result = pMgr->vtbl->PrepareTrack(pMgr, 0, reinterpret_cast<INT_PTR>(&pTrack->m_name), 0);
         if (pTrack->m_pSound)
         {
             const SoundMeshView* pMesh = reinterpret_cast<const SoundMeshView*>(m_field04);

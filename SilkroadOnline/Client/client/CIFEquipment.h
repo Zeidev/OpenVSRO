@@ -88,7 +88,7 @@ public:
     // slot 28 (0x6AD180): pSource was dropped on the panel. An inventory item is equipped in the slot
     // its kind belongs to (the job suit, an avatar piece, the weapon / shield / armor / accessory
     // slot); anything else gets its alpha back. Always handled.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // --- new slot ---
     // slot 49 (0x6AB820): 1.
     virtual char OnCreateComplete();

@@ -56,7 +56,7 @@ int CharacterVisualChange::CObjAvartar::BuildVisualOutput(const CCObjCharacter* 
             return 0;
     }
 
-    pOut->nField10 = reinterpret_cast<int>(pItem);
+    pOut->nField10 = reinterpret_cast<INT_PTR>(pItem);
     pOut->strVisual.assign(*pName, 0, LString::npos);
     pOut->dwID     = m_dwID;   // byFlag stays 0, nField08 stays -1, nField04 stays 0
     return 1;

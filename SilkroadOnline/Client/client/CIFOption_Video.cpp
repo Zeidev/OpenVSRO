@@ -239,7 +239,7 @@ char CIFOption_Video::OnCreate(int nParam)
                 continue;
             ++nModeRows;
             m_pResolutionCombo->AppendItem(szText);
-            m_resolutionList.AddItem(-1, LWString(szText), reinterpret_cast<DWORD>(pMode), 0);
+            m_resolutionList.AddItem(-1, LWString(szText), reinterpret_cast<DWORD_PTR>(pMode), 0);
             if ( pMode->Width == DEFAULT_MODE_WIDTH && pMode->Height == DEFAULT_MODE_HEIGHT )
                 m_nDefaultResolution = m_resolutionList.GetContentExtent() - 1;
         }
@@ -384,7 +384,7 @@ void CIFOption_Video::ApplySettings()
     {
         // (The original walks m_listDisplayModes to the row first; a row past the list applies nothing.)
         m_nAppliedResolution = nModeRow;
-        DWORD dwModeData = 0;
+        DWORD_PTR dwModeData = 0;
         m_resolutionList.GetItemData(nModeRow, &dwModeData);
         D3DDISPLAYMODE* pMode = reinterpret_cast<D3DDISPLAYMODE*>(dwModeData);
         pMode->RefreshRate = 0;
@@ -412,7 +412,7 @@ void CIFOption_Video::SelectVideoProfile(BYTE byProfile)
     // The rows go into the shown profile first.
     if ( GetRowSelection(OPTION_ROW_PRESET) == SDisplayConfig::PRESET_CUSTOM )
         StoreRows(&ShownConfig().custom);
-    DWORD dwModeData = 0;
+    DWORD_PTR dwModeData = 0;
     if ( !m_resolutionList.GetItemData(m_pResolutionCombo->GetSelection(), &dwModeData)
          && !BSAssertDialog(ASSERT_LINE_MODE, s_szSourceFile, "NULL") )
         __debugbreak();
@@ -468,7 +468,7 @@ void CIFOption_Video::LoadSettings()
 
     // As in SelectVideoProfile (the original's first compare may read an uninitialised pointer when
     // there is no row).
-    DWORD dwModeData = 0;
+    DWORD_PTR dwModeData = 0;
     int nRow = 0;
     for ( LList<D3DDISPLAYMODE*>::Type::iterator it = m_listDisplayModes.begin(); it != m_listDisplayModes.end();
           ++it, ++nRow )

@@ -231,7 +231,7 @@ public:
     unsigned char   m_by1B9;               // +0x1B9 (ctor 0; read by derived windows)
     unsigned char   m_pad1BA[2];           // +0x1BA
     CInterfaceResource m_resource;         // +0x1BC layout record (child windows by control id)
-    DWORD           m_dw1EC;               // +0x1EC (ctor 0; read by derived windows)
+    DWORD_PTR           m_dw1EC;               // +0x1EC (ctor 0; read by derived windows)
     BOOL            m_bConsumeMouse;       // +0x1F0 mouse messages count as handled (ctor 1)
     DWORD           m_dwBackColor;         // +0x1F4 back colour quad drawn before the text board (0 = none)
     DWORD           m_dwFrontColor;        // +0x1F8 front colour quad drawn after it (0 = none)

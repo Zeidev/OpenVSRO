@@ -604,7 +604,7 @@ int CPSTitle::ReturnZeroForArgument(void* pArg)
                 pBox->SwitchBoxType(CIFMessageBox::LAYOUT_INFORMATION);
                 // The alternate button runs the "default" parameter: the home-page opener.
                 CIFMessageBox::PFN_ACTION pfnOpenHomePage = &CPSTitle::OpenUrlInBrowser;
-                pBox->SetupMessageBox(CIFMessageBox::MSGBOX_NO_ACCOUNT, (DWORD)pfnOpenHomePage);
+                pBox->SetupMessageBox(CIFMessageBox::MSGBOX_NO_ACCOUNT, (DWORD_PTR)pfnOpenHomePage);
                 break;
             }
             case ACCOUNT_FREE_USER_BLOCKED:
@@ -1102,7 +1102,7 @@ void CPSTitle::LayoutLoginControls()
 void CPSTitle::SelectServerByName(const wchar_t* pszName)
 {
     CIFOListCtrl* pList = static_cast<CIFOListCtrl*>(FindControl(CONTROL_SERVER_LIST));
-    DWORD nOperating = 0;
+    DWORD_PTR nOperating = 0;
     int nRow = pList->FindRowByText(COLUMN_NAME, pszName);
     pList->GetCellData(nRow, COLUMN_STATUS, &nOperating);
     if ( nOperating )

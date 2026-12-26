@@ -139,7 +139,7 @@ public:
     virtual char DispatchInputTree(MSG* pMsg);
 
     // CAnimationCallback slot 0 (0x8548A0): 0.
-    virtual int OnAnimationEvent(int nParam1, int nParam2, int nParam3);
+    virtual int OnAnimationEvent(int nParam1, INT_PTR nParam2, int nParam3);
 
 public:
 #ifdef CLIENT_CHARSELECT_DOUBLE_CLICK

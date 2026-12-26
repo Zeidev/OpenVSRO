@@ -175,7 +175,7 @@ char CIFTextBox::StoreAndAppendLine(const SIFTextBoxLine& line)
 }
 
 // 0x64F8A0
-char CIFTextBox::AddTextW(const LWString& strText, DWORD dwData, DWORD dwColor, DWORD dwHoverColor,
+char CIFTextBox::AddTextW(const LWString& strText, DWORD_PTR dwData, DWORD dwColor, DWORD dwHoverColor,
                           DWORD dwSelectedColor, DWORD dw30, DWORD dwMaskValue)
 {
     SIFTextBoxLine line;

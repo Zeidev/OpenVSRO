@@ -46,11 +46,11 @@ public:
     // the hidden item slot; hover leave hides both bubbles; then CIFWnd's handling.
     virtual void OnWndMessage(const MSG* pMsg);
     // slot 25 (0x688510): a slot without an icon cannot be dragged; else the parent decides.
-    virtual char OnDragBegin(int nParam);
+    virtual char OnDragBegin(INT_PTR nParam);
     // slot 26 (0x687F60): forwarded to the parent with this slot.
-    virtual void OnDragEnd(int nParam);
+    virtual void OnDragEnd(INT_PTR nParam);
     // slot 28 (0x687F30): forwarded to the parent with this slot and one more depth.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 29 (0x68A6C0, the right button release): Ctrl + click buys the package into the inventory
     // (or, for a specialty good, into the trade pet). 0 without a package, else 1.
     virtual int StubReturnZero29(int arg1, int arg2, int arg3);

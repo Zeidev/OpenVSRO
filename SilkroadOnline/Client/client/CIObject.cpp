@@ -177,7 +177,7 @@ void CIObject::OnRegionShift(const D3DXVECTOR3* pOffset)
 }
 
 // 0x4DF110 (slot 15)
-void CIObject::OnTransformChanged(int /*nKind*/, int /*nParam*/)
+void CIObject::OnTransformChanged(int /*nKind*/, INT_PTR /*nParam*/)
 {
 }
 

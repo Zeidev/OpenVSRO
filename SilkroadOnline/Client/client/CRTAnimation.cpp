@@ -53,7 +53,7 @@ DWORD CRTAnimation::GetStatus()
 }
 
 // 0xC72FE0 (slot 4)
-int CRTAnimation::InitializeUnbound(DWORD field04, DWORD bindingKey, CPrimAnimation* resource)
+int CRTAnimation::InitializeUnbound(DWORD_PTR field04, DWORD bindingKey, CPrimAnimation* resource)
 {
     m_field04 = field04;
     m_resource = resource;
@@ -67,7 +67,7 @@ int CRTAnimation::InitializeUnbound(DWORD field04, DWORD bindingKey, CPrimAnimat
 }
 
 // 0xC74F10 (slot 0)
-int CRTAnimation::InitializeBound(DWORD field04, DWORD bindingKey, SAniTypeEntry* binding,
+int CRTAnimation::InitializeBound(DWORD_PTR field04, DWORD bindingKey, SAniTypeEntry* binding,
                                   CRTModSet* modSet, const LString& name, int bindingId)
 {
     m_field04 = field04;

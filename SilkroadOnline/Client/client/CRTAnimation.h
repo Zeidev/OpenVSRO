@@ -77,20 +77,20 @@ public:
     ~CRTAnimation();                                    // 0xC75AC0 (NON-virtual, per vtable analysis)
 
     // slot 0 (0xC74F10): bind to a resolved binding/target-set, copy the name, then BindTargets.
-    virtual int InitializeBound(DWORD field04, DWORD bindingKey, SAniTypeEntry* binding,
+    virtual int InitializeBound(DWORD_PTR field04, DWORD bindingKey, SAniTypeEntry* binding,
                                 CRTModSet* modSet, const LString& name, int bindingId);
 
     // slot 1 (0xC74170): reset playback scalars; if a modifier set is bound, slot 10 then slot 7 on each modifier.
     virtual void Reset();
 
     // slot 2: abstract per-frame advance (__purecall in this root; derived classes supply the body).
-    virtual int Update(int delta, float* output, DWORD context) = 0;
+    virtual int Update(int delta, float* output, DWORD_PTR context) = 0;
 
     // slot 3 (0xC75BB0): return the status/cursor word.
     virtual DWORD GetStatus();
 
     // slot 4 (0xC72FE0): bind to a resource without a target set.
-    virtual int InitializeUnbound(DWORD field04, DWORD bindingKey, CPrimAnimation* resource);
+    virtual int InitializeUnbound(DWORD_PTR field04, DWORD bindingKey, CPrimAnimation* resource);
 
     // 0xC741F0 (non-virtual): hand &m_registeredTargets to every modifier of the set (slot 9), then set
     // m_hasRegisteredTargets when the registry became non-empty.
@@ -126,13 +126,13 @@ public:
 
 public:
     // vptr occupies +0x00.
-    DWORD                        m_field04;               // +0x04  first initialization argument
+    DWORD_PTR                        m_field04;               // +0x04  first initialization argument
     CPrimAnimation*              m_resource;              // +0x08  borrowed: the played animation (binding->pAnimation when bound)
     int                          m_animationKind;         // +0x0C  ctor -1; derived resets write 0/1
     DWORD                        m_state;                 // +0x10  Reset writes 3
     int                          m_field14;               // +0x14  Reset writes -1
     CRTAnimationSocketBindings   m_socketBindings;        // +0x18  owned (base +0x18, first/last/end)
-    DWORD                        m_bindingKey;            // +0x28  second initialization argument
+    DWORD_PTR                        m_bindingKey;            // +0x28  second initialization argument
     DWORD                        m_status;                // +0x2C  GetStatus returns this; Reset 0
     float                        m_fractionalTime;        // +0x30  Reset 0
     float                        m_playbackRate;          // +0x34  Reset 1

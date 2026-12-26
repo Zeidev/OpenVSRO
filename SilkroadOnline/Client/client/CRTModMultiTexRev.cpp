@@ -46,7 +46,7 @@ CRTModMultiTexRev::~CRTModMultiTexRev()
 }
 
 // 0xC83290 (vslot 1)
-int CRTModMultiTexRev::Initialize(int param0C, int context08, int param10, int param04, int param14)
+int CRTModMultiTexRev::Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14)
 {
     int result = CRTMod::Initialize(param0C, context08, param10, param04, param14);
     if (!result)
@@ -78,7 +78,7 @@ int CRTModMultiTexRev::AcquireResource()
 }
 
 // 0xC83160 (vslot 4)
-int CRTModMultiTexRev::Reserved04(int id, int /*param2*/, int* pStateFlags)
+int CRTModMultiTexRev::Reserved04(int id, INT_PTR /*param2*/, int* pStateFlags)
 {
     if ((*pStateFlags & 0x40000) == 0 && MeetsContextThreshold())
     {
@@ -100,7 +100,7 @@ int CRTModMultiTexRev::Reserved04(int id, int /*param2*/, int* pStateFlags)
 // 0xC83020 (vslot 5)
 int CRTModMultiTexRev::Reserved05(int id, int* pStateFlags)
 {
-    int result = reinterpret_cast<int>(pStateFlags);
+    int result = (int)reinterpret_cast<INT_PTR>(pStateFlags);
     if ((*pStateFlags & 0x40000) == 0 && MeetsContextThreshold())
     {
         const MultiTexRevMeshView* mesh = reinterpret_cast<const MultiTexRevMeshView*>(m_field04);

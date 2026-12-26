@@ -156,7 +156,7 @@ public:
     BYTE                    m_byLocale;         // +0
     String                  m_strClientName;    // +4
     DWORD                   m_dwVersion;        // +20
-    DWORD                   m_dwTaskParam;      // +24  not initialised; the dialog window
+    DWORD_PTR                   m_dwTaskParam;      // +24  not initialised; the dialog window
     DWORD                   m_dwStartMode;      // +28  not initialised; login needs 2 or 3
     DWORD                   m_dwServerType;     // +2C  not initialised; CLIENT_SERVER_*
     DWORD                   m_dwSessionID;      // +30

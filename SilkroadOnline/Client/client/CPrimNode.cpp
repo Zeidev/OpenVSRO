@@ -35,7 +35,7 @@ CPrimNode::~CPrimNode()
 // slot 1 (0xBFA240)
 int CPrimNode::Load(void* /*pArchive*/, void* pOwner)
 {
-    m_field08 = reinterpret_cast<int>(pOwner);   // base +0x08 = the owning CPrimBranch
+    m_field08 = reinterpret_cast<INT_PTR>(pOwner);   // base +0x08 = the owning CPrimBranch
 
     // quirk: the original does not null-check the pose allocation before writing the three matrices.
     m_pPose = static_cast<D3DXMATRIX*>(g_poseMatrixPool192_1113A70.Alloc());

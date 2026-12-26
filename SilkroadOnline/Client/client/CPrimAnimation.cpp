@@ -72,7 +72,7 @@ CPrimAnimation::~CPrimAnimation()
 // ------------------------------------------------------------------------------------------------
 
 // 0xBFF080
-int CPrimAnimation::OnQueryName(void* pNamePath, int nContext)
+int CPrimAnimation::OnQueryName(void* pNamePath, INT_PTR nContext)
 {
     // Base stores the path into CPrim::m_name; we additionally keep a local copy and reset the load flag.
     if (!CPrim::OnQueryName(pNamePath, nContext))

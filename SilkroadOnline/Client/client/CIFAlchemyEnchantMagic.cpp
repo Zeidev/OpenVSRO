@@ -287,7 +287,7 @@ void CIFAlchemyEnchantMagic::BeginEnchant()
 }
 
 // slot 28 (0x723470)
-char CIFAlchemyEnchantMagic::DefaultReject(CGWnd* pSourceWnd, int /*nArg2*/, int /*nDepth*/)
+char CIFAlchemyEnchantMagic::DefaultReject(CGWnd* pSourceWnd, INT_PTR /*nArg2*/, int /*nDepth*/)
 {
     CIFSlotWithHelp* pSource = static_cast<CIFSlotWithHelp*>(pSourceWnd);
     CIFInventory* pInventory = Inventory();

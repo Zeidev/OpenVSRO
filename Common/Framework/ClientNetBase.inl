@@ -16,7 +16,7 @@
 #include "Common/Framework/ClientProcessBase.h"
 
 template <class TData, class TShared>
-BYTE CClientNetBase<TData, TShared>::Start(DWORD dwStartMode, DWORD dwTaskParam, BYTE byLocale,
+BYTE CClientNetBase<TData, TShared>::Start(DWORD dwStartMode, DWORD_PTR dwTaskParam, BYTE byLocale,
                                            const char* pszClientName, DWORD dwVersion,
                                            const GatewayAddrMap* pGateways, BYTE* pbyGatewayID,
                                            WORD wPort, const char* pszClientPath, DWORD,

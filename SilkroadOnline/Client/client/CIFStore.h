@@ -75,7 +75,7 @@ public:
     // slot 28 (0x6D1400): pSource was dropped on the store: an inventory item is sold, a trade pet's
     // goods go to the specialty deal, the rest is refused with a message; a pet summon item (slot kind
     // 39) sells the summoned pet. Always handled.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x6D1E70

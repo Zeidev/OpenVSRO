@@ -91,7 +91,7 @@ public:
     // 0x80E260: the text of the cell (nRow, nColumn) into *pOut.
     void  GetCellText(int nRow, int nColumn, LWString* pOut);
     // 0x80E2C0: the value of the cell (nRow, nColumn) into *pOut.
-    void  GetCellData(int nRow, int nColumn, DWORD* pOut);
+    void  GetCellData(int nRow, int nColumn, DWORD_PTR* pOut);
     // 0x80E640: the first row whose text in column nColumn is pszText, -1 when none (0 for a bad
     // column).
     int   FindRowByText(int nColumn, const wchar_t* pszText);

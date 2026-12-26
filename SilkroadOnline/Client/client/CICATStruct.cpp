@@ -258,8 +258,8 @@ int CICATStruct::SetEffectStage(int nStage, int bForce)
         if (it->nTransition != SStructureStageEffect::TRANSITION_ANY && it->nTransition != nTransition)
             continue;
         // ICompoundObj slot 51 takes its object arguments as integers.
-        pModel->ConfigurePaletteModifier(kPaletteChannel, reinterpret_cast<int>(&it->strEffectName),
-                                         reinterpret_cast<int>(&strNone), reinterpret_cast<int>(it->afParam00),
+        pModel->ConfigurePaletteModifier(kPaletteChannel, reinterpret_cast<INT_PTR>(&it->strEffectName),
+                                         reinterpret_cast<INT_PTR>(&strNone), reinterpret_cast<INT_PTR>(it->afParam00),
                                          (int)it->dwParam2C, 1.0f, (int)it->dwParam28);
     }
     m_nEffectStage = nStage;
@@ -324,7 +324,7 @@ void CICATStruct::OnTimer(DWORD dwTimerId)
 }
 
 // 0x52F3A0 (slot 15)
-void CICATStruct::OnTransformChanged(int nKind, int /*nParam*/)
+void CICATStruct::OnTransformChanged(int nKind, INT_PTR /*nParam*/)
 {
     if (nKind != TRANSFORM_STATUS)
         return;

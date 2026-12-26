@@ -47,7 +47,7 @@ public:
 
     // 0x9D3E70 (slot 15): with kind TRANSFORM_STATUS, draw the marker icon left of the name label;
     // then CICharactor's handler.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x9D3C90 (slot 19): remove the monster: OnTransformChanged(REMOVED), UnregisterGid, then a
     // CIDecoDisappear fade-out of the model and of its ride (1.5 s; 0 s for a substituted monster),
     // or, with bImmediate or no model, the entity manager's deferred removal.
@@ -62,7 +62,7 @@ public:
     // 0x9D3020 (slot 42, `retn 4`): false.
     virtual bool CanAttack(int nUnused);
     // 0x534B50 (slot 51): m_dwEventData.
-    virtual int HandleEvent();
+    virtual INT_PTR HandleEvent();
 
     // --- new slot ---
     // 0x9D3160 (slot 55): false when the local character's job (GetObjectKind 1 / 2 / 3) is the side

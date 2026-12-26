@@ -313,7 +313,7 @@ void CIFCOSInventory::StopSellAll()
     if ( m_dwSimpleMsgBoxId )
     {
         CIFMessageBox* pBox = static_cast<CIFMessageBox*>(g_pCGInterface->GetSimpleMsgBox(m_dwSimpleMsgBoxId));
-        const DWORD dwType = pBox->GetParam(s_szMsgType);
+        const DWORD dwType = (DWORD)pBox->GetParam(s_szMsgType);
         if ( dwType == MSG_TYPE_SELL_ALL_QUESTION || dwType == MSG_TYPE_SELL_ALL_PROGRESS )
         {
             g_pCGInterface->CloseSimpleMsgBox(m_dwSimpleMsgBoxId);
@@ -328,9 +328,9 @@ int CIFCOSInventory::OnQuantityBoxResult(CIFMessageBox* /*pBox*/, int nResult)
     if ( !m_pQuantityDialog )
         return 0;
 
-    const int nTab   = m_pQuantityDialog->GetParam("DraggedTab");
-    const int nPage  = m_pQuantityDialog->GetParam("DraggedPage");
-    const int nIndex = m_pQuantityDialog->GetParam("DraggedItemIndex");
+    const int nTab   = (int)m_pQuantityDialog->GetParam("DraggedTab");
+    const int nPage  = (int)m_pQuantityDialog->GetParam("DraggedPage");
+    const int nIndex = (int)m_pQuantityDialog->GetParam("DraggedItemIndex");
 
     if ( m_pQuantityDialog->m_byLayout == QUANTITY_LAYOUT )   // 0x63B5D0
     {
@@ -519,7 +519,7 @@ int CIFCOSInventory::OnSimpleMsgBoxResult(DWORD wParam, int nResult)
         __debugbreak();
 
     CIFMessageBox* pBox = static_cast<CIFMessageBox*>(g_pCGInterface->GetSimpleMsgBox(wParam));
-    const DWORD dwType = pBox->GetParam(s_szMsgType);
+    const DWORD dwType = (DWORD)pBox->GetParam(s_szMsgType);
     bool bStarted = false;
     if ( dwType == MSG_TYPE_SELL_ALL_QUESTION )
     {
@@ -550,7 +550,7 @@ int CIFCOSInventory::OnSimpleMsgBoxResult(DWORD wParam, int nResult)
 }
 
 // slot 28 (0x7A7780): arg2 is the slot the item was dropped on.
-char CIFCOSInventory::DefaultReject(CGWnd* pSource, int arg2, int /*nDepth*/)
+char CIFCOSInventory::DefaultReject(CGWnd* pSource, INT_PTR arg2, int /*nDepth*/)
 {
     CIFSlotWithHelp* pTarget = reinterpret_cast<CIFSlotWithHelp*>(arg2);
     if ( !pTarget || IsSellingAll() )

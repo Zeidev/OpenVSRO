@@ -78,7 +78,7 @@ public:
     // 0xC7E760: create a modifier from the descriptor, run its virtual initialization slot (slot 1)
     // (this, nInitArg0, nInitArg1, descriptor, the +0x14 context); on failure release it and return 0,
     // on success append it to the list and return it.
-    CRTMod* CreateAndAttachModifier(int nInitArg0, int nInitArg1, int pDescriptor);
+    CRTMod* CreateAndAttachModifier(INT_PTR nInitArg0, int nInitArg1, INT_PTR pDescriptor);
     // 0xC7EB90: the set keyed dwKey for pOwner: one modifier per record of pDesc (always 1).
     int InitializeRuntimeModSet(CCompoundObj* pOwner, DWORD dwKey, const CModDataSet* pDesc);
 

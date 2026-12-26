@@ -179,7 +179,7 @@ CPrim* CResourceMgr::FindPrimitive(short nKind, const LString& strKey)
 CPrim* CResourceMgr::LoadPrimitive(short nKind, const LString& strKey, void* pLoadContext)
 {
     CPrim* pPrim = CreatePrimitiveByKind(nKind);
-    if (pPrim->OnQueryName(const_cast<LString*>(&strKey), reinterpret_cast<int>(pLoadContext)))
+    if (pPrim->OnQueryName(const_cast<LString*>(&strKey), reinterpret_cast<INT_PTR>(pLoadContext)))
     {
         m_primCache[nKind][strKey] = pPrim;
     }

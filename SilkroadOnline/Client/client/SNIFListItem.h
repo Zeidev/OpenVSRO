@@ -35,7 +35,7 @@ struct SNIFListItem
     DWORD           dw04;        // +0x04 (0; not read by the list control)
     DWORD           dw08;        // +0x08 (0; not read by the list control)
     int             n0C;         // +0x0C (-1; not read by the list control)
-    DWORD           dwData;      // +0x10 the caller's value of the row (GetItemData); -1 rows do not
+    DWORD_PTR           dwData;      // +0x10 the caller's value of the row (GetItemData); -1 rows do not
                                  //       notify a release
     DWORD           dwColor;     // +0x14 the text colour the row was added with (0: the list's state colours)
     CNGFontTexture* pFont;       // +0x18 the laid-out text (owned)

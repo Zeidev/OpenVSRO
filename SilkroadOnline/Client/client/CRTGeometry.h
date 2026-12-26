@@ -121,8 +121,8 @@ C_ASSERT(sizeof(SCRTGeometryMaterialSlotElem) == 0x2C);
 // constructor (0xC40150) and destructor (0xC3BAE0) are the compiler-generated member ones.
 struct SCRTGeometryCacheElem
 {
-    LHashMap<DWORD, DWORD>::Type valuesA;                      // +0x00
-    LHashMap<DWORD, DWORD>::Type valuesB;                      // +0x28
+    LHashMap<DWORD, DWORD_PTR>::Type valuesA;                      // +0x00
+    LHashMap<DWORD, DWORD_PTR>::Type valuesB;                      // +0x28
 };
 C_ASSERT(offsetof(SCRTGeometryCacheElem, valuesB) == 0x28);
 C_ASSERT(sizeof(SCRTGeometryCacheElem) == 0x50);
@@ -211,13 +211,13 @@ public:
     IIndexBuffer<unsigned short>* GetLightmapIndexBuffer() const;
 
     // Named dual-hash cache access.
-    DWORD  FindNamedGeometryValueA(const LString& name, DWORD key);              // 0xC3A970
-    DWORD  FindNamedGeometryValueB(const LString& name, DWORD key);              // 0xC3A9E0
-    DWORD* SetNamedGeometryCacheValueA(const LString& name, DWORD key, DWORD value); // 0xC40230
-    DWORD* SetNamedGeometryCacheValueB(const LString& name, DWORD key, DWORD value); // 0xC40340
+    DWORD_PTR FindNamedGeometryValueA(const LString& name, DWORD key);              // 0xC3A970
+    DWORD_PTR FindNamedGeometryValueB(const LString& name, DWORD key);              // 0xC3A9E0
+    DWORD_PTR* SetNamedGeometryCacheValueA(const LString& name, DWORD key, DWORD_PTR value); // 0xC40230
+    DWORD_PTR* SetNamedGeometryCacheValueB(const LString& name, DWORD key, DWORD_PTR value); // 0xC40340
 
     // Material-pair overrides and effect modifier data.
-    BOOL SetMaterialPairOverride(unsigned first, unsigned second, DWORD value);  // 0xC3F880
+    BOOL SetMaterialPairOverride(unsigned first, unsigned second, DWORD_PTR value);  // 0xC3F880
     BOOL ConfigureGeometryEffectData(int modifierKey, const float* pScroll, const LString* pTexture,
                                      DWORD dwStage0ColorOp, DWORD dwStage1ColorOp, const float* pColorFrom,
                                      const float* pColorTo, DWORD dwPulsePeriod, BOOL bAlphaTest); // 0xC350A0
@@ -242,7 +242,7 @@ public:
     BYTE                                            m_padding45[3];           // +0x45
     LVector<SCRTGeometryMaterialSlotElem>::Type     m_materialSlots[5];       // +0x48  per-variant coverage
     DWORD                                           m_field98;                // +0x98  ctor writes 1
-    LHashMap<DWORD, DWORD>::Type                    m_materialOverrides;      // +0x9C  packed-pair -> payload
+    LHashMap<DWORD, DWORD_PTR>::Type                m_materialOverrides;      // +0x9C  packed-pair -> payload
     ModDataProgEquipPow*                            m_effectData;             // +0xC4  owned equipment glow (class id 0x70000)
 };
 
@@ -251,7 +251,7 @@ C_ASSERT(sizeof(LString) == 0x1C);
 C_ASSERT(sizeof(LVector<CRTMesh*>::Type) == 0x10);
 C_ASSERT(sizeof(LList<DWORD>::Type) == 0x0C);
 C_ASSERT(sizeof(LMap<LString, SCRTGeometryCacheElem*>::Type) == 0x0C);
-C_ASSERT(sizeof(LHashMap<DWORD, DWORD>::Type) == 0x28);
+C_ASSERT(sizeof(LHashMap<DWORD, DWORD_PTR>::Type) == 0x28);
 C_ASSERT(offsetof(CRTGeometry, m_owner) == 0x04);
 C_ASSERT(offsetof(CRTGeometry, m_meshes) == 0x08);
 C_ASSERT(offsetof(CRTGeometry, m_batches) == 0x18);

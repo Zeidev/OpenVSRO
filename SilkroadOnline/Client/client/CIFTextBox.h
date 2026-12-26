@@ -65,7 +65,7 @@ public:
     // --- texts ---
     // 0x64F8A0: keep strText (with its row values and colours) and add its wrapped rows. Over the item
     // limit the oldest text goes (its rows stay until the next rebuild). The result of AppendWrappedLine.
-    char AddTextW(const LWString& strText, DWORD dwData, DWORD dwColor, DWORD dwHoverColor,
+    char AddTextW(const LWString& strText, DWORD_PTR dwData, DWORD dwColor, DWORD dwHoverColor,
                   DWORD dwSelectedColor, DWORD dw30, DWORD dwMaskValue);
     // 0x64F660: AddTextW of the narrow text strText (converted with MultiToWide).
     char AddTextA(const LString& strText, DWORD dwData, DWORD dwColor, DWORD dwHoverColor,

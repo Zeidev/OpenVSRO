@@ -61,7 +61,7 @@ public:
     BOOL InsertStackedWindow(CIFWnd* pWnd, CIFWnd* pAfter, BOOL bRightAlign);
     // 0x62D800: pWnd goes into the next grid cell (under the header) and the view's height ends below
     // it. FALSE for NULL. nUnused is not read.
-    BOOL AddSlot(CIFWnd* pWnd, int nUnused);
+    BOOL AddSlot(CIFWnd* pWnd, INT_PTR nUnused);
     // 0x62DA60: pWnd hidden and taken out; the slots placed again.
     void RemoveSlot(CIFWnd* pWnd);
 

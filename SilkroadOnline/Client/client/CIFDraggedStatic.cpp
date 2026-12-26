@@ -66,7 +66,7 @@ int CIFDraggedStatic::SetVisible(unsigned char bVisible)
     if ( !bVisible )
         return nResult;
     RequestTailReorder();
-    return (int)SetCapture();
+    return SetCapture() != NULL;
 }
 
 // slot 52 (0x634A00)

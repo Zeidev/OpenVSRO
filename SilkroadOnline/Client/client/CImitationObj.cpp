@@ -115,7 +115,7 @@ BOOL CImitationObj::NeedsSelectionUpdate() const
 }
 
 // 0x9C3BC0 (slot 15)
-void CImitationObj::OnTransformChanged(int nKind, int nParam)
+void CImitationObj::OnTransformChanged(int nKind, INT_PTR nParam)
 {
     if (nKind != MESSAGE_SELECTION)
         return;

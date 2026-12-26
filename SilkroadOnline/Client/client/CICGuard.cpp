@@ -111,7 +111,7 @@ void CICGuard::Render()
 }
 
 // 0x9C7260 (slot 15)
-void CICGuard::OnTransformChanged(int nKind, int /*nParam*/)
+void CICGuard::OnTransformChanged(int nKind, INT_PTR /*nParam*/)
 {
     if (nKind != TRANSFORM_STATUS)
         return;

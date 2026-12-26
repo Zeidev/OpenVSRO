@@ -2,7 +2,7 @@
 
 #include <windows.h>
 #include <stddef.h>   // offsetof
-#include "CPrim.h"    // base: CPrim : public IPrim (sizeof 0x38, LString m_name, LVector<int> m_elements)
+#include "CPrim.h"    // base: CPrim : public IPrim (sizeof 0x38, LString m_name, LVector<INT_PTR> m_elements)
 
 class CPrimMtrl;   // the materials of the set (CPrimMtrl.h)
 
@@ -12,7 +12,7 @@ class CPrimMtrl;   // the materials of the set (CPrimMtrl.h)
 // A material-set primitive: the ".bmt" container (magic "JMXVBMT 0102") listing the materials used by a
 // mesh. It adds NO data members of its own; it reuses the base CPrim storage:
 //   - CPrim::m_name     (+0x0C)  the source file path, stored by CPrim::OnQueryName.
-//   - CPrim::m_elements (+0x28)  LVector<int>: the owned child-material handles (one CPrimMtrl* per entry).
+//   - CPrim::m_elements (+0x28)  LVector<INT_PTR>: the owned child-material handles (one CPrimMtrl* per entry).
 // sizeof is therefore 0x38 (identical to CPrim). It is pooled through
 // CMemPool<"S00064", CPrimMtrlSet, 1000, 1> (ResourceMgr.cpp); the ctor runs from the pool's New().
 class CPrimMtrlSet : public CPrim
@@ -29,7 +29,7 @@ public:
     // vtable slot 1 (0xBF9950) — overrides CPrim::OnQueryName: store the source path into m_name (base),
     // then open the .bmt archive named by pNamePath, verify the header, read the material count and load
     // each child material into m_elements. Returns 1 on success, 0 on failure.
-    virtual int OnQueryName(void* pNamePath, int nContext);
+    virtual int OnQueryName(void* pNamePath, INT_PTR nContext);
 
     // 0xBF8D60: linear search of m_elements for the material whose name (its resource info string)
     // case-insensitively equals pszName. Returns the 0-based index, or -1 when absent. Non-virtual.

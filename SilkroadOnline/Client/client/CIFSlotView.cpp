@@ -185,7 +185,7 @@ BOOL CIFSlotView::InsertStackedWindow(CIFWnd* pWnd, CIFWnd* pAfter, BOOL bRightA
 }
 
 // 0x62D800
-BOOL CIFSlotView::AddSlot(CIFWnd* pWnd, int /*nUnused*/)
+BOOL CIFSlotView::AddSlot(CIFWnd* pWnd, INT_PTR /*nUnused*/)
 {
     if ( !pWnd )
         return FALSE;

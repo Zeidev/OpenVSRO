@@ -104,7 +104,7 @@ public:
     // --- edit styles (m_dwEditStyle) ---
     // 0x47D860: set the style: a multi-line box gets its scroll bar, a numeric box has no IME (its
     // context is taken off the EDIT window, and given back otherwise unless the language is 4).
-    HIMC SetEditStyle(DWORD dwStyle);
+    HIMC SetEditStyle(DWORD_PTR dwStyle);
     // 0x47D930
     HIMC AddEditStyle(DWORD dwStyle) { return SetEditStyle(dwStyle | m_dwEditStyle); }
     bool HasEditStyle(DWORD dwStyle) const { return (dwStyle & m_dwEditStyle) != 0; }

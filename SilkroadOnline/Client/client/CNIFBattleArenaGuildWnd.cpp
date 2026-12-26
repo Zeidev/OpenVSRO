@@ -112,7 +112,7 @@ void* CNIFBattleArenaGuildWnd::GetSharedDispatchMetadata()
 // slot 4 (0x580790)
 int CNIFBattleArenaGuildWnd::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     if ( (unsigned int)(nId - CONTROL_GUILD_FIRST) <= SLOT_COUNT - 1 )
         return CONTROL_GUILD_FIRST;
     return (unsigned int)(nId - CONTROL_ARENA_FIRST) > SLOT_COUNT - 1 ? -1 : CONTROL_ARENA_FIRST;

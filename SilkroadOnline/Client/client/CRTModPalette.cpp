@@ -129,7 +129,7 @@ BOOL CRTModPalette::InitializeRuntimeModPalette(CCompoundObj* pOwner, DWORD dwKe
             {
                 m_geometrySets.push_back(pSet);
                 pGeom->SetNamedGeometryCacheValueB(pSetDesc->m_name, pSetDesc->m_dwKey,
-                                                   reinterpret_cast<DWORD>(pSet));
+                                                   reinterpret_cast<DWORD_PTR>(pSet));
             }
             else
             {

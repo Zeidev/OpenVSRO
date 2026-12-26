@@ -37,7 +37,7 @@ namespace
     const DWORD kSelectionRectColor = 0xFF0686C2;
     const int   kDefaultRowHeight   = 23;
     const int   kNoLimit            = 0x7FFFFFFF;
-    const DWORD kNoNotifyData       = 0xFFFFFFFF;   // rows with this value do not notify a release
+    const DWORD_PTR kNoNotifyData       = 0xFFFFFFFF;   // rows with this value do not notify a release
 
     // The vertical text alignment of the text board (CNIFTextBoard::m_layoutValue2) and the horizontal
     // one (m_layoutValue1).
@@ -403,7 +403,7 @@ void CNIFListCtrl::RenderSelectionRect(int nLeft, int nRight, int nTop, int nBot
 }
 
 // 0x4845A0
-int CNIFListCtrl::AddItem(int nIndex, LWString strText, DWORD dwData, DWORD dwColor)
+int CNIFListCtrl::AddItem(int nIndex, LWString strText, DWORD_PTR dwData, DWORD dwColor)
 {
     SNIFListItem item;
     item.byType = 0;
@@ -524,7 +524,7 @@ char CNIFListCtrl::GetItemText(int nIndex, LWString* pOut)
 }
 
 // 0x4842B0
-char CNIFListCtrl::GetItemData(int nIndex, DWORD* pOut)
+char CNIFListCtrl::GetItemData(int nIndex, DWORD_PTR* pOut)
 {
     int i = 0;
     for ( LList<SNIFListItem>::Type::iterator it = m_items.begin(); it != m_items.end(); ++it, ++i )

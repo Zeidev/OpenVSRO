@@ -59,10 +59,10 @@ public:
     virtual int SetVisible(unsigned char bVisible);
     // slot 26 (0x68D140): a quick-bar slot dragged off the bar (nParam: the slot) is cleared and saved,
     // unless a drop on the bar (DefaultReject) cleared the flag first.
-    virtual void OnDragEnd(int nParam);
+    virtual void OnDragEnd(INT_PTR nParam);
     // slot 28 (0x68DD10): pSource (a slot) dropped on the quick-bar slot nTarget (a CIFSlotWithHelp): a
     // quick-bar slot swaps places, a skill / item / command / action is copied. 1.
-    virtual char DefaultReject(CGWnd* pSource, int nTarget, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR nTarget, int nDepth);
 
 public:
     // 0x68C420

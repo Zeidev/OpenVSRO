@@ -168,7 +168,7 @@ int CNIFHostileGuild::OnSimpleMsgBoxResult(DWORD wParam, int nResult)
     if ( m_dwSimpleMsgBoxId != wParam && !BSAssertDialog(404, s_szSourceFile, "m_dwSimpleMsgBoxID == wParam") )
         __debugbreak();
     if ( pBox->GetParam("type") == MSGBOX_KIND_END_WAR && nResult == 1 )
-        g_InterfaceNetSender.SendEndGuildWar(pBox->GetParam("guildwar_id"));
+        g_InterfaceNetSender.SendEndGuildWar((DWORD)pBox->GetParam("guildwar_id"));
     DestroyMsgBox();
     return 1;
 }

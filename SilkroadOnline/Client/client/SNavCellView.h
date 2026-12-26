@@ -20,7 +20,7 @@ struct SNavCellView
         D3DXVECTOR3* (__thiscall* GetWorldNormal)(SNavCellView* pCell, const NavPlace* pPlace);
         // slot 5 (+0x14): the interior (dungeon object) index of the place's mesh object dwMesh
         // (CICPlayer::IsSameInterior).
-        int (__thiscall* GetInteriorIndex)(SNavCellView* pCell, DWORD dwMesh);
+        int (__thiscall* GetInteriorIndex)(SNavCellView* pCell, DWORD_PTR dwMesh);
     };
     const Vtbl* vfptr;   // +0x00
 };

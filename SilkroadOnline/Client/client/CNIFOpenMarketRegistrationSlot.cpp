@@ -128,10 +128,10 @@ void CNIFOpenMarketRegistrationSlot::OnWndMessage(const MSG* /*pMsg*/)
 }
 
 // slot 28 (0x5F39A0)
-char CNIFOpenMarketRegistrationSlot::DefaultReject(CGWnd* pSource, int /*arg2*/, int nDepth)
+char CNIFOpenMarketRegistrationSlot::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int nDepth)
 {
     CGWnd* pRegistrationWnd = GetParent()->GetParent();
-    return pRegistrationWnd->DefaultReject(pSource, (int)this, nDepth + 1);
+    return pRegistrationWnd->DefaultReject(pSource, (INT_PTR)this, nDepth + 1);
 }
 
 // 0x5F37F0

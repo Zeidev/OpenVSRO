@@ -74,7 +74,7 @@ public:
     // 0x9D8740 (slot 14, SetEffectOption): CICharactor's, then move every particle by the offset.
     virtual void OnRegionShift(const D3DXVECTOR3* pOffset);
     // 0x9D49C0 (slot 15, OnMessage): an angle change refreshes the camera; then CICUser's handler.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x9D49A0 (slot 18): re-register under dwNewGID and publish it in g_dwLocalPlayerGID.
     virtual void ChangeGID(DWORD dwNewGID);
     // 0x9D5A70 (slot 22, ReadReferenceData): CICUser's, then the local character's own block (level,

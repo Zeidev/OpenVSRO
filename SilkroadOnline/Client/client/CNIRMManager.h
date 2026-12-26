@@ -39,7 +39,7 @@ public:
 public:
     // +0x00 vptr.
     LHashMap<LString, CNIRMGroup*>::Type m_hashGroup;  // +0x04  resource file -> group
-    DWORD m_dw2C;        // +0x2C  handle/setting, zero in the inline ctor
+    DWORD_PTR m_dw2C;        // +0x2C  handle/setting, zero in the inline ctor
     BYTE  m_mode;        // +0x30  mode flag, inline ctor sets 1
     BYTE  m_pad31[3];    // +0x31  uninterpreted tail
 };

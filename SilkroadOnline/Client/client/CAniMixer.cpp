@@ -161,7 +161,7 @@ BOOL CAniMixer::StopOneShot(CRTAnimation* pAnimation, DWORD dwFadeOutTime)
 }
 
 // 0xC53C90
-void CAniMixer::StopAnimations(int nTypeMask, DWORD dwBindingKey)
+void CAniMixer::StopAnimations(int nTypeMask, DWORD_PTR dwBindingKey)
 {
     m_dwCycleTime = 0;
     m_dwCycleLength = 0;
@@ -215,7 +215,7 @@ float CAniMixer::Update(DWORD dwElapsed)
     for (AnimationList::iterator it = oneShots.begin(); it != oneShots.end(); )
     {
         CRTAnimation* pAnimation = *it;
-        const int nFlags = pAnimation->Update((int)dwElapsed, &fSample, (DWORD)m_pEventSink);   // slot 2
+        const int nFlags = pAnimation->Update((int)dwElapsed, &fSample, (DWORD_PTR)m_pEventSink);   // slot 2
         if (nFlags & 1)
         {
             if (nFlags & 4)
@@ -242,7 +242,7 @@ float CAniMixer::Update(DWORD dwElapsed)
     for (AnimationList::iterator it = cyclics.begin(); it != cyclics.end(); )
     {
         CRTAnimation* pAnimation = *it;
-        const int nFlags = pAnimation->Update((int)dwElapsed, &fSample, (DWORD)m_pEventSink);   // slot 2
+        const int nFlags = pAnimation->Update((int)dwElapsed, &fSample, (DWORD_PTR)m_pEventSink);   // slot 2
         if (nFlags & 1)
         {
             if (nFlags & 4)
@@ -398,7 +398,7 @@ CRTAnimation* CAniMixer::CreatePrimitiveAnimation(DWORD dwKey, CPrimAnimation* p
         return NULL;
 
     CRTAnimation* pRuntime = NewAnimationFor(pAnimation);
-    if (!pRuntime->InitializeUnbound((DWORD)m_pOwner, dwKey, pAnimation))   // slot 4
+    if (!pRuntime->InitializeUnbound((DWORD_PTR)m_pOwner, dwKey, pAnimation))   // slot 4
     {
         ReleaseAnimation(pRuntime);
         return NULL;
@@ -431,11 +431,11 @@ CRTAnimation* CAniMixer::CreateAnimation(DWORD dwKey, const LString& strGroup, D
 
     CRTAnimation* pRuntime = NewAnimationFor(pAnimation);
     // The geometry's modifier set of the group, else of "default" (0xC3A9E0).
-    DWORD dwTargets = pGeometry->FindNamedGeometryValueB(strGroup, dwAniType);
+    DWORD_PTR dwTargets = pGeometry->FindNamedGeometryValueB(strGroup, dwAniType);
     if (!dwTargets)
         dwTargets = pGeometry->FindNamedGeometryValueB(LString("default"), dwAniType);
 
-    if (!pRuntime->InitializeBound((DWORD)m_pOwner, dwKey, pEntry, reinterpret_cast<CRTModSet*>(dwTargets),
+    if (!pRuntime->InitializeBound((DWORD_PTR)m_pOwner, dwKey, pEntry, reinterpret_cast<CRTModSet*>(dwTargets),
                                    strGroup, (int)dwAniType))   // slot 0
     {
         ReleaseAnimation(pRuntime);

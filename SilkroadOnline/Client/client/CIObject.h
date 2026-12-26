@@ -74,7 +74,7 @@ public:
     virtual void OnRegionShift(const D3DXVECTOR3* pOffset);
     // 0x4DF110 (slot 15, `retn 8`, shared nullsub): transform-change hook, called with a TRANSFORM_*
     // kind and 0. Default: nothing.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x4DF120 (slot 16): refresh the model (CCObjAnimation slot 8, RefreshAnimation). No null check
     // of m_pAnimation (exact).
     virtual void RefreshModel();
@@ -126,8 +126,8 @@ public:
     DWORD                   m_adwUnknown58[2];    // +0x58  never written by CIObject
     CClassLink<CIObject>    m_link;               // +0x60  entry in the CIObject object list
     DWORD                   m_dwObjectFlags;      // +0x70  OBJECT_* bits
-    DWORD                   m_dwUnknown74;        // +0x74  0 (no reader in CIObject)
-    DWORD                   m_dwUnknown78;        // +0x78  0 (no reader in CIObject)
+    DWORD_PTR                   m_dwUnknown74;        // +0x74  0 (no reader in CIObject)
+    DWORD_PTR                   m_dwUnknown78;        // +0x78  0 (no reader in CIObject)
     WORD                    m_wRegionId;          // +0x7C  region of m_vLocalPos
     WORD                    m_wPad7E;             // +0x7E
     D3DXVECTOR3             m_vLocalPos;          // +0x80  position inside the region

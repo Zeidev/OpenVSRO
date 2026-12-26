@@ -151,7 +151,7 @@ void* CNIFOpenMarketRegistrationWnd::GetSharedDispatchMetadata()
 // slot 4 (0x5DCA00)
 int CNIFOpenMarketRegistrationWnd::ReturnMinusOneForArgument(void* pId)
 {
-    unsigned int nId = (unsigned int)pId;
+    unsigned int nId = (unsigned int)(UINT_PTR)pId;
     if ( nId < CONTROL_FIRST_ROW || nId > CONTROL_FIRST_ROW + SLOT_COUNT - 1 )
         return -1;
     return CONTROL_FIRST_ROW;
@@ -164,7 +164,7 @@ char CNIFOpenMarketRegistrationWnd::OnCreate(int /*nParam*/)
 }
 
 // slot 28 (0x5E3FF0)
-char CNIFOpenMarketRegistrationWnd::DefaultReject(CGWnd* pSource, int arg2, int /*nDepth*/)
+char CNIFOpenMarketRegistrationWnd::DefaultReject(CGWnd* pSource, INT_PTR arg2, int /*nDepth*/)
 {
     CObj* pTarget = reinterpret_cast<CObj*>(arg2);
     if ( pTarget && pTarget->IsKindOf(&g_CNIFOpenMarketRegistrationSlotRuntimeClass) )

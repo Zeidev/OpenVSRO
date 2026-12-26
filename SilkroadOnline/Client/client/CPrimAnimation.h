@@ -2,7 +2,7 @@
 
 #include <windows.h>
 #include <stddef.h>   // offsetof
-#include "CPrim.h"    // base: CPrim : public IPrim (sizeof 0x38, LString m_name, LVector<int> m_elements)
+#include "CPrim.h"    // base: CPrim : public IPrim (sizeof 0x38, LString m_name, LVector<INT_PTR> m_elements)
 #include "Animation.h" // m_animation (+0x38)
 #include "SAnimSampleCursor.h"
 #include "STransform7.h"
@@ -25,7 +25,7 @@ public:
 
     // vtable slot 1 (0xBFF080) — overrides CPrim::OnQueryName: store the source path (base m_name and the
     // local name string), clear the loaded flag, return 1. The actual file read is done by Load().
-    virtual int OnQueryName(void* pNamePath, int nContext);
+    virtual int OnQueryName(void* pNamePath, INT_PTR nContext);
 
     // 0xC01E20: open the .ban archive named by pPath through pFileManager, validate the header, read the
     // animation data into the Animation sub-object and map each keyframe time to its index. Idempotent

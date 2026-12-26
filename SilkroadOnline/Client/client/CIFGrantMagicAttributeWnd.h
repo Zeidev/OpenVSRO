@@ -43,7 +43,7 @@ public:
     virtual char OnCreate(int nParam);
     // slot 28 (0x80A320): an inventory item dropped on the window: an avatar item lists its grantable
     // attributes, anything else is reported. AL=1.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 43 (0x808C90): close through the interface toggle and end the NPC talk. AL=0.
     virtual char CloseWindow();
 

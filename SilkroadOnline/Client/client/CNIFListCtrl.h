@@ -71,7 +71,7 @@ public:
     // --- rows ---
     // 0x4845A0: add a text row (a heap CNGFontTexture with the window's font, the colour dwColor or, for
     // 0, the list's three state colours) at nIndex (negative: append); see InsertItem. Returns its row.
-    int   AddItem(int nIndex, LWString strText, DWORD dwData, DWORD dwColor);
+    int   AddItem(int nIndex, LWString strText, DWORD_PTR dwData, DWORD dwColor);
     // 0x484340 (this in EDI): insert *pItem before row nIndex (past the end: append). A negative nIndex
     // appends and gives a group-start row the index as its id. Keeps the first visible row and the
     // selection on their rows, then syncs the scroll bar (or trims). Returns the row (the id for a
@@ -85,7 +85,7 @@ public:
     // 0x484240: the text of row nIndex into *pOut; 0 without such a row.
     char  GetItemText(int nIndex, LWString* pOut);
     // 0x4842B0: the value of row nIndex into *pOut; 0 without such a row.
-    char  GetItemData(int nIndex, DWORD* pOut);
+    char  GetItemData(int nIndex, DWORD_PTR* pOut);
 
     // --- selection / hover ---
     // 0x484310 (this in EDI, nRow in ESI): select row nRow (out of range: none, 0).

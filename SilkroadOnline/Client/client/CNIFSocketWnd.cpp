@@ -562,8 +562,8 @@ int CNIFSocketWnd::OnSimpleMsgBoxResult(DWORD wParam, int nResult)
         }
         else
         {
-            m_dwOperationArg = m_pConfirmBox->GetParam("SOCKET_SEL");
-            const DWORD dwStoneSlot = m_pConfirmBox->GetParam("TARGET_SLOT");
+            m_dwOperationArg = (DWORD)m_pConfirmBox->GetParam("SOCKET_SEL");
+            const DWORD dwStoneSlot = (DWORD)m_pConfirmBox->GetParam("TARGET_SLOT");
             g_InterfaceNetSender.SendSocketInsert(m_bySelectedSocket, (BYTE)m_pItemSlot->GetSourceSlot(),
                                                   (BYTE)dwStoneSlot, 0);
             AddTimer(TIMER_PROGRESS, TIMER_TICK_MS);
@@ -685,7 +685,7 @@ void CNIFSocketWnd::OnSocketResult(BYTE byInventorySlot)
     CIFSlotWithHelp* pInventorySlot = MainInventory()->GetSlotWnd(byInventorySlot - kInventoryFirstSlot);
     ResetUi();
     // The item is dropped on the page again: the sockets show its new state.
-    DefaultReject(pInventorySlot, (int)m_pItemSlot, 0);
+    DefaultReject(pInventorySlot, (INT_PTR)m_pItemSlot, 0);
 }
 
 // 0x59F250
@@ -708,7 +708,7 @@ void CNIFSocketWnd::CopySlotItem(CIFSlotWithHelp* pSource, CIFSlotWithHelp* pTar
 }
 
 // slot 28 (0x59F3E0)
-char CNIFSocketWnd::DefaultReject(CGWnd* pSourceWnd, int arg2, int /*nDepth*/)
+char CNIFSocketWnd::DefaultReject(CGWnd* pSourceWnd, INT_PTR arg2, int /*nDepth*/)
 {
     CIFSlotWithHelp* pSource = static_cast<CIFSlotWithHelp*>(pSourceWnd);
     CIFSlotWithHelp* pTarget = reinterpret_cast<CIFSlotWithHelp*>(arg2);

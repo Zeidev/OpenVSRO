@@ -67,7 +67,7 @@ struct SCompoundCallbackView { void** vptr; };
 // `type` variant are consumed; the queue ctor copies all 40 bytes regardless (BUG(CL-queue-copy)).
 struct SCCompoundObjCommandElem
 {
-    DWORD        resourceFilter;   // +0x00
+    DWORD_PTR        resourceFilter;   // +0x00
     DWORD        type;             // +0x04  0,1,2,3,5,6,7
     CRTGeometry* geometry;         // +0x08
     DWORD        field0C;          // +0x0C
@@ -106,7 +106,7 @@ struct SCCompoundObjAfterimageElem
     DWORD vertexCapacity;                  // +0x04
     DWORD primitiveCount;                  // +0x08
     void* vertices;                        // +0x0C  owned raw vertex array (20/28-byte stride)
-    DWORD field10;                         // +0x10
+    DWORD_PTR field10;                         // +0x10
     CRTSocket* startSocket;      // +0x14
     CRTSocket* endSocket;        // +0x18
     // 0xC2C970: both splines empty (default Catmull-Rom, unbounded), flags clear; the other members
@@ -159,7 +159,7 @@ public:
     virtual void   SetAttachmentVisibility(int filter, int suppress);                     // slot 22
     virtual int    ActivateModSet(const LString* pName, DWORD dwValue);                   // slot 23
     virtual int    DeactivateModSet(const LString* pName);                                // slot 24
-    virtual int    SetAuxiliaryValue(int value);                                          // slot 25
+    virtual int    SetAuxiliaryValue(INT_PTR value);                                          // slot 25
     virtual FogParameter* SetEmptyTypeSource(FogParameter* source);                       // slot 26
     virtual void   RefreshGeometryAndAnimation();                                         // slot 27 (DEFERRED)
     virtual int    GetAttachedOperationIndex(void* entry);                                // slot 28
@@ -167,14 +167,14 @@ public:
     virtual int    QueueGeometryCommandTypeOne(void* geometry, DWORD arg3, DWORD arg4, float blend, DWORD flags);       // slot 30
     virtual int    SetNodeRotation(const LString& name, float x, float y, float z, float speed);                   // slot 31
     virtual int    StopNodeRotation(const LString& name, int immediate);                  // slot 32
-    virtual int    StartFirstAfterimage(DWORD key, DWORD lifetime, DWORD arg4, DWORD arg5, DWORD arg6, int colored);     // slot 33 (DEFERRED)
-    virtual int    StartSecondAfterimage(DWORD key, DWORD lifetime, DWORD arg4, DWORD arg5, DWORD arg6, int colored);    // slot 34 (DEFERRED)
+    virtual int    StartFirstAfterimage(DWORD key, DWORD lifetime, DWORD_PTR arg4, DWORD arg5, DWORD arg6, int colored);     // slot 33 (DEFERRED)
+    virtual int    StartSecondAfterimage(DWORD key, DWORD lifetime, DWORD_PTR arg4, DWORD arg5, DWORD arg6, int colored);    // slot 34 (DEFERRED)
     virtual void   ClearAllAfterimagePositions();                                         // slot 35
     virtual void   ClearFirstAfterimagePosition();                                        // slot 36
     virtual void   ClearSecondAfterimagePosition();                                       // slot 37
     virtual int    AreAllGeometryBuffersReady();                                          // slot 38
     virtual BOOL   HasResourceSerializedMesh();                                          // slot 39
-    virtual int    TestGeometryIntersection(int a, int b, int c);                         // slot 40
+    virtual int    TestGeometryIntersection(INT_PTR a, INT_PTR b, INT_PTR c);                         // slot 40
     virtual int    ApplyGeneralInfo(const void* info);                                    // slot 41 (DEFERRED)
     virtual void*  FindOrCreateAnimation(DWORD key, const LString& name, int arg4);         // slot 42 (DEFERRED)
     virtual void*  SetGeometryAnimation(DWORD key, void* primitive);                      // slot 43 (DEFERRED)
@@ -187,7 +187,7 @@ public:
     virtual int    ConfigureGeometryEffect(int nKey, const float* pScroll, const LString* pTexture, DWORD dwStage0ColorOp,
                                            DWORD dwStage1ColorOp, const float* pColorFrom, const float* pColorTo,
                                            DWORD dwPulsePeriod, BOOL bAlphaTest); // slot 50
-    virtual int    ConfigurePaletteModifier(int arg2, int arg3, int arg4, int arg5, int arg6, float arg7, int arg8);               // slot 51 (DEFERRED)
+    virtual int    ConfigurePaletteModifier(int arg2, INT_PTR arg3, INT_PTR arg4, INT_PTR arg5, int arg6, float arg7, int arg8);               // slot 51 (DEFERRED)
     virtual void   ClearPaletteModifiers();                                               // slot 52
     virtual float  GetYaw();                                                              // slot 53
     virtual void   ResetAllResources();                                                   // slot 54
@@ -198,7 +198,7 @@ public:
     virtual int    CountGeometryPrimitives();                                             // slot 62
     virtual int    CountGeometryVertices();                                               // slot 63
     virtual void   RefreshResourceAnimations();                                           // slot 64
-    virtual int    QueryGeometryTransform(DWORD key, DWORD arg3, DWORD arg4, DWORD arg5);        // slot 65
+    virtual int    QueryGeometryTransform(DWORD key, DWORD arg3, DWORD arg4, DWORD_PTR arg5);        // slot 65
     virtual int    GetAfterimageFlag();                                                   // slot 66
 
     // --- new CCompoundObj slots 67..79 ---
@@ -241,7 +241,7 @@ public:
     unsigned int RefreshAfterimageFlag();                             // 0xC25940
     void         ClearAfterimagePosition(unsigned int channel);      // 0xC25990
     void         SetEmptyTypeParameter(int value);                    // 0xC259F0
-    int          IntersectGeometry(DWORD a, DWORD b, DWORD c, DWORD d); // 0xC299A0
+    int          IntersectGeometry(DWORD_PTR a, DWORD_PTR b, DWORD_PTR c, DWORD d); // 0xC299A0
     void         ComputeGeometryBounds(float* outBounds);             // 0xC29E20
     void         RefreshResourceFlags();                              // 0xC29F60
     BOOL         CreateModDriver();                                   // 0xC2A060
@@ -250,8 +250,8 @@ public:
     void         ProcessAttachedCallbacks();                          // 0xC2A700
     void         UpdatePaletteModifiers(int dt);                      // 0xC2A7D0
     void         RemoveQueuedCommandsForGeometry(CRTGeometry* geometry);        // 0xC2A370
-    void         RemoveQueuedCommandsByFilter(int filter, int mode);            // 0xC2A410
-    void         RemoveQueuedCommandsForResource(DWORD resourceFilter, void* geometry); // 0xC29EB0
+    void         RemoveQueuedCommandsByFilter(INT_PTR filter, int mode);            // 0xC2A410
+    void         RemoveQueuedCommandsForResource(DWORD_PTR resourceFilter, void* geometry); // 0xC29EB0
     int          CreateResourceBuffer(DWORD key, CResObject* resource, int force);       // 0xC2B050 (DEFERRED)
     int          SetResourceModifier(DWORD key, DWORD arg3, void* effect);        // 0xC2B200
     void         ResetActivePaletteModifiers();                       // 0xC2BC80
@@ -267,7 +267,7 @@ public:
     // A fog-override model (m_emptyType bit 0): apply its fog to the device and the renderer;
     // *pFogParameter receives m_emptyParameter either way.
     void         ApplyFogState(DWORD* pFogParameter);                 // 0xC31450
-    BOOL         StartAfterimage(unsigned channel, DWORD resourceKey, DWORD lifetime, DWORD arg5, DWORD arg6, DWORD arg7, int colored); // 0xC2FCF0 (DEFERRED)
+    BOOL         StartAfterimage(unsigned channel, DWORD resourceKey, DWORD lifetime, DWORD_PTR arg5, DWORD arg6, DWORD arg7, int colored); // 0xC2FCF0 (DEFERRED)
     unsigned int UpdateAfterimageChannel(unsigned int channel, unsigned int dt); // 0xC328A0 (DEFERRED)
     unsigned int UpdateAfterimages(unsigned int dt);                  // 0xC331F0 (DEFERRED)
     void         UpdateMovementInterpolation(DWORD dt);               // 0xC26FF0
@@ -319,7 +319,7 @@ public:
     BYTE                 m_trailEnabled[2];     // +0x1D8
     BYTE                 m_trailPositionActive[2];         // +0x1DA
     SCCompoundObjAfterimageElem* m_pTrails[2];  // +0x1DC lazy new(0xB8)
-    DWORD                m_auxiliaryValue;      // +0x1E4
+    DWORD_PTR                m_auxiliaryValue;      // +0x1E4
     FogParameter*        m_pEmptyTypeSource;    // +0x1E8 the fog of a fog-override model (m_emptyType bit 0)
     BYTE                 m_movementEnabled;     // +0x1EC
     BYTE                 m_pad1ED[3];           // +0x1ED
@@ -336,7 +336,7 @@ public:
     BYTE                 m_pad259[3];           // +0x259
     DWORD                m_dwSavedStage1ColorOp; // +0x25C ApplyLightingTextureState's saved stage-1 D3DTSS_COLOROP
     DWORD                m_dwLightmapColorOp;   // +0x260 ctor 5 (D3DTOP_MODULATE2X): the lightmap stage's colour op
-    LMap<DWORD, SCCompoundObjRotationElem>::Type m_rotations; // +0x264
+    LMap<DWORD_PTR, SCCompoundObjRotationElem>::Type m_rotations; // +0x264
 };
 
 C_ASSERT(offsetof(CCompoundObj, m_material)        == 0x004);
@@ -391,4 +391,4 @@ C_ASSERT((sizeof(LMap<DWORD, CRTModParticle*>::Type) == 0xC));
 C_ASSERT(sizeof(LList<SCompoundCallbackView*>::Type) == 0xC);
 C_ASSERT(sizeof(LList<SCCompoundObjCommandElem>::Type) == 0xC);
 C_ASSERT(sizeof(LVector<SCCompoundObjWordElem>::Type) == 0x10);
-C_ASSERT((sizeof(LMap<DWORD, SCCompoundObjRotationElem>::Type) == 0xC));
+C_ASSERT((sizeof(LMap<DWORD_PTR, SCCompoundObjRotationElem>::Type) == 0xC));

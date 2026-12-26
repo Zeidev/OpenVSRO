@@ -78,7 +78,7 @@ int CharacterVisualChange::CObjItem::BuildVisualOutput(const CCObjCharacter* pCh
             return 0;
     }
 
-    pOut->nField10 = reinterpret_cast<int>(pItem);                     // header: int (really CItemData*)
+    pOut->nField10 = reinterpret_cast<INT_PTR>(pItem);                     // header: int (really CItemData*)
     pOut->byFlag   = pChar->GetEquipPlus(nSlot);
     pOut->nField08 = (int)nSlot;
     pOut->strVisual.assign(*pName, 0, LString::npos);

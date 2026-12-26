@@ -49,7 +49,7 @@ public:
     virtual void UpdateChildrenAndOrder();
     // slot 28 (0x6B5B80): pSource was dropped on the inventory slot arg2: by the kind of its window the
     // item is moved in, bought, taken out of a storage, sold back from a stall ... Always handled.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x6B5770

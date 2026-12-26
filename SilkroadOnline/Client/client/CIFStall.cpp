@@ -159,7 +159,7 @@ void* CIFStall::GetSharedDispatchMetadata()
 // slot 4 (0x6B9670)
 int CIFStall::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int i = 0; i < ROW_COUNT; ++i )
     {
         if ( nId == CONTROL_ROW + i )
@@ -343,7 +343,7 @@ void CIFStall::SetRowItem(int nRow, __int64 n64Price, CSOItem* pItem)
 }
 
 // slot 28 (0x6B9EC0)
-char CIFStall::DefaultReject(CGWnd* pSource, int arg2, int /*nDepth*/)
+char CIFStall::DefaultReject(CGWnd* pSource, INT_PTR arg2, int /*nDepth*/)
 {
     CIFStallSlot* pRow = reinterpret_cast<CIFStallSlot*>(arg2);
     if ( pRow && pRow->IsKindOf(&g_CIFStallSlotRuntimeClass) )

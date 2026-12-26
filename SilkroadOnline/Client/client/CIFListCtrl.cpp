@@ -418,7 +418,7 @@ void CIFListCtrl::RenderSelectionRect(int nLeft, int nRight, int nTop, int nBott
 }
 
 // 0x63A560
-int CIFListCtrl::AddItem(int nIndex, LWString strText, DWORD dwData, DWORD dwColor)
+int CIFListCtrl::AddItem(int nIndex, LWString strText, DWORD_PTR dwData, DWORD dwColor)
 {
     SIFListItem item;
     item.dwData = dwData;
@@ -548,7 +548,7 @@ char CIFListCtrl::GetItemText(int nIndex, LWString* pOut)
 }
 
 // 0x63A2C0
-char CIFListCtrl::GetItemData(int nIndex, DWORD* pOut)
+char CIFListCtrl::GetItemData(int nIndex, DWORD_PTR* pOut)
 {
     int i = 0;
     for ( LList<SIFListItem>::Type::iterator it = m_items.begin(); it != m_items.end(); ++it, ++i )

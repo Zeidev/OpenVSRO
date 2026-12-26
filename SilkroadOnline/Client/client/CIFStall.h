@@ -69,7 +69,7 @@ public:
     // inventory slots are released. Then CIFWnd's.
     virtual int SetVisible(unsigned char bVisible);
     // slot 28 (0x6B9EC0): an item dropped on a row (arg2, a CIFStallSlot) is placed there.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 43 (0x6B96A0): close the own stall (request 0x70B2) or leave another one (0x70B5); 1.
     virtual char CloseWindow();
 

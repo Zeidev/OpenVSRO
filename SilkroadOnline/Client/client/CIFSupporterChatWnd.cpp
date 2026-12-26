@@ -66,7 +66,7 @@ namespace
     // The chat and member boxes share this set-up (OnCreate).
     void SetUpTextBox(CIFTextBox* pBox, CIFWnd* pOwner)
     {
-        pBox->m_dw1EC = reinterpret_cast<DWORD>(pOwner);   // the box's owner window
+        pBox->m_dw1EC = reinterpret_cast<DWORD_PTR>(pOwner);   // the box's owner window
         pBox->SetRowHeight(ROW_HEIGHT);
         pBox->m_nMaxItems = MAX_LINES;
     }

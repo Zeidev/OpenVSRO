@@ -63,7 +63,7 @@ CPrimTexture::~CPrimTexture()
 // ------------------------------------------------------------------------------------------------
 
 // 0xC1D020
-int CPrimTexture::OnQueryName(void* pNamePath, int nContext)
+int CPrimTexture::OnQueryName(void* pNamePath, INT_PTR nContext)
 {
     // Base stores the path into CPrim::m_name.
     if (!CPrim::OnQueryName(pNamePath, nContext))

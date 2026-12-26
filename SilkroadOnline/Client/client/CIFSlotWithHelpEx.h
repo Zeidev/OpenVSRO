@@ -35,10 +35,10 @@ public:
     // extent at (0,0); accept.
     virtual char OnCreate(int nParam);
     // slot 26 (0x687DB0): forwarded to the parent window (tail call, same argument).
-    virtual void OnDragEnd(int nParam);
+    virtual void OnDragEnd(INT_PTR nParam);
     // slot 28 (0x687D80): asked on behalf of the hosted slot: the parent decides, with the slot as
     // the second argument and one more ancestor level.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x687CE0

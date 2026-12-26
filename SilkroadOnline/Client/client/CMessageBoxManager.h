@@ -29,7 +29,7 @@ public:
     // 0x6EC5D0: open a box of message type nType under pParent (none when one of that type is open
     // already): 308 x 148 (160 for type 6) in the parent's centre, moved by 20 / 20 when other boxes
     // are open; dwParam goes to SetupMessageBox, dwTargetId to the box's target object id.
-    CIFMessageBox* CreateMessageBox(CGWnd* pParent, int nType, DWORD dwParam, DWORD dwTargetId, LWString strText);
+    CIFMessageBox* CreateMessageBox(CGWnd* pParent, int nType, DWORD_PTR dwParam, DWORD dwTargetId, LWString strText);
     // 0x6EC7F0: close the box of message type nType (the first one found).
     void CloseMessageBox(int nType);
     // 0x6EC860: close the box pBox when it is one of ours; TRUE when it was.

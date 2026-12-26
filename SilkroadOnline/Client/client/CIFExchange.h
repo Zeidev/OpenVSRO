@@ -58,7 +58,7 @@ public:
     virtual int SetVisible(unsigned char bVisible);
     // slot 28 (0x7B2600): an inventory item dropped here (while the partner has not locked) opens the
     // inventory's exchange dialog. Always handled.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 43 (0x7B2660): cancel the exchange; 1.
     virtual char CloseWindow();
 

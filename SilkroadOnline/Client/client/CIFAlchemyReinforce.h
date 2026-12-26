@@ -71,7 +71,7 @@ public:
     virtual int SetVisible(unsigned char bVisible);
     // slot 28 (0x72E5C0): an inventory item dropped on the pane goes into the slot its kind selects;
     // other slots are given back.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x727570

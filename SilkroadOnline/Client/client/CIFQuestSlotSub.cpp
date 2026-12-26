@@ -93,9 +93,9 @@ void CIFQuestSlotSub::UpdateText(const __SQuestContents* pContents)
     // original before it copies the block onto the stack for vswprintf_s, helper 0x6E8180).
     wchar_t szText[kTextChars];
     SQuestEntryBuffer* pBuffer = pContents->m_buffer44;
-    pBuffer->reserved[0] = (DWORD)szText;
+    pBuffer->reserved[0] = (DWORD_PTR)szText;
     pBuffer->reserved[1] = kTextChars;
-    pBuffer->reserved[2] = (DWORD)pFormat->c_str();
+    pBuffer->reserved[2] = (DWORD_PTR)pFormat->c_str();
     vswprintf_s(szText, kTextChars, pFormat->c_str(), reinterpret_cast<va_list>(pBuffer->entries));
     m_pText->SetText(szText);
 }

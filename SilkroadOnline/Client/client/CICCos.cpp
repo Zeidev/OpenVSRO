@@ -329,7 +329,7 @@ bool CICCos::IsVisible()
 }
 
 // 0x9C6820 (slot 15)
-void CICCos::OnTransformChanged(int nKind, int nParam)
+void CICCos::OnTransformChanged(int nKind, INT_PTR nParam)
 {
     if (nKind == TRANSFORM_STATUS && ShouldDrawName() && !m_strOwnerName.empty()
         && g_Game.m_gameOptions.bShowMonsterNames)

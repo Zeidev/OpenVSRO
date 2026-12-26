@@ -43,18 +43,18 @@ public:
     // 0x8B4F30: an empty glyph list, ResetStyle(0).
     CGFontTexture();
     // 0x8B4FA0: as the default constructor, with the font nFontHandle.
-    explicit CGFontTexture(int nFontHandle);
+    explicit CGFontTexture(INT_PTR nFontHandle);
     // 0x8B3CD0 (vtable slot 0 = scalar deleting destructor 0x8B46B0): the glyphs back to the glyph cache.
     virtual ~CGFontTexture();
 
     // 0x8B46D0: the defaults (scale 1, one line, no wrap, line spacing 5, every colour -1, no background,
     // empty extent), the font nFontHandle; with a font every style word 0 (and the text laid out again),
     // without one the style words cleared directly. Underline off.
-    void ResetStyle(int nFontHandle);
+    void ResetStyle(INT_PTR nFontHandle);
 
     // 0x8B2B50 (inlined accessor): the font of the following layouts (a CGFXMainFrame font handle is its
     // SNGFont). 1.
-    char SetFontHandle(int nFontHandle) { m_pFont = reinterpret_cast<SNGFont*>(nFontHandle); return 1; }
+    char SetFontHandle(INT_PTR nFontHandle) { m_pFont = reinterpret_cast<SNGFont*>(nFontHandle); return 1; }
     SNGFont* GetFont() const { return m_pFont; }
     // 0x8B2CB0: the line height of the font (SNGFont::pointSize).
     int  GetFontHeight() const;

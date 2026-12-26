@@ -78,11 +78,11 @@ int CNIFSimpleMsgBox::OnBindControls(const int* /*pInfo*/, const void* /*pArgume
 // 0x5917E0
 void CNIFSimpleMsgBox::OnYesClicked()
 {
-    GetParent()->SendCommandMessage(CMD_MSGBOX_RESULT, (int)this, 1);
+    GetParent()->SendCommandMessage(CMD_MSGBOX_RESULT, (INT_PTR)this, 1);
 }
 
 // 0x591800
 void CNIFSimpleMsgBox::OnNoClicked()
 {
-    GetParent()->SendCommandMessage(CMD_MSGBOX_RESULT, (int)this, 0);
+    GetParent()->SendCommandMessage(CMD_MSGBOX_RESULT, (INT_PTR)this, 0);
 }

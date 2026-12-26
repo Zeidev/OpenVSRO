@@ -24,7 +24,7 @@ CRTMod::~CRTMod()
 }
 
 // 0xC43750
-int CRTMod::Initialize(int param0C, int context08, int param10, int param04, int param14)
+int CRTMod::Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14)
 {
     m_field0C = param0C;
     m_field10 = param10;
@@ -46,7 +46,7 @@ BOOL CRTMod::MeetsContextThreshold()
 // modeled as 0).
 int CRTMod::Reserved02(int) { return 0; }
 int CRTMod::Reserved03() { return 0; }
-int CRTMod::Reserved04(int, int, int*) { return 0; }
+int CRTMod::Reserved04(int, INT_PTR, int*) { return 0; }
 int CRTMod::Reserved05(int, int*) { return 0; }
 int CRTMod::Reserved06(int) { return 0; }
 int CRTMod::Reserved07() { return 0; }
@@ -55,5 +55,5 @@ int CRTMod::Reserved09(CRTModRegistry*) { return 0; }
 int CRTMod::Reserved10() { return 0; }
 int CRTMod::Reserved11(int) { return 0; }
 int CRTMod::Reserved12() { return 0; }
-int CRTMod::Reserved13(int) { return 0; }
+int CRTMod::Reserved13(INT_PTR) { return 0; }
 int CRTMod::Reserved14(int) { return 0; }

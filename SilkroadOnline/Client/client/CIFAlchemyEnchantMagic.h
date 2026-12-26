@@ -61,7 +61,7 @@ public:
     virtual int SetVisible(unsigned char bVisible);
     // slot 28 (0x723470): an inventory item dropped on the pane: an equipment piece goes to slot 0
     // (the stone slot emptied), a magic stone (TypeID 3/3/11/1) of the piece's degree to slot 1.
-    virtual char DefaultReject(CGWnd* pSourceWnd, int nArg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSourceWnd, INT_PTR nArg2, int nDepth);
 
 public:
     // 0x722C20

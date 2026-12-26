@@ -143,7 +143,7 @@ void CRTModSet::StopUnfinishedParticles()
 void CRTModSet::OnRegionShift(const D3DXVECTOR3* pOffset)
 {
     for (LList<CRTMod*>::Type::iterator it = m_modifiers.begin(); it != m_modifiers.end(); ++it)
-        (*it)->Reserved13(reinterpret_cast<int>(pOffset));
+        (*it)->Reserved13(reinterpret_cast<INT_PTR>(pOffset));
 }
 
 // 0xC7B4E0
@@ -152,7 +152,7 @@ void CRTModSet::SetRange(SCompoundMaterial* pMaterial, DWORD* pModifierFlags)
     for (LList<CRTMod*>::Type::iterator it = m_modifiers.begin(); it != m_modifiers.end(); ++it)
     {
         if (SourceOf(*it)->m_word1 == MOD_KIND_OBJECT)
-            (*it)->Reserved04(-1, reinterpret_cast<int>(pMaterial), reinterpret_cast<int*>(pModifierFlags));
+            (*it)->Reserved04(-1, reinterpret_cast<INT_PTR>(pMaterial), reinterpret_cast<int*>(pModifierFlags));
     }
 }
 
@@ -162,7 +162,7 @@ void CRTModSet::SetParameters(DWORD dwMaterialId, SCompoundMaterial* pMaterial, 
     for (LList<CRTMod*>::Type::iterator it = m_modifiers.begin(); it != m_modifiers.end(); ++it)
     {
         if (SourceOf(*it)->m_word1 == MOD_KIND_MATERIAL)
-            (*it)->Reserved04((int)dwMaterialId, reinterpret_cast<int>(pMaterial), reinterpret_cast<int*>(pModifierFlags));
+            (*it)->Reserved04((int)dwMaterialId, reinterpret_cast<INT_PTR>(pMaterial), reinterpret_cast<int*>(pModifierFlags));
     }
 }
 
@@ -194,7 +194,7 @@ void CRTModSet::SetNameAndType(const LString* pName, DWORD dwValue)
 }
 
 // 0xC7E760
-CRTMod* CRTModSet::CreateAndAttachModifier(int nInitArg0, int nInitArg1, int pDescriptor)
+CRTMod* CRTModSet::CreateAndAttachModifier(INT_PTR nInitArg0, int nInitArg1, INT_PTR pDescriptor)
 {
     const IModData* pSource = reinterpret_cast<const IModData*>(pDescriptor);
     CRTMod* pModifier = CreateRuntimeModifier(pSource->m_header, pSource);
@@ -202,7 +202,7 @@ CRTMod* CRTModSet::CreateAndAttachModifier(int nInitArg0, int nInitArg1, int pDe
         return NULL;
 
     // Slot 1: (the set, nInitArg0, nInitArg1, the descriptor, the context).
-    if (!pModifier->Initialize(reinterpret_cast<int>(this), nInitArg0, nInitArg1, pDescriptor, (int)m_dw14Context))
+    if (!pModifier->Initialize(reinterpret_cast<INT_PTR>(this), nInitArg0, nInitArg1, pDescriptor, (int)m_dw14Context))
     {
         FreeRuntimeModifier(pModifier);
         return NULL;
@@ -228,6 +228,6 @@ int CRTModSet::InitializeRuntimeModSet(CCompoundObj* pOwner, DWORD dwKey, const 
     m_dw04 = dwKey;
     m_dw14Context = (pDesc->m_flags & 2) >> 1;   // 0xC02D70
     for (CModDataSet::ModMap::const_iterator it = pDesc->m_mods.begin(); it != pDesc->m_mods.end(); ++it)
-        CreateAndAttachModifier(reinterpret_cast<int>(pOwner), (int)dwKey, reinterpret_cast<int>(it->second));
+        CreateAndAttachModifier(reinterpret_cast<INT_PTR>(pOwner), (int)dwKey, reinterpret_cast<INT_PTR>(it->second));
     return 1;
 }

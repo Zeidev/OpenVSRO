@@ -73,7 +73,7 @@ public:
     virtual char OnDestroy();                          // slot 11 (0x787B60)
     virtual void UpdateChildrenAndOrder();             // slot 12 (0x77B140)
     virtual char DispatchInputTree(MSG* pMsg);         // slot 17 (0x77C260)
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);   // slot 28 (0x78ABE0)
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);   // slot 28 (0x78ABE0)
     virtual int OnMouseWheel(int nKeys, int nDelta, int x, int y);      // slot 36 (0x77B460)
 
 public:
@@ -220,7 +220,7 @@ public:
     // Setting\SROptionSet.dat; FALSE when the file does not open.
     BOOL  LoadControlSettings();
     // 0x798B70 (stdcall, this unused): centre the interface window pWnd on the screen (slot 39).
-    void  CenterWndOnScreen(CGWnd* pWnd, int nUnused);
+    void  CenterWndOnScreen(CGWnd* pWnd, INT_PTR nUnused);
     // 0x78DB50: start the camera tween (kind, range, the periods of timers 4 and 5).
     void  StartCameraTween(int nKind, int nRange, int nTimer4Period, int nTimer5Period);
     // 0x798FE0: add / remove the letter alarm guide icon (55) on the alarm guide manager.
@@ -262,8 +262,8 @@ public:
     // 0x779680: restart timer byTimerId with byPeriod (+0x708 keeps byPeriod * 1000).
     void  RestartTimer(BYTE byTimerId, BYTE byPeriod);
     // 0x783B70 / 0x783CB0 / 0x784F70: the queued actions {nAction, nParam}.
-    void  AddQueuedAction(int nAction, int nParam);
-    void  UpdateQueuedAction(int nAction, int nParam);
+    void  AddQueuedAction(int nAction, INT_PTR nParam);
+    void  UpdateQueuedAction(int nAction, INT_PTR nParam);
     void  RemoveQueuedAction(int nAction);
     // 0x783D00 / 0x784FE0: transient item byIndex (NULL past the end) / delete it.
     CSOItem* GetTransientItem(BYTE byIndex);
@@ -303,7 +303,7 @@ public:
     void  CloseSimpleMsgBox(DWORD dwBoxId);
     // 0x788840 (message map): the answer nAnswer of the simple message box dwBox (an id of
     // CreateSimpleMsgBox or the box window itself) by its "simple_msgbox_type"; the box is closed. 1.
-    int   HandleMessageBoxResult(DWORD dwBox, int nAnswer);
+    int   HandleMessageBoxResult(DWORD_PTR dwBox, int nAnswer);
     // 0x79A7E0 (twin 0x79AB80; this in ECX, window on the stack): while the interface is shown, raise
     // a now visible pWnd (slot 20), restack the overlay windows and play the open sound; else the close
     // sound.
@@ -314,7 +314,7 @@ public:
     void  ClearPendingActions();
     void  ClearQueuedActions();
     // 0x783BC0 / 0x783C10
-    void  AddPendingAction(int nAction, int nParam);
+    void  AddPendingAction(int nAction, INT_PTR nParam);
     BOOL  HasPendingAction(int nAction);
     // 0x789380 / 0x7893F0 / 0x789450: the owned-data map (key -> data).
     BOOL  RegisterOwnedData(DWORD dwKey, void* pData);
@@ -597,7 +597,7 @@ public:
     // answers, the crest registration, the reverse return scroll, ...). pName is the box's name argument,
     // dwParam its "default" parameter (the party-match join box itself, or the parameter count of the
     // multi-parameter boxes); the box's target object dwTargetId is unused.
-    void  OnMessageBoxResult(int nMsgType, int nAnswer, LWString* pName, DWORD dwTargetId, DWORD dwParam);
+    void  OnMessageBoxResult(int nMsgType, int nAnswer, LWString* pName, DWORD dwTargetId, DWORD_PTR dwParam);
     // 0x78DC50: unless camera flag 3CD / 3CE is set, aim the game camera at the local player (or the COS
     // it rides): the look-at point above the character by a lift that grows with the zoom, the yaw
     // behind the player in camera mode 1, the zoom limited by a low pitch; the result is kept in

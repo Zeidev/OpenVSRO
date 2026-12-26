@@ -80,7 +80,7 @@ public:
     // 0x644C90: fill the box for message type nType (MSGBOX_*). dwParam is kept as the "default"
     // parameter; its meaning depends on the type (flags, a record pointer, the plain function a
     // MSGBOX_NO_ACCOUNT box calls, ...).
-    void  SetupMessageBox(int nType, DWORD dwParam);
+    void  SetupMessageBox(int nType, DWORD_PTR dwParam);
     // 0x63B4D0: forget the current layout's controls and values.
     void  ResetDialogState();
     // 0x63B420: place the title and the drag area, size the layout's main child (child 0).
@@ -92,9 +92,9 @@ public:
 
     // --- named parameters ---
     // 0x644410: params[strName] = dwValue.
-    void  SetParam(const char* pszName, DWORD dwValue);
+    void  SetParam(const char* pszName, DWORD_PTR dwValue);
     // 0x641DB0: params[strName], -1 when absent.
-    DWORD GetParam(const char* pszName);
+    DWORD_PTR GetParam(const char* pszName);
     // 0x644650: start the close timer 10: 10 s for "simple_msgbox_type" 4, 15 s for 8, else 30 s.
     void  StartAutoCloseTimer();
 
@@ -386,7 +386,7 @@ public:
     CIFStatic*    m_pTitle;             // +0x7C8 CIFStatic, child 1000
     BYTE          m_byLayout;           // +0x7CC LAYOUT_* of SwitchBoxType
     BYTE          m_pad7CD[3];          // +0x7CD
-    LHashMap<LString, DWORD>::Type m_params;   // +0x7D0 named parameters (SetParam / GetParam)
+    LHashMap<LString, DWORD_PTR>::Type m_params;   // +0x7D0 named parameters (SetParam / GetParam)
     BYTE          m_by7F8;              // +0x7F8 (second argument of the dead setter 0x63B610)
     BYTE          m_pad7F9[3];          // +0x7F9
     int           m_nInputMode;         // +0x7FC SetInputMode (ResetDialogState: 3)

@@ -33,7 +33,7 @@ CIFMessageBox* CMessageBoxManager::FindMessageBox(int nType) const
 }
 
 // 0x6EC5D0
-CIFMessageBox* CMessageBoxManager::CreateMessageBox(CGWnd* pParent, int nType, DWORD dwParam, DWORD dwTargetId,
+CIFMessageBox* CMessageBoxManager::CreateMessageBox(CGWnd* pParent, int nType, DWORD_PTR dwParam, DWORD dwTargetId,
                                                     LWString strText)
 {
     if (HasMessageBox(nType))

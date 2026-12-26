@@ -189,7 +189,7 @@ void* CIFStoreForPackage::GetSharedDispatchMetadata()
 // slot 4 (0x6D2750)
 int CIFStoreForPackage::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int i = 0; i < TAB_COUNT; ++i )
     {
         if ( nId == CONTROL_TAB + i )
@@ -642,7 +642,7 @@ void CIFStoreForPackage::LoadStoreData(DWORD dwNpcId, int nTabGroupId, int /*nUn
 }
 
 // slot 28 (0x6D4D10): the target and the depth are not used.
-char CIFStoreForPackage::DefaultReject(CGWnd* pSource, int /*arg2*/, int /*nDepth*/)
+char CIFStoreForPackage::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     CIFSlotWithHelp* pSlot = static_cast<CIFSlotWithHelp*>(pSource);
 

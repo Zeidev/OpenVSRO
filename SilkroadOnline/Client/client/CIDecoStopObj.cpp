@@ -158,7 +158,7 @@ void CIDecoStopObj::InitializeEffectAtPosition(const LString* pstrEffect, WORD w
 }
 
 // 0xA55500 (slot 15)
-void CIDecoStopObj::OnTransformChanged(int nKind, int /*nParam*/)
+void CIDecoStopObj::OnTransformChanged(int nKind, INT_PTR /*nParam*/)
 {
     if (nKind == TRANSFORM_POSITION)
     {
@@ -270,7 +270,7 @@ void CIDecoStopObj::FinishEffect()
 }
 
 // 0xA55BD0 (CAnimationCallback slot 1)
-int CIDecoStopObj::OnAnimationEvent(int nEvent, int /*nParam2*/, int /*nParam3*/)
+int CIDecoStopObj::OnAnimationEvent(int nEvent, INT_PTR /*nParam2*/, int /*nParam3*/)
 {
     if (nEvent != ANIMATION_EVENT_END)
         return 0;

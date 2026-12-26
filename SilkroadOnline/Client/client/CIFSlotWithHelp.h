@@ -128,11 +128,11 @@ public:
     // CIFWnd's handling.
     virtual void OnWndMessage(const MSG* pMsg);
     // slot 25 (0x667FA0): a slot without an icon cannot be dragged; else the parent decides.
-    virtual char OnDragBegin(int nParam);
+    virtual char OnDragBegin(INT_PTR nParam);
     // slot 26 (0x666590, `ret 4`): forwarded to the parent with this slot.
-    virtual void OnDragEnd(int nParam);
+    virtual void OnDragEnd(INT_PTR nParam);
     // slot 28 (0x666560): forwarded to the parent with this slot and one more depth.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 29 (0x680FA0, the left button released): the item actions of a click - under a cursor mode
     // (slot selection 166, repair 150, socket 174 / 175) the mode's action; Ctrl with a store open the
     // quick sale / purchase; Shift on an inventory slot the stack split; Alt the move to the open

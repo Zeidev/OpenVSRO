@@ -100,7 +100,7 @@ public:
     virtual char OnCreate(int nParam);
     // slot 28 (0x749A30): an inventory slot (pSource) dropped on the window: a gacha coin goes to the
     // coin slot. 1.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 43 (0x7481F0): not while drawing (0); leaves the NPC (CGInterface::SendNpcCloseRequest,
     // when the NPC state 17 is set) and closes the window. 1.
     virtual char CloseWindow();

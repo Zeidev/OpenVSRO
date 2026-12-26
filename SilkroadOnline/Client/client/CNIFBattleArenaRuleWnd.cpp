@@ -120,7 +120,7 @@ void* CNIFBattleArenaRuleWnd::GetSharedDispatchMetadata()
 // slot 4 (0x583850)
 int CNIFBattleArenaRuleWnd::ReturnMinusOneForArgument(void* pId)
 {
-    return (unsigned int)((int)pId - CONTROL_SLOT_FIRST) > SLOT_COUNT - 1 ? -1 : CONTROL_SLOT_FIRST;
+    return (unsigned int)((int)(INT_PTR)pId - CONTROL_SLOT_FIRST) > SLOT_COUNT - 1 ? -1 : CONTROL_SLOT_FIRST;
 }
 
 // slot 43 (0x5839E0)

@@ -29,11 +29,11 @@ public:
     virtual ~CRTModMultiTex();       // real dtor 0xC82D50; scalar-deleting thunk 0xC82DE0 (slot 0)
 
     // slot 1 (0xC82E00): store the base parameters, then copy the mesh's name into m_name2.
-    virtual int Initialize(int param0C, int context08, int param10, int param04, int param14);
+    virtual int Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14);
 
     // slot 4 (0xC82CE0): render pass. Allocates the stage token, lazily loads the detail texture, binds
     // its resolved sampler, and runs the mesh-selected apply callback.
-    virtual int Reserved04(int id, int param2, int* pStateFlags);
+    virtual int Reserved04(int id, INT_PTR param2, int* pStateFlags);
 
     // slot 5 (0xC82BA0): render teardown. Unbinds the sampler, runs the selected teardown callback, and
     // releases the stage token.

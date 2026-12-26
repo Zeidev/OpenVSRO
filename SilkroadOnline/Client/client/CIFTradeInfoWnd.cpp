@@ -94,7 +94,7 @@ void* CIFTradeInfoWnd::GetSharedDispatchMetadata()
 // slot 4 (0x566FC0)
 int CIFTradeInfoWnd::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     if ( nId < CONTROL_STORE_SLOT_FIRST || nId > CONTROL_STORE_SLOT_LAST )
         return -1;
     return CONTROL_STORE_SLOT_FIRST;

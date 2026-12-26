@@ -101,9 +101,9 @@ void* CIFStallSlot::GetSharedDispatchMetadata()
 }
 
 // slot 28 (0x6CB5C0)
-char CIFStallSlot::DefaultReject(CGWnd* pSource, int /*arg2*/, int nDepth)
+char CIFStallSlot::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int nDepth)
 {
-    return GetParent()->DefaultReject(pSource, (int)this, nDepth + 1);
+    return GetParent()->DefaultReject(pSource, (INT_PTR)this, nDepth + 1);
 }
 
 // slot 10 (0x6CB9C0)

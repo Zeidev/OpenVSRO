@@ -2386,7 +2386,7 @@ char CGame::LoadGameData()
     LString strFontFace = WideToLString(*g_TextStringManager.GetText(L"UIC_STT_FONTNAME"));
     BYTE byLanguage = (BYTE)m_settings.dwLanguage;
     // (The original passes the media pack through the inlined accessor 0x4F9C70.)
-    g_NInterfaceResource.Initialize(reinterpret_cast<DWORD>(m_pMediaFM), byLanguage, byLanguage, 0, &screenSize,
+    g_NInterfaceResource.Initialize(reinterpret_cast<DWORD_PTR>(m_pMediaFM), byLanguage, byLanguage, 0, &screenSize,
                                     strFontFace.c_str());
     return 1;
 }
@@ -2561,12 +2561,12 @@ int BindControl(int nMode, DWORD dwKey, CCompoundObj** ppModel)
             // The slot takes the emblem texture object as a DWORD argument (value of slot 65, unported semantics).
             if (bySide == 0 || bySide == 1)
             {
-                pSlot->pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD>(g_pCGInterface->GetGuildEmblem(bySide, wGuildId)));
+                pSlot->pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD_PTR>(g_pCGInterface->GetGuildEmblem(bySide, wGuildId)));
             }
             else if (bySide == 2)
             {
-                pSlot->pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD>(g_pCGInterface->GetGuildEmblem(0, wGuildId)));
-                pSlot->pModel->QueryGeometryTransform(1, 0, 1, reinterpret_cast<DWORD>(g_pCGInterface->GetGuildEmblem(1, wGuildId)));
+                pSlot->pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD_PTR>(g_pCGInterface->GetGuildEmblem(0, wGuildId)));
+                pSlot->pModel->QueryGeometryTransform(1, 0, 1, reinterpret_cast<DWORD_PTR>(g_pCGInterface->GetGuildEmblem(1, wGuildId)));
             }
         }
         else if (dwKind == 1)
@@ -2619,17 +2619,17 @@ void NotifyBoundControls(DWORD dwGuildId, CFTPRuntimeTexture* pGuildEmblem, CFTP
         {
             if (bySide == 1)
             {
-                pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD>(pUnionEmblem));
+                pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD_PTR>(pUnionEmblem));
             }
             else if (bySide == 2)
             {
-                pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD>(pGuildEmblem));
-                pModel->QueryGeometryTransform(1, 0, 1, reinterpret_cast<DWORD>(pUnionEmblem));
+                pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD_PTR>(pGuildEmblem));
+                pModel->QueryGeometryTransform(1, 0, 1, reinterpret_cast<DWORD_PTR>(pUnionEmblem));
             }
         }
         else
         {
-            pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD>(pGuildEmblem));
+            pModel->QueryGeometryTransform(1, 0, 0, reinterpret_cast<DWORD_PTR>(pGuildEmblem));
         }
     }
 }

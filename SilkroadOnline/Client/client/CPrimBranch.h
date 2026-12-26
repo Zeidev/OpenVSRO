@@ -55,7 +55,7 @@ public:
     // vtable slot 1 (0xBFB580) — overrides CPrim::OnQueryName: open the archive named by the base, read the
     // bone-branch record set, instantiate each child primitive (CPrim::CreatePrimByFormat) into
     // CPrim::m_elements, then link the hierarchy. Returns 1 on success, 0 on failure.
-    virtual int OnQueryName(void* pNamePath, int nContext);
+    virtual int OnQueryName(void* pNamePath, INT_PTR nContext);
 
     // vtable slot 3 (0xBFA0F0) — overrides CPrim::WriteToArchive: write the base prim name, then append
     // the mesh-name string (length prefix + bytes). Returns 1.

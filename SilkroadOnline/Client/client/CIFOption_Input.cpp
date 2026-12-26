@@ -171,7 +171,7 @@ void* CIFOption_Input::GetSharedDispatchMetadata()
 // slot 4 (0x6F16C0)
 int CIFOption_Input::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int i = 0; i < KEY_BINDING_COUNT; ++i )
     {
         if ( nId == CONTROL_FIRST_KEY + i )

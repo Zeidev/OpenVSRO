@@ -47,7 +47,7 @@ public:
     // slot 28 (0x7A7780): pSource was dropped on the slot pTarget (arg2): a specialty package from the
     // store is bought into a trade pet, a COS item moves inside the COS, an inventory item that may be
     // stored in a pet moves into it; the refused source gets its alpha back. Always handled.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x7A6760

@@ -32,7 +32,7 @@ public:
 
     // slot 1 (0xC82050): store the base parameters, then look the material record up in the context's
     // material map and copy its colour block / mode into this modifier.
-    virtual int Initialize(int param0C, int context08, int param10, int param04, int param14);
+    virtual int Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14);
 
     // slot 2 (0xC821A0): per-tick update. Advances the frame phase through the mesh-selected callback,
     // then updates the pulsing alpha and the keyframed colours.
@@ -40,7 +40,7 @@ public:
 
     // slot 4 (0xC821F0): render pass. Programs the material/lighting render states the mesh requests and
     // writes the current material colour block to the output material struct.
-    virtual int Reserved04(int id, int param2, int* pStateFlags);
+    virtual int Reserved04(int id, INT_PTR param2, int* pStateFlags);
 
     // slot 5 (0xC82450): render teardown. Restores the material/lighting render states to their defaults.
     virtual int Reserved05(int id, int* pStateFlags);

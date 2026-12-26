@@ -71,7 +71,7 @@ public:
     virtual float IntersectRay(const D3DXVECTOR3* pOrigin, const D3DXVECTOR3* pDir);
     // CAnimationCallback slot 0 (0x9E1390, HandleMessage, `retn 0Ch`): event 100 (the drop animation
     // ended) with a pending dropped model arms TIMER_SHOW_DROPPED_MODEL. Returns 0.
-    virtual int OnAnimationEvent(int nKind, int nParam, int nExtra);
+    virtual int OnAnimationEvent(int nKind, INT_PTR nParam, int nExtra);
 
 public:
     // 0x9E1BC0: CIGIDObject base, a new (empty) model holder, no sound, no owner.

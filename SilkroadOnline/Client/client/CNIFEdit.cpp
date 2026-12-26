@@ -418,7 +418,7 @@ void CNIFEdit::OnScrollBarCommand(int /*wParam*/, int /*lParam*/)
 }
 
 // 0x47D860
-HIMC CNIFEdit::SetEditStyle(DWORD dwStyle)
+HIMC CNIFEdit::SetEditStyle(DWORD_PTR dwStyle)
 {
     HIMC hResult = (HIMC)dwStyle;
     m_dwEditStyle = dwStyle;

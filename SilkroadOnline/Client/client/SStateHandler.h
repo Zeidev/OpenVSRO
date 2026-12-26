@@ -16,7 +16,7 @@ struct SStateHandler
 {
     typedef void (CICharactor::*PFN_ENTER)(int nPrevStates);
     typedef void (CICharactor::*PFN_UPDATE)();
-    typedef void (CICharactor::*PFN_ANIM_EVENT)(int nZero, int nKind, int nParam, int nExtra);
+    typedef void (CICharactor::*PFN_ANIM_EVENT)(int nZero, int nKind, INT_PTR nParam, INT_PTR nExtra);
     typedef void (CICharactor::*PFN_LEAVE)();
 
     PFN_ENTER      pfnEnter;        // +0x00 TryEnterState, with the active states before the entry (may be NULL)

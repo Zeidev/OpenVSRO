@@ -76,7 +76,7 @@ public:
     // slot 24 (0xC254B0) deactivate the named modifier set (the mod driver's DeactivateModSet 0xC46130).
     virtual int DeactivateModSet(const LString* pName) = 0;
     // slot 25 (0xC1F120) store and return the auxiliary value.
-    virtual int SetAuxiliaryValue(int value) = 0;
+    virtual int SetAuxiliaryValue(INT_PTR value) = 0;
     // slot 26 (0xC259D0) store the empty-type source; set/clear emptyType bit 0.
     virtual FogParameter* SetEmptyTypeSource(FogParameter* source) = 0;
     // slot 27 (0xC306C0) refresh geometry and animation after a resource-set change.
@@ -92,9 +92,9 @@ public:
     // slot 32 (0xC2F770) stop a node rotation (erase immediately or target zero).
     virtual int StopNodeRotation(const LString& name, int immediate) = 0;
     // slot 33 (0xC30CF0) StartAfterimage on channel 0.
-    virtual int StartFirstAfterimage(DWORD key, DWORD lifetime, DWORD arg4, DWORD arg5, DWORD arg6, int colored) = 0;
+    virtual int StartFirstAfterimage(DWORD key, DWORD lifetime, DWORD_PTR arg4, DWORD arg5, DWORD arg6, int colored) = 0;
     // slot 34 (0xC30D20) StartAfterimage on channel 1.
-    virtual int StartSecondAfterimage(DWORD key, DWORD lifetime, DWORD arg4, DWORD arg5, DWORD arg6, int colored) = 0;
+    virtual int StartSecondAfterimage(DWORD key, DWORD lifetime, DWORD_PTR arg4, DWORD arg5, DWORD arg6, int colored) = 0;
     // slot 35 (0xC275A0) clear both afterimage position-active bytes.
     virtual void ClearAllAfterimagePositions() = 0;
     // slot 36 (0xC275C0) clear the first afterimage position-active byte.
@@ -106,7 +106,7 @@ public:
     // slot 39 (0xC253B0) resource(1)'s CResObject::m_bHasSerializedMesh (+0x310); FALSE without one.
     virtual BOOL HasResourceSerializedMesh() = 0;
     // slot 40 (0xC29A40) gated geometry-intersection test.
-    virtual int TestGeometryIntersection(int a, int b, int c) = 0;
+    virtual int TestGeometryIntersection(INT_PTR a, INT_PTR b, INT_PTR c) = 0;
     // slot 41 (0xC2F460) Clear then copy general-info and init the FX manager.
     virtual int ApplyGeneralInfo(const void* info) = 0;
     // slot 42 (0xC2BBB0) find or create a named cached animation.
@@ -130,7 +130,7 @@ public:
                                         DWORD dwStage1ColorOp, const float* pColorFrom, const float* pColorTo,
                                         DWORD dwPulsePeriod, BOOL bAlphaTest) = 0;
     // slot 51 (0xC30C20) find/create a pooled palette and configure its effect.
-    virtual int ConfigurePaletteModifier(int arg2, int arg3, int arg4, int arg5, int arg6, float arg7, int arg8) = 0;
+    virtual int ConfigurePaletteModifier(int arg2, INT_PTR arg3, INT_PTR arg4, INT_PTR arg5, int arg6, float arg7, int arg8) = 0;
     // slot 52 (0xC2BD20) destroy/pool-release palettes and clear the map.
     virtual void ClearPaletteModifiers() = 0;
     // slot 53 (0xC1F130) return m_yaw.
@@ -162,7 +162,7 @@ public:
     // slot 64 (0xC2B870) refresh flag aggregates; rebuild dirty geometry.
     virtual void RefreshResourceAnimations() = 0;
     // slot 65 (0xC2B1D0) find geometry, forward to SetMaterialPairOverride (historical name differs).
-    virtual int QueryGeometryTransform(DWORD key, DWORD arg3, DWORD arg4, DWORD arg5) = 0;
+    virtual int QueryGeometryTransform(DWORD key, DWORD arg3, DWORD arg4, DWORD_PTR arg5) = 0;
     // slot 66 (0xC25930) return flags & 0x10 (afterimage, not normalized bool).
     virtual int GetAfterimageFlag() = 0;
 };

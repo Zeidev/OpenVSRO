@@ -13,7 +13,7 @@ CRTModDyVertex::CRTModDyVertex()
 CRTModDyVertex::~CRTModDyVertex() {}
 
 // 0xC84310
-int CRTModDyVertex::Initialize(int param0C, int context08, int param10, int param04, int param14)
+int CRTModDyVertex::Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14)
 {
     return CRTMod::Initialize(param0C, context08, param10, param04, param14) != 0;
 }

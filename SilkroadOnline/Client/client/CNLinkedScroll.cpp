@@ -28,7 +28,7 @@ int CNLinkedScroll::SetLinkedScroll(CNIFScrollBar* pLinked)
         UpdateScrollRange();
         return 0;
     }
-    return (int)pOld;
+    return (int)(INT_PTR)pOld;
 }
 
 // 0x479560

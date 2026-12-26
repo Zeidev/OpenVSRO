@@ -72,7 +72,7 @@ CNIFWnd::CNIFWnd()   // : CGWnd() (0xB9E270), CNIFTextBoard() (0x470400), then t
 
     // The default font (checked access: an empty table is a range failure, 0x4942B0).
     SNGFont* pFont = g_NGFontCharManager.m_fonts[0];
-    m_fontContextHandle = (DWORD)pFont;
+    m_fontContextHandle = (DWORD_PTR)pFont;
     m_font.SetFont(pFont);
     CNIFWnd::SetText(s_emptyWide);
     m_currentPrimaryTexture = 0;

@@ -446,7 +446,7 @@ void CNIFAlchemyWnd::ResetActiveSubwindow()
 }
 
 // slot 28 (0x59DCA0)
-char CNIFAlchemyWnd::DefaultReject(CGWnd* pSource, int /*arg2*/, int /*nDepth*/)
+char CNIFAlchemyWnd::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     if ( m_bBusy == 1 )
         return 0;

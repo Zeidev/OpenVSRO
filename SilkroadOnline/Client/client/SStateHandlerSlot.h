@@ -14,7 +14,7 @@ struct SStateHandlerSlot
     BYTE  byState;      // +0x00 the state number (TryEnterState)
     BYTE  abyPad01[3];  // +0x01
     DWORD dwData04;     // +0x04 handler data
-    int   nParam;       // +0x08 the entry parameter (TryEnterState)
+    INT_PTR   nParam;       // +0x08 the entry parameter (TryEnterState)
     DWORD dwData0C;     // +0x0C handler data
     int   nTimer;       // +0x10 -1 after construction
 };

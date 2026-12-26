@@ -178,7 +178,7 @@ void* CIFStore::GetSharedDispatchMetadata()
 // slot 4 (0x6CEA10)
 int CIFStore::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int i = 0; i < TAB_COUNT; ++i )
     {
         if ( nId == CONTROL_TAB + i )
@@ -432,7 +432,7 @@ int CIFStore::SetVisible(unsigned char bVisible)
 }
 
 // slot 28 (0x6D1400): the target and the depth are not used.
-char CIFStore::DefaultReject(CGWnd* pSource, int /*arg2*/, int /*nDepth*/)
+char CIFStore::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     CIFSlotWithHelp* pSlot = static_cast<CIFSlotWithHelp*>(pSource);
 

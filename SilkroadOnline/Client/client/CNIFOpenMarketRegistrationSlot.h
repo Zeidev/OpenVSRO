@@ -46,7 +46,7 @@ public:
     virtual void OnWndMessage(const MSG* pMsg);
     // slot 28 (0x5F39A0): a drop on the row goes to the registration page (the grandparent) with this
     // row as the target. Its answer.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x5F49D0

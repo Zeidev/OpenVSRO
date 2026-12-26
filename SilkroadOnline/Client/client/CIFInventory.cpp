@@ -310,7 +310,7 @@ void* CIFInventory::GetSharedDispatchMetadata()
 // slot 4 (0x6AF4E0)
 int CIFInventory::ReturnMinusOneForArgument(void* pId)
 {
-    const unsigned int nId = (unsigned int)pId;
+    const unsigned int nId = (unsigned int)(UINT_PTR)pId;
     const unsigned int nTabs = (unsigned int)m_vecTabs.size();
     if ( nId < CONTROL_TAB_BASE || nId >= nTabs + CONTROL_TAB_BASE )
         return -1;
@@ -328,7 +328,7 @@ char CIFInventory::OnCreate(int /*nParam*/)
     m_resource.SetResourceNameAndHash(s_szLayout);
     m_resource.CreateControlsFromLayout(LString("Create"), this);
     m_pGoldText = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_GOLD_TEXT, true));
-    m_pGoldText->m_dw1EC = (DWORD)this;     // the gold line reports to the inventory
+    m_pGoldText->m_dw1EC = (DWORD_PTR)this;     // the gold line reports to the inventory
     m_pGoldButton = m_resource.FindValueByKey(CONTROL_GOLD_BUTTON, true);
     return 1;
 }
@@ -1500,7 +1500,7 @@ void CIFInventory::RefreshInventory()
 }
 
 // slot 28 (0x6B5B80): arg2 is the inventory slot the window pSource was dropped on.
-char CIFInventory::DefaultReject(CGWnd* pSource, int arg2, int /*nDepth*/)
+char CIFInventory::DefaultReject(CGWnd* pSource, INT_PTR arg2, int /*nDepth*/)
 {
     CIFSlotWithHelp* pTarget = reinterpret_cast<CIFSlotWithHelp*>(arg2);
     if ( !pTarget )

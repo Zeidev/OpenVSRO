@@ -439,7 +439,7 @@ int CIFEquipment::SetVisible(unsigned char bVisible)
 }
 
 // slot 28 (0x6AD180)
-char CIFEquipment::DefaultReject(CGWnd* pSource, int /*arg2*/, int /*nDepth*/)
+char CIFEquipment::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     CIFSlotWithHelp* pSourceSlot = static_cast<CIFSlotWithHelp*>(pSource);
     if ( pSourceSlot->GetSlotKind() != SLOT_KIND_INVENTORY )

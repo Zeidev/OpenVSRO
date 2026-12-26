@@ -54,7 +54,7 @@ public:
     // 0xC53C90 (CCompoundObj's queued command 3): stop (reset, take off, report to the sink) every
     // playing animation of the types in nTypeMask (bit 0 cyclic, bit 1 one-shot) bound to dwBindingKey
     // (0: all), and clear the cycle.
-    void StopAnimations(int nTypeMask, DWORD dwBindingKey);
+    void StopAnimations(int nTypeMask, DWORD_PTR dwBindingKey);
     // 0xC53DC0: whether pAnimation is on the list of nAniType.
     BOOL IsPlaying(int nAniType, CRTAnimation* pAnimation);
     // 0xC53E20: an empty per-animation pass (it calls an empty function for each one).

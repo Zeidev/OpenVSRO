@@ -439,7 +439,7 @@ int CIDecoSkill::BeginSkill(CICharactor* pCaster, int nSkillId)
     if (m_anAnimation[PHASE_CAST] != -1 || m_anAnimation[PHASE_ACTION] != -1 || m_anAnimation[PHASE_END] != -1)
     {
         m_bCastState = 1;
-        m_pCaster->TryEnterState(CHAR_STATE_CAST, (int)this);
+        m_pCaster->TryEnterState(CHAR_STATE_CAST, (INT_PTR)this);
     }
     if (m_bCastAnimating)
         m_pCaster->ClearState(CHAR_STATE_STAND);
@@ -535,7 +535,7 @@ int CIDecoSkill::BeginSkillAction(DWORD dwInstanceId, CIGIDObject* pCaster, int 
     if (m_anAnimation[PHASE_CAST] != -1 || m_anAnimation[PHASE_ACTION] != -1 || m_anAnimation[PHASE_END] != -1)
     {
         m_bCastState = 1;
-        m_pCaster->TryEnterState(CHAR_STATE_CAST, (int)this);
+        m_pCaster->TryEnterState(CHAR_STATE_CAST, (INT_PTR)this);
     }
     if (m_bCastAnimating)
         m_pCaster->ClearState(CHAR_STATE_STAND);
@@ -621,7 +621,7 @@ void CIDecoSkill::StartSkillAction(DWORD dwInstanceId, CICharactor* pCaster, con
         m_pCaster->ClearState(CHAR_STATE_STAND);
         m_bCastAnimating  = 1;
         m_anAnimation[4]  = (short)m_pEffectDef->aawAnimation[4][0];
-        m_dwAnimHandle    = (DWORD)m_pCaster->SetAnimation(m_pAnimationName, m_anAnimation[4], kAnimationBlendMs,
+        m_dwAnimHandle    = (DWORD_PTR)m_pCaster->SetAnimation(m_pAnimationName, m_anAnimation[4], kAnimationBlendMs,
                                                            kAnimationBlendMs, 0, m_pCaster->m_fHwanSpeedRatio,
                                                            kAnimationRange);
     }
@@ -850,11 +850,11 @@ int CIDecoSkill::AdvanceSkillPhase()
         // A caster carrying a registered rider plays it on its own model only.
         CICharactor* pRider = m_pCaster->GetRiderObject();
         if (pRider && pRider->m_dwGID)
-            m_dwAnimHandle = (DWORD)m_pCaster->m_pAnimation->PlayNamedAnimationWithFallback(
+            m_dwAnimHandle = (DWORD_PTR)m_pCaster->m_pAnimation->PlayNamedAnimationWithFallback(
                 m_pAnimationName, m_anAnimation[byPhase], kAnimationBlendMs, kAnimationBlendMs, 0,
                 m_pCaster->m_fHwanSpeedRatio, kAnimationRange);
         else
-            m_dwAnimHandle = (DWORD)m_pCaster->SetAnimation(m_pAnimationName, m_anAnimation[byPhase],
+            m_dwAnimHandle = (DWORD_PTR)m_pCaster->SetAnimation(m_pAnimationName, m_anAnimation[byPhase],
                                                             kAnimationBlendMs, kAnimationBlendMs, 0,
                                                             m_pCaster->m_fHwanSpeedRatio, kAnimationRange);
         m_pCaster->ApplyActionFlagRule(1, 1, m_pEffectDef->byColumn02 == 1, NULL, 0, 0, 0);
@@ -916,7 +916,7 @@ void CIDecoSkill::StartAnimation()
     }
     const int nAnimation = m_anAnimation[m_byPhase];
     if (nAnimation != -1)
-        m_dwAnimHandle = (DWORD)m_pCaster->SetAnimation(m_pAnimationName, nAnimation, kAnimationBlendMs,
+        m_dwAnimHandle = (DWORD_PTR)m_pCaster->SetAnimation(m_pAnimationName, nAnimation, kAnimationBlendMs,
                                                         kAnimationBlendMs, 0, m_pCaster->m_fHwanSpeedRatio,
                                                         kAnimationRange);
     m_pCaster->ApplyActionFlagRule(1, 1, m_pEffectDef->byColumn02 == 1, NULL, 0, 0, 0);

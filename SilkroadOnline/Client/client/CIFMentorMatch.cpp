@@ -212,7 +212,7 @@ void* CIFMentorMatch::GetSharedDispatchMetadata()
 // slot 4 (0x769370)
 int CIFMentorMatch::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     if ( nId >= CONTROL_ROW && nId <= CONTROL_ROW_LAST )
         return CONTROL_ROW;
     if ( nId >= CONTROL_HEADER && nId <= CONTROL_HEADER_LAST )
@@ -370,7 +370,7 @@ void CIFMentorMatch::ShowRegisterBox(const char* pszState)
         CGWnd::CreateWnd(this, &g_CIFMessageBoxRuntimeClass, &rc, CONTROL_REGISTER_BOX, 0));
     m_pRegisterBox->SwitchBoxType(CIFMessageBox::LAYOUT_MENTOR);
     g_pCGInterface->CenterWndOnScreen(m_pRegisterBox, 0);
-    m_pRegisterBox->SetParam("state", (DWORD)pszState);
+    m_pRegisterBox->SetParam("state", (DWORD_PTR)pszState);
     m_pRegisterBox->SetVisible(1);
 }
 
@@ -457,7 +457,7 @@ void CIFMentorMatch::ShowJoinProgress(char bShow, LString /*strRequester*/, LStr
         {
             m_resource.CreateControlsFromLayout(LString("JoinProgress"), this);
             CIFWnd* pProgress = m_resource.FindValueByKey(CONTROL_JOIN_PROGRESS, true);
-            g_pCGInterface->CenterWndOnScreen(pProgress, (int)this);
+            g_pCGInterface->CenterWndOnScreen(pProgress, (INT_PTR)this);
             const LWString strEmpty;
             static_cast<CIFPartyJoinProgress*>(pProgress)->SetJoinState(CIFPartyJoinProgress::STATE_MENTOR_MATCH,
                                                                         &strEmpty, &strEmpty);

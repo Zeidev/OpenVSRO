@@ -84,7 +84,7 @@ CPrimMtrl::~CPrimMtrl()
 // 0xBF93D0
 int CPrimMtrl::Load(void* pArchive, void* pOwner)
 {
-    m_field08 = reinterpret_cast<int>(pOwner);   // base +0x08 = the owning CPrimMtrlSet
+    m_field08 = reinterpret_cast<INT_PTR>(pOwner);   // base +0x08 = the owning CPrimMtrlSet
     *static_cast<CJArchiveFm*>(pArchive) >> m_data;   // 0xBF9270
     LoadTexture();
     return 1;

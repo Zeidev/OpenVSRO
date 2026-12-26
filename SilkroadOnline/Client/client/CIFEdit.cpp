@@ -352,7 +352,7 @@ void CIFEdit::OnScrollBarCommand(int /*wParam*/, int /*lParam*/)
 }
 
 // 0x635070
-HIMC CIFEdit::SetEditStyle(DWORD dwStyle)
+HIMC CIFEdit::SetEditStyle(DWORD_PTR dwStyle)
 {
     HIMC hResult = (HIMC)dwStyle;
     m_dwEditStyle = dwStyle;

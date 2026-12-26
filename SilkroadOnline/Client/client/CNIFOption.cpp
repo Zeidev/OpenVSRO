@@ -605,7 +605,7 @@ void CNIFOption::RefreshGraphicsRows()
 int CNIFOption::SelectConfigResolution()
 {
     const SDisplayConfig& config = GetCurrentConfig();
-    DWORD dwModeData = 0;
+    DWORD_PTR dwModeData = 0;
     int nRow = 0;
     for ( LList<D3DDISPLAYMODE*>::Type::iterator it = m_listDisplayModes.begin(); it != m_listDisplayModes.end();
           ++it, ++nRow )
@@ -682,7 +682,7 @@ void CNIFOption::InitializeGraphicsOptions()
                 continue;
             ++nModeRows;
             m_pResolutionCombo->AppendItem(szText);
-            m_listCtrl.AddItem(-1, LWString(szText), reinterpret_cast<DWORD>(pMode), 0);
+            m_listCtrl.AddItem(-1, LWString(szText), reinterpret_cast<DWORD_PTR>(pMode), 0);
             if ( pMode->Width == 1280 && pMode->Height == 1024 )
                 m_nDefaultModeIndex = m_listCtrl.GetContentExtent() - 1;
         }
@@ -823,7 +823,7 @@ void CNIFOption::ApplyGraphicsSettings()
     {
         // (The original first walks m_listDisplayModes to the row, only for the iterator check.)
         m_nAppliedModeIndex = nModeRow;
-        DWORD dwModeData = 0;
+        DWORD_PTR dwModeData = 0;
         m_listCtrl.GetItemData(nModeRow, &dwModeData);
         D3DDISPLAYMODE* pMode = reinterpret_cast<D3DDISPLAYMODE*>(dwModeData);
         pMode->RefreshRate = 0;
@@ -891,7 +891,7 @@ void CNIFOption::SelectDisplayMode(BYTE byConfig)
         StoreQualityLevels(&config.custom);
 
     // Both configurations take the chosen resolution and brightness.
-    DWORD dwModeData = 0;
+    DWORD_PTR dwModeData = 0;
     if ( !m_listCtrl.GetItemData(m_pResolutionCombo->GetSelection(), &dwModeData) )
         BSAssertDialog(0x3DF, kOptionSourceFile, "NULL");
     D3DDISPLAYMODE* pMode = reinterpret_cast<D3DDISPLAYMODE*>(dwModeData);

@@ -150,7 +150,7 @@ public:
     // when Windows refuses the font.
     char AddTrackedFontResource(const char* pszPath);
     // 0xBA5460: the font handle (the SNGFont* face record) at nIndex of m_fonts.
-    int GetFontHandle(UINT nIndex);
+    INT_PTR GetFontHandle(UINT nIndex);
 
     // --- constant state getters of the battery / power display (CCountBox), compiled in the CGame range ---
     // 0x835620: the battery part of the window is available. 0.

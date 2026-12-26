@@ -411,7 +411,7 @@ float CIItem::IntersectRay(const D3DXVECTOR3* pOrigin, const D3DXVECTOR3* pDir)
 }
 
 // 0x9E1390 (CAnimationCallback slot 0)
-int CIItem::OnAnimationEvent(int nKind, int /*nParam*/, int /*nExtra*/)
+int CIItem::OnAnimationEvent(int nKind, INT_PTR /*nParam*/, int /*nExtra*/)
 {
     if (nKind == kAnimEventDropEnded && m_pDroppedModel)
         AddTimer(TIMER_SHOW_DROPPED_MODEL, kShowModelDelayMs);

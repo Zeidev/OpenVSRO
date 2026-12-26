@@ -201,7 +201,7 @@ DWORD CICMonster::FindNearestMonsterGID()
 // --- slots ---------------------------------------------------------------------------------------------
 
 // 0x9D3E70 (slot 15)
-void CICMonster::OnTransformChanged(int nKind, int nParam)
+void CICMonster::OnTransformChanged(int nKind, INT_PTR nParam)
 {
     if (nKind == TRANSFORM_STATUS)
     {
@@ -417,7 +417,7 @@ bool CICMonster::CanAttack(int /*nUnused*/)
 }
 
 // 0x534B50 (slot 51)
-int CICMonster::HandleEvent()
+INT_PTR CICMonster::HandleEvent()
 {
     return (int)m_dwEventData;
 }

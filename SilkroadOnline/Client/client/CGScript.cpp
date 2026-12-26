@@ -1383,7 +1383,7 @@ void CGScript::Parse_S_ObjectAniToNameDel(CScriptCommandBase** ppCommand, CStrin
         strName.assign(strName.substr(nOpen + 1, nClose - nOpen - 1), 0, LWString::npos);
     ExpandText(strName);
     LowerString(strName);
-    pCommand->m_dwAnimation = reinterpret_cast<DWORD>(FindAnimationHandle(strName));
+    pCommand->m_dwAnimation = reinterpret_cast<DWORD_PTR>(FindAnimationHandle(strName));
 }
 
 // 0x5274D0
@@ -3684,9 +3684,9 @@ int CGScript::Process_S_DecoEftAdd(CScriptCommandBase* pCommandBase)
         const LString strPart = WideToLString(pCommand->m_strPart);
         const LString strEffect = WideToLString(pCommand->m_strEffect);
         // ICompoundObj slot 51 takes the pointers as int arguments
-        pObject->GetCompoundObj()->ConfigurePaletteModifier(1, reinterpret_cast<int>(&strEffect),
-                                                            reinterpret_cast<int>(&strPart),
-                                                            reinterpret_cast<int>(&pCommand->m_vOffset),
+        pObject->GetCompoundObj()->ConfigurePaletteModifier(1, reinterpret_cast<INT_PTR>(&strEffect),
+                                                            reinterpret_cast<INT_PTR>(&strPart),
+                                                            reinterpret_cast<INT_PTR>(&pCommand->m_vOffset),
                                                             pCommand->m_bOption, pCommand->m_fValue,
                                                             (int)pCommand->m_dwDurationMs);
     }

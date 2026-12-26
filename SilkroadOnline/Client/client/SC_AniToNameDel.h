@@ -16,7 +16,7 @@ public:
     SC_AniToNameDel() {}
 
     DWORD m_dwObjectId;                     // +0x0C
-    DWORD m_dwAnimation;                    // +0x10 the animation handle (S_ObjectAniToNameDel) or index (S_ObjectAniToIndexDel)
+    DWORD_PTR m_dwAnimation;                    // +0x10 the animation handle (S_ObjectAniToNameDel) or index (S_ObjectAniToIndexDel)
 };
 
 C_ASSERT(offsetof(SC_AniToNameDel, m_dwObjectId) == 0x0C);

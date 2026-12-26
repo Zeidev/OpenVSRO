@@ -31,7 +31,7 @@ typedef int           (__thiscall* FnRtRender)   (SParticleRuntime*);           
 typedef int           (__thiscall* FnRtStop)     (SParticleRuntime*);                        // +0x08
 typedef void          (__thiscall* FnRtNotify)   (SParticleRuntime*, int enabled);           // +0x10
 typedef unsigned char (__thiscall* FnRtStatus)   (SParticleRuntime*);                        // +0x14
-typedef int           (__thiscall* FnRtForward)  (SParticleRuntime*, DWORD argument);        // +0x18
+typedef int           (__thiscall* FnRtForward)  (SParticleRuntime*, DWORD_PTR argument);      // +0x18
 typedef int           (__thiscall* FnRtTransform)(SParticleRuntime*, const float* world);    // +0x1C
 typedef void          (__thiscall* FnRtScale)    (SParticleRuntime*, float scale);           // +0x28
 typedef int           (__thiscall* FnRtSetValue) (SParticleRuntime*, DWORD value);           // +0x30
@@ -181,7 +181,7 @@ struct ParticleEntry
     int  UpdateRuntime();                                     // 0xC80FF0
     int  RuntimeStatus();                                     // 0xC81040
     BOOL IsActive();                                          // 0xC81060
-    void ForwardRuntime(DWORD argument);                     // 0xC81150
+    void ForwardRuntime(DWORD_PTR argument);                     // 0xC81150
     void ReleaseOrDetach();                                   // 0xC80F60
     void TickDelay(UINT delta);                               // 0xC81410
     void Render();                                            // 0xC81450
@@ -308,7 +308,7 @@ BOOL ParticleEntry::IsActive()
 }
 
 // 0xC81150
-void ParticleEntry::ForwardRuntime(DWORD argument)
+void ParticleEntry::ForwardRuntime(DWORD_PTR argument)
 {
     if (runtime)
         runtime->vtbl->Forward(runtime, argument);
@@ -373,7 +373,7 @@ int ParticleEntry::SetEnabled(int enable, int forceNotify)
 int ParticleEntry::Notify(int create)
 {
     SParticleFactory* factory = reinterpret_cast<SParticleFactory*>(g_GlobalObj.GetEffectManager());
-    int result = reinterpret_cast<int>(factory);
+    int result = (int)reinterpret_cast<INT_PTR>(factory);
     if (factory && !delayRemaining)
     {
         if (create)
@@ -630,7 +630,7 @@ void CRTModParticle::DestroyEntries()
 
 // slot 1 (0xC77A20): base-init, then one entry per source keyframe. BUG: resize precedes creation, so a
 // mid-way failure leaves earlier entries and trailing null slots; the forwarding loops do not null-check.
-int CRTModParticle::Initialize(int param0C, int context08, int param10, int param04, int param14)
+int CRTModParticle::Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14)
 {
     if (!CRTMod::Initialize(param0C, context08, param10, param04, param14))
         return 0;
@@ -797,10 +797,10 @@ int CRTModParticle::Reserved12()
 }
 
 // slot 13 (0xC76D80): forward an argument to every entry's runtime.
-int CRTModParticle::Reserved13(int argument)
+int CRTModParticle::Reserved13(INT_PTR argument)
 {
     for (LVector<CEffectParticle*>::Type::iterator it = m_entries.begin(); it != m_entries.end(); ++it)
-        AsEntry(*it)->ForwardRuntime(static_cast<DWORD>(argument));
+        AsEntry(*it)->ForwardRuntime(static_cast<DWORD_PTR>(argument));
     return 0;
 }
 

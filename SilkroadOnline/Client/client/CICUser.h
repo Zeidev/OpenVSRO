@@ -83,7 +83,7 @@ public:
     virtual void Render();
     // 0x9DEA30 (slot 15): with TRANSFORM_STATUS draw the job / name-flag / siege / guild icons and the
     // guild label around the name; then CICharactor's handler.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x9DB940 (slot 16, UpdateModel): with a loaded model, recolour the equipment and refresh it.
     virtual void RefreshModel();
     // 0x9DAF10 (slot 19): states 4 / 6 / 7 of the visibility mode despawn immediately; the name leaves
@@ -107,7 +107,7 @@ public:
     // hostile guilds.
     virtual bool CanAttack(int bForce);
     // 0x9DB010 (slot 51, GetModelSlotSix): the item shown in equipment slot 6.
-    virtual int HandleEvent();
+    virtual INT_PTR HandleEvent();
     // 0x9DB160 (slot 52): job type 0, job level 1, then CICharactor's.
     virtual void ResetReferenceData();
     // 0x9DB9E0 (slot 53, OnStateEnter): STATE_BIT_WEAPON_AURA / STATE_BIT_SWORD_CHAIN effects.

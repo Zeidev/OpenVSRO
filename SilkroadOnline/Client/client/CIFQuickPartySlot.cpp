@@ -279,10 +279,10 @@ void CIFQuickPartySlot::UpdateChildrenAndOrder()
 }
 
 // slot 28 (0x6D8420)
-char CIFQuickPartySlot::DefaultReject(CGWnd* pSource, int /*arg2*/, int nDepth)
+char CIFQuickPartySlot::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int nDepth)
 {
     PlayUISound(s_szCloseSound);
-    return GetParent()->DefaultReject(pSource, (int)this, nDepth + 1);
+    return GetParent()->DefaultReject(pSource, (INT_PTR)this, nDepth + 1);
 }
 
 // slot 30 (0x6D8500)

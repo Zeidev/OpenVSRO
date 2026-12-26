@@ -79,12 +79,12 @@ public:
     // 0x9D20D0 (slot 10): draw the character (and its ride), its attached decorations and labels.
     virtual void Render();
     // 0x9C74F0 (slot 13, QueryModelInterface): message 0x10000001 returns the engine model.
-    virtual int OnEntityMessage(DWORD dwMessage, DWORD dwParam);
+    virtual INT_PTR OnEntityMessage(DWORD dwMessage, DWORD dwParam);
     // 0x9CD390 (slot 14, SetEffectOption): shift the model by the region-change offset, then every
     // attached decoration.
     virtual void OnRegionShift(const D3DXVECTOR3* pOffset);
     // 0x9CF1B0 (slot 15, OnMessage).
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x9D11C0 (slot 20, CanSelect): selectable = visible, not hidden, ride not hidden, and drawn in
     // capture mode.
     virtual bool IsVisible();
@@ -145,7 +145,7 @@ public:
     // 0x9CFCF0 (slot 50): stop every animation command of the ride, the rider and self.
     virtual void ResetAnimation();
     // 0x52EA30 (slot 51): 0.
-    virtual int HandleEvent();
+    virtual INT_PTR HandleEvent();
     // 0x9CA510 (slot 52).
     virtual void ResetReferenceData();
     // 0x52EA40 (slot 53, shared nullsub `retn 4`): TryEnterState calls it before the enter handler
@@ -160,7 +160,7 @@ public:
 
     // CAnimationCallback slot 0 (0x9CB980, this = the callback base at +0x54): kind 0 plays the event
     // sound, 5 / 6 switch the point light, 1 / 2 / 100 go to the active state handlers.
-    virtual int OnAnimationEvent(int nKind, int nParam, int nExtra);
+    virtual int OnAnimationEvent(int nKind, INT_PTR nParam, int nExtra);
 
 public:
     // 0x9D2AD0
@@ -212,7 +212,7 @@ public:
     // --- states -----------------------------------------------------------------------------------
     // 0x9C9920: enter state nState with nParam: check the masks of its handler entry, leave the
     // states of its clear mask, run its enter handler, then OnStateEntered (slot 35). 0 = refused.
-    BYTE TryEnterState(BYTE nState, int nParam);
+    BYTE TryEnterState(BYTE nState, INT_PTR nParam);
     // 0x9C8810: leave state nState when it is active.
     void ClearState(int nState);
     // 0x9CA2F0: riding (state 12) on / off.
@@ -233,11 +233,11 @@ public:
     // (nKind 1 / 2 / 100, nParam the play handle, nExtra the SAnimationEventKey of a kind-2 event).
     // State 1: 0xA59CC0 / 0xA59E30 / 0xA59400.
     void State1_Enter(int nPrevStates);
-    void State1_AnimEvent(int nZero, int nKind, int nParam, int nExtra);
+    void State1_AnimEvent(int nZero, int nKind, INT_PTR nParam, INT_PTR nExtra);
     void State1_Leave();
     // State 2 (a skill cast; the slot parameter is the CIDecoSkill): 0xA59FC0 / 0xA59970 / 0xA599D0.
     void State2_Enter(int nPrevStates);
-    void State2_AnimEvent(int nZero, int nKind, int nParam, int nExtra);
+    void State2_AnimEvent(int nZero, int nKind, INT_PTR nParam, INT_PTR nExtra);
     void State2_Leave();
     // State 3: 0xA5A160 / 0xA59430.
     void State3_Enter(int nPrevStates);
@@ -255,7 +255,7 @@ public:
     void State6_Leave();
     // State 7 (an idle emote): 0xA59460 / 0xA59540 / 0xA59560.
     void State7_Enter(int nPrevStates);
-    void State7_AnimEvent(int nZero, int nKind, int nParam, int nExtra);
+    void State7_AnimEvent(int nZero, int nKind, INT_PTR nParam, INT_PTR nExtra);
     void State7_Leave();
     // State 8 (standing): 0xA59640 / 0xA59660.
     void State8_Enter(int nPrevStates);
@@ -263,22 +263,22 @@ public:
     // State 9 (moving): 0xA59680 / 0xA59710 / 0xA5A3F0 (footsteps) / 0xA5A6B0.
     void State9_Enter(int nPrevStates);
     void State9_Update();
-    void State9_AnimEvent(int nZero, int nKind, int nParam, int nExtra);
+    void State9_AnimEvent(int nZero, int nKind, INT_PTR nParam, INT_PTR nExtra);
     void State9_Leave();
     // State 10: 0xA59A00 / 0xA59A60 / 0xA59AA0.
     void State10_Enter(int nPrevStates);
-    void State10_AnimEvent(int nZero, int nKind, int nParam, int nExtra);
+    void State10_AnimEvent(int nZero, int nKind, INT_PTR nParam, INT_PTR nExtra);
     void State10_Leave();
     // State 11: 0xA59B10 / 0xA59B70 / 0xA59B90 (empty).
     void State11_Enter(int nPrevStates);
-    void State11_AnimEvent(int nZero, int nKind, int nParam, int nExtra);
+    void State11_AnimEvent(int nZero, int nKind, INT_PTR nParam, INT_PTR nExtra);
     void State11_Leave();
     // State 12 (riding): 0xA59BA0 / 0xA59BB0 (both empty).
     void State12_Enter(int nPrevStates);
     void State12_Leave();
     // State 13 (the slot parameter is a motion offset): 0xA59BC0 / 0xA59C30 / 0xA59C40.
     void State13_Enter(int nPrevStates);
-    void State13_AnimEvent(int nZero, int nKind, int nParam, int nExtra);
+    void State13_AnimEvent(int nZero, int nKind, INT_PTR nParam, INT_PTR nExtra);
     void State13_Leave();
     // State 14: 0xA59AC0 / 0xA59AF0.
     void State14_Enter(int nPrevStates);

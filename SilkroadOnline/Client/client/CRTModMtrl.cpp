@@ -99,7 +99,7 @@ char* CRTModMtrl::GetNameStorage()
 }
 
 // 0xC82050 (vslot 1)
-int CRTModMtrl::Initialize(int param0C, int context08, int param10, int param04, int param14)
+int CRTModMtrl::Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14)
 {
     int result = CRTMod::Initialize(param0C, context08, param10, param04, param14);
     if (!result)
@@ -303,7 +303,7 @@ unsigned CRTModMtrl::FrameAdvanceClamp(CRTModMtrl* self, int dt)
 }
 
 // 0xC821F0 (vslot 4)
-int CRTModMtrl::Reserved04(int id, int param2, int* pStateFlags)
+int CRTModMtrl::Reserved04(int id, INT_PTR param2, int* pStateFlags)
 {
     int result = MeetsContextThreshold();
     if (!result)
@@ -378,7 +378,7 @@ int CRTModMtrl::Reserved04(int id, int param2, int* pStateFlags)
     }
 
     *pStateFlags |= 0x10000000u;
-    return reinterpret_cast<int>(pStateFlags);
+    return (int)reinterpret_cast<INT_PTR>(pStateFlags);
 }
 
 // 0xC82450 (vslot 5)

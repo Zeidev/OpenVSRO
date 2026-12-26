@@ -86,7 +86,7 @@ void* CIFQuest::GetSharedDispatchMetadata()
 // slot 4 (0x6DBEC0)
 int CIFQuest::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     if ( nId < ROW_ID_BASE || nId >= ROW_ID_END )
         return -1;
     return ROW_ID_BASE;

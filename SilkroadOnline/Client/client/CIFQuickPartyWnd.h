@@ -51,7 +51,7 @@ public:
     // slot 17 (0x6D9600): the bar itself takes no input (0).
     virtual char DispatchInputTree(MSG* pMsg);
     // slot 28 (0x6DB5E0): a quick party slot dropped on another one swaps the two members. Always 1.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x6DAE00

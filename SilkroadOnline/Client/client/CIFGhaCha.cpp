@@ -185,7 +185,7 @@ void* CIFGhaCha::GetSharedDispatchMetadata()
 // slot 4 (0x745950)
 int CIFGhaCha::ReturnMinusOneForArgument(void* pId)
 {
-    const unsigned int nId = (unsigned int)pId;
+    const unsigned int nId = (unsigned int)(UINT_PTR)pId;
     const unsigned int nTabs = (unsigned int)m_vecInventoryTabs.size();
     if ( nId >= CONTROL_INVENTORY_TAB && nId < CONTROL_INVENTORY_TAB + nTabs )
         return CONTROL_INVENTORY_TAB;
@@ -725,7 +725,7 @@ void CIFGhaCha::OnTimer(DWORD dwTimerId)
 }
 
 // slot 28 (0x749A30)
-char CIFGhaCha::DefaultReject(CGWnd* pSource, int arg2, int /*nDepth*/)
+char CIFGhaCha::DefaultReject(CGWnd* pSource, INT_PTR arg2, int /*nDepth*/)
 {
     if ( s_bDrawing || m_byPlayState != PLAY_NEED_COIN || !CanDrop(pSource, reinterpret_cast<CGWnd*>(arg2)) )
         return 1;

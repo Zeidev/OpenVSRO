@@ -97,7 +97,7 @@ void* CIFCheckConfirmWnd::GetSharedDispatchMetadata()
 // slot 4 (0x753720)
 int CIFCheckConfirmWnd::ReturnMinusOneForArgument(void* pId)
 {
-    const unsigned int nId = (unsigned int)pId;
+    const unsigned int nId = (unsigned int)(UINT_PTR)pId;
     if ( nId < CONTROL_CHECK_FIRST || nId >= CONTROL_CHECK_FIRST + m_vecChecks.size() )
         return -1;
     for ( unsigned int i = 0; i < m_vecChecks.size(); ++i )

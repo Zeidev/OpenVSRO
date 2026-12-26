@@ -166,7 +166,7 @@ namespace
         return g_GlobalObj.m_pRenderer;
     }
 
-    SNavCellView* AsNavCell(DWORD dwCell)
+    SNavCellView* AsNavCell(DWORD_PTR dwCell)
     {
         return reinterpret_cast<SNavCellView*>(dwCell);
     }
@@ -519,10 +519,10 @@ void CICharactor::Render()
 }
 
 // 0x9C74F0 (slot 13)
-int CICharactor::OnEntityMessage(DWORD dwMessage, DWORD dwParam)
+INT_PTR CICharactor::OnEntityMessage(DWORD dwMessage, DWORD dwParam)
 {
     if (dwMessage == kModelInterfaceQuery && m_pAnimation)
-        return reinterpret_cast<int>(m_pAnimation->m_pAnim);   // the slot returns the model as an int
+        return reinterpret_cast<INT_PTR>(m_pAnimation->m_pAnim);   // the slot returns the model as an int
     return 0;
 }
 
@@ -535,7 +535,7 @@ void CICharactor::OnRegionShift(const D3DXVECTOR3* pOffset)
 }
 
 // 0x9CF1B0 (slot 15)
-void CICharactor::OnTransformChanged(int nKind, int nParam)
+void CICharactor::OnTransformChanged(int nKind, INT_PTR nParam)
 {
     switch (nKind)
     {
@@ -1037,7 +1037,7 @@ void CICharactor::ResetAnimation()
 }
 
 // 0x52EA30 (slot 51)
-int CICharactor::HandleEvent()
+INT_PTR CICharactor::HandleEvent()
 {
     return 0;
 }
@@ -1075,7 +1075,7 @@ void CICharactor::OnPendingStateLeft(DWORD dwStateBit)
 }
 
 // 0x9CB980 (CAnimationCallback slot 0)
-int CICharactor::OnAnimationEvent(int nKind, int nParam, int nExtra)
+int CICharactor::OnAnimationEvent(int nKind, INT_PTR nParam, int nExtra)
 {
     enum { EVENT_SOUND = 0, EVENT_LIGHT_ON = 5, EVENT_LIGHT_OFF = 6 };
 
@@ -1436,7 +1436,7 @@ namespace
 // --- states --------------------------------------------------------------------------------------------
 
 // 0x9C9920
-BYTE CICharactor::TryEnterState(BYTE nState, int nParam)
+BYTE CICharactor::TryEnterState(BYTE nState, INT_PTR nParam)
 {
     if (nState == STATE_MOVING)
     {
@@ -1763,7 +1763,7 @@ void CICharactor::DrawNameLabels()
         {
             m_nameFont.RenderBackground(&m_vLabelPos, 255);
         }
-        OnTransformChanged(TRANSFORM_STATUS, reinterpret_cast<int>(&m_vLabelPos));   // slot 15: the bars
+        OnTransformChanged(TRANSFORM_STATUS, reinterpret_cast<INT_PTR>(&m_vLabelPos));   // slot 15: the bars
     }
 
     // The chat label above the rest (the inlined emptiness test 0x8B2D20 always answers 0).

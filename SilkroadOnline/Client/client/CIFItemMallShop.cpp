@@ -122,7 +122,7 @@ void* CIFItemMallShop::GetSharedDispatchMetadata()
 // slot 4 (0x7CBD30)
 int CIFItemMallShop::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int i = 0; i < m_byTabCount; ++i )
     {
         if ( nId == CONTROL_TAB_FIRST + i )
@@ -414,9 +414,9 @@ void CIFItemMallShop::LoadShopItems()
             pItem->SetMallValues(m_dwShopGroupId, pShopGroup->GetData()->wGroupID, (BYTE)nTab, (BYTE)nSlot, pGoods, 0);
             slots.insert(SlotItemMap::value_type(nSlot, pItem));
             ++nSlot;
-            g_pCGInterface->UpdateQueuedAction(pItem->GetPackageItem()->GetPackage()->GetData()->nID, (int)pItem);
+            g_pCGInterface->UpdateQueuedAction(pItem->GetPackageItem()->GetPackage()->GetData()->nID, (INT_PTR)pItem);
             if ( pPackage->GetData()->wSaleTag )
-                g_pCGInterface->AddPendingAction(pItem->GetPackageItem()->GetPackage()->GetData()->nID, (int)pItem);
+                g_pCGInterface->AddPendingAction(pItem->GetPackageItem()->GetPackage()->GetData()->nID, (INT_PTR)pItem);
             // The original reads the package's first scrap entry (checked) and drops it; the first item of
             // the goods is marked valid.
             pGoods->GetPackage()->GetItems()->at(0);

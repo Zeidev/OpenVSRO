@@ -81,7 +81,7 @@ public:
     DWORD         m_dw94;                   // +0x94 control value (ctor 0xFFFFFFFF)
     DWORD         m_dwBackColor;            // +0x98 the text background colour (ctor 0; CNIFEdit's placeholder sets
                                             //       it with m_font.m_dwBackColor; mirrored into m_font by a dead setter)
-    DWORD         m_fontContextHandle;      // +0x9C the font (SNGFont*), also m_font.m_pFont
+    DWORD_PTR         m_fontContextHandle;      // +0x9C the font (SNGFont*), also m_font.m_pFont
     DWORD         m_textureFactorColor;     // +0xA0 texture-factor RGB tint (0 = none; ctor 0)
     unsigned char m_unknownA4[8];          // +0xA4 unknown storage (never accessed, 0 from the ctor)
     unsigned char m_fadeStartAlpha;        // +0xAC fade starting alpha (0 from the ctor)

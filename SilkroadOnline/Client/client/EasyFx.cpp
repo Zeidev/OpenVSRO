@@ -585,9 +585,9 @@ static BOOL __stdcall InitializeEffectSystem(IFileManager* pFM, int bControllerM
     controllers.Register("Decoration", "Shape", 256, &CEFCShape::classCEFCShape);
     controllers.Register("Decoration", "ScaleGraph", 64, &CEFCScaleGraph::classCEFCScaleGraph);
     controllers.Register("Decoration", "DiffuseGraph", 64, &CEFCDiffuseGraph::classCEFCDiffuseGraph);
-    controllers.AddExclusions("NormalTimeLife", "NormalTimeLoopLife", NULL);
-    controllers.AddExclusions("Plate", "LinkPipe", "LinkObj", "LinkDPipe", NULL);
-    controllers.AddExclusions("ProgramPosition", NULL);
+    controllers.AddExclusions("NormalTimeLife", "NormalTimeLoopLife", (const char*)NULL);
+    controllers.AddExclusions("Plate", "LinkPipe", "LinkObj", "LinkDPipe", (const char*)NULL);
+    controllers.AddExclusions("ProgramPosition", (const char*)NULL);
 
     SEETypeRegistry& types = g_EETypeRegistry;
     types.RegisterParameter("float", &CreateFloatParameter);
@@ -645,15 +645,15 @@ static BOOL __stdcall InitializeEffectSystem(IFileManager* pFM, int bControllerM
     types.RegisterCommand("RenderLinkPipe", false, NULL, NULL, &CreateRenderLinkPipeCommand);
     types.RegisterCommand("RenderLinkObj", false, NULL, NULL, &CreateRenderLinkObjCommand);
 
-    AppendEFNameList(&g_EFProgramCommandNames, "Program", "Position", "Decoration", NULL);
+    AppendEFNameList(&g_EFProgramCommandNames, "Program", "Position", "Decoration", (const char*)NULL);
     AppendEFNameList(&g_EFProgramCommandNames, "ProgramPosition", "SetRotation", "SetBANRot", "SetRVelocity",
                      "SetPosition", "SetConePos", "SetBANPos", "SetSpherePos", "SetVelocity", "SetConeVel",
-                     "Force", "ConeForce", "Attraction", NULL);
+                     "Force", "ConeForce", "Attraction", (const char*)NULL);
     AppendEFNameList(&g_EFProgramCommandNames, "ProgramDecoration", "SetGraphScale", "SetGraphRandomScale",
-                     "SetGraphDiffuse", "TextureSlide", "SetShapeRot", "SetShapeRotVel", NULL);
-    AppendEFNameList(&g_EFProgramCommandNames, "ViewMode", "None", "Billboard", "YBillboard", "VBillboard", NULL);
+                     "SetGraphDiffuse", "TextureSlide", "SetShapeRot", "SetShapeRotVel", (const char*)NULL);
+    AppendEFNameList(&g_EFProgramCommandNames, "ViewMode", "None", "Billboard", "YBillboard", "VBillboard", (const char*)NULL);
     AppendEFNameList(&g_EFProgramCommandNames, "RenderShape", "None", "Plate", "LinkPipe", "LinkDPipe",
-                     "LinkObj", "Mesh", NULL);
+                     "LinkObj", "Mesh", (const char*)NULL);
     return TRUE;
 }
 

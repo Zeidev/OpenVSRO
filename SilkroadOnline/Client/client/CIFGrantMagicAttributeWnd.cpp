@@ -123,7 +123,7 @@ void* CIFGrantMagicAttributeWnd::GetSharedDispatchMetadata()
 // slot 4 (0x808C60)
 int CIFGrantMagicAttributeWnd::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int nSlot = 0; nSlot < ATTRIBUTE_SLOT_COUNT; ++nSlot )
     {
         if ( nId == CONTROL_ATTRIBUTE + nSlot )
@@ -219,7 +219,7 @@ char CIFGrantMagicAttributeWnd::OnCreate(int nParam)
 }
 
 // slot 28 (0x80A320)
-char CIFGrantMagicAttributeWnd::DefaultReject(CGWnd* pSource, int /*arg2*/, int /*nDepth*/)
+char CIFGrantMagicAttributeWnd::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     CIFSlotWithHelp* pSourceSlot = static_cast<CIFSlotWithHelp*>(pSource);
     CIFInventory* pInventory = g_pCGInterface->GetMainPopup()->GetInventory();

@@ -11,10 +11,10 @@ struct SMsgHooker
 {
     virtual BOOL Slot0() = 0;             // slot 0
     virtual BOOL Slot1() = 0;             // slot 1
-    virtual BOOL Slot2(DWORD dwArg) = 0;  // slot 2
+    virtual BOOL Slot2(DWORD_PTR dwArg) = 0;  // slot 2
     virtual BOOL InstallHooks(HWND hWnd) = 0;  // slot 3 - the only real method
     virtual BOOL Slot4() = 0;             // slot 4
-    virtual BOOL Slot5(DWORD dwArg) = 0;  // slot 5
+    virtual BOOL Slot5(DWORD_PTR dwArg) = 0;  // slot 5
     virtual BOOL Slot6() = 0;             // slot 6
     virtual BOOL Slot7() = 0;             // slot 7
 };

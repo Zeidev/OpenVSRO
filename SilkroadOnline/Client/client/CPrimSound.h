@@ -69,7 +69,7 @@ public:
     // primary vtable slot 1 — overrides CPrim::OnQueryName: the original puts the OnCreateFromArchive body
     // (0xC1EE40) itself in this slot too (one function overriding CPrim slot 1 and IPrimSound slot 1), so
     // CResourceMgr::LoadPrimitive (kind 5) loads the sound. The names differ here, so this forwards.
-    virtual int OnQueryName(void* pName, int nContext);
+    virtual int OnQueryName(void* pName, INT_PTR nContext);
 
     // ---- IPrimSound overrides (secondary vtable 0x00E0CA88) --------------------------------------------
 
@@ -136,7 +136,7 @@ public:
     static void Compute3DPan(float* pSelf, float* pListenerPos, int* pOutRange, DWORD* pOutPan);
 
     // 0xC1E460: lock the sound buffer and fill it from the wave file (looping/one-shot). Returns 1/0/<0.
-    static int FillBufferWithSound(CPrimSound* pSelf, CWaveFile* pWaveFile, int pBuffer, int loop);
+    static int FillBufferWithSound(CPrimSound* pSelf, CWaveFile* pWaveFile, INT_PTR pBuffer, int loop);
 
     // ---- the wave file ----------------------------------------------------------------------------
 
@@ -144,7 +144,7 @@ public:
     static int OpenWaveFormat(CWaveFile* pWaveFile, const LString* pName, char flags);
 
     // 0xC1DB10: restore a lost DirectSound buffer (DSBUFFER restore loop).
-    static int RestoreBuffer(int pBuffer);
+    static int RestoreBuffer(INT_PTR pBuffer);
 
 
 public:

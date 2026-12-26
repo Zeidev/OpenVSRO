@@ -283,7 +283,7 @@ void CNIFUnderMenuBar::UpdateChildrenAndOrder()
 }
 
 // slot 26 (0x60C1B0)
-void CNIFUnderMenuBar::OnDragEnd(int nParam)
+void CNIFUnderMenuBar::OnDragEnd(INT_PTR nParam)
 {
     if ( !m_bClearOnDragEnd )
     {
@@ -300,7 +300,7 @@ void CNIFUnderMenuBar::OnDragEnd(int nParam)
 }
 
 // slot 28 (0x60E950)
-char CNIFUnderMenuBar::DefaultReject(CGWnd* pSource, int nTarget, int /*nDepth*/)
+char CNIFUnderMenuBar::DefaultReject(CGWnd* pSource, INT_PTR nTarget, int /*nDepth*/)
 {
     CIFSlotWithHelp* pFrom = static_cast<CIFSlotWithHelp*>(pSource);
     CIFSlotWithHelp* pTo = reinterpret_cast<CIFSlotWithHelp*>(nTarget);

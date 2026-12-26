@@ -195,7 +195,7 @@ void CObjRenderer::LoadEnvironmentTextures()
     for (int i = 0; i < ENV_TEXTURE_COUNT; ++i)
     {
         CPrimTexture* pTexture = new CPrimTexture;
-        if (!pTexture->OnQueryName(&astrPath[i], reinterpret_cast<int>(&loadContext)))
+        if (!pTexture->OnQueryName(&astrPath[i], reinterpret_cast<INT_PTR>(&loadContext)))
         {
             delete pTexture;
             pTexture = NULL;

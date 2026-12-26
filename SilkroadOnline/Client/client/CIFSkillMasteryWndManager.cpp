@@ -88,7 +88,7 @@ void* CIFSkillMasteryWndManager::GetSharedDispatchMetadata()
 // slot 4 (0x6A0320)
 int CIFSkillMasteryWndManager::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( TabList::iterator it = m_listTabs.begin(); it != m_listTabs.end(); ++it )
     {
         if ( (*it)->GetControlId() == nId )

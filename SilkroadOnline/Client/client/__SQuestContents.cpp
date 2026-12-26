@@ -11,13 +11,15 @@
 // --- the game interface (CGInterface, g_pCGInterface 0x110F80C) ---
 // Show pText as a notice unless it is empty (index name ShowNotificationIfNonEmpty42).
 
+// Not in the original (fix): the slots are pointer sized, because the entries are handed to vswprintf_s as
+// its va_list (8 bytes per argument on x64; the same 4 bytes as before on x86).
 // Allocate the +0x44 entry buffer for a given entry count: the 3 reserved header DWORDs plus one DWORD
 // per entry. Ordinary operator new, as in the original (which then frees it with CRT free; operator new
 // maps to malloc in this CRT, so the new/free pairing is the original's own).
 static SQuestEntryBuffer* AllocEntryBuffer(unsigned int nEntries)
 {
     const size_t nDwords = 3 + nEntries;
-    return static_cast<SQuestEntryBuffer*>(::operator new(nDwords * sizeof(DWORD)));
+    return static_cast<SQuestEntryBuffer*>(::operator new(nDwords * sizeof(DWORD_PTR)));
 }
 
 // 0x008B71D0 (retn 4)
@@ -99,7 +101,7 @@ void __SQuestContents::ReadFromPacket(CMsgStreamBuffer* pMsg)
     // which desynchronised the rest of the packet). Counts 0..254 behave as before.
     const unsigned int nSlots = (unsigned int)m_entryCount40 + 1;
     m_buffer44 = AllocEntryBuffer(nSlots);
-    memset(m_buffer44, 0, (3 + nSlots) * sizeof(DWORD));
+    memset(m_buffer44, 0, (3 + nSlots) * sizeof(DWORD_PTR));
 
     for ( unsigned int i = 0; i < m_entryCount40; ++i )
     {

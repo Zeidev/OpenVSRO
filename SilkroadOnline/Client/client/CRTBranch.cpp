@@ -152,7 +152,7 @@ int CRTBranch::CreateSockets(CRTSkeleton* owner, CPrimBranch* primitive, int slo
 
     // The source socket primitives are the primitive's child-element handles (CPrim::m_elements, +0x28);
     // each int handle is a child socket descriptor.
-    LVector<int>::Type& source = primitive->m_elements;
+    LVector<INT_PTR>::Type& source = primitive->m_elements;
     const int count = static_cast<int>(source.size());
 
     m_sockets.reserve(count);

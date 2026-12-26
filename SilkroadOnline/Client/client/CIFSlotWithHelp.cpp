@@ -582,23 +582,23 @@ void CIFSlotWithHelp::OnWndMessage(const MSG* pMsg)
 }
 
 // slot 25 (0x667FA0)
-char CIFSlotWithHelp::OnDragBegin(int /*nParam*/)
+char CIFSlotWithHelp::OnDragBegin(INT_PTR /*nParam*/)
 {
     if ( HasNoIcon() )
         return 0;
-    return m_pParent->OnDragBegin((int)this);
+    return m_pParent->OnDragBegin((INT_PTR)this);
 }
 
 // slot 26 (0x666590)
-void CIFSlotWithHelp::OnDragEnd(int /*nParam*/)
+void CIFSlotWithHelp::OnDragEnd(INT_PTR /*nParam*/)
 {
-    m_pParent->OnDragEnd((int)this);
+    m_pParent->OnDragEnd((INT_PTR)this);
 }
 
 // slot 28 (0x666560)
-char CIFSlotWithHelp::DefaultReject(CGWnd* pSource, int /*arg2*/, int nDepth)
+char CIFSlotWithHelp::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int nDepth)
 {
-    return m_pParent->DefaultReject(pSource, (int)this, nDepth + 1);
+    return m_pParent->DefaultReject(pSource, (INT_PTR)this, nDepth + 1);
 }
 
 // slot 32 (0x6665B0)
@@ -5719,7 +5719,7 @@ int CIFSlotWithHelp::StubReturnZero29(int nFlags, int x, int y)
         if ( CIFGhaCha::IsDrawing() )
             return 0;
         m_b596 = 1;
-        FindInterfaceWnd(WND_GACHA)->SendCommandMessage(CMD_GACHA_SLOT_CLICKED, (int)this, 0);
+        FindInterfaceWnd(WND_GACHA)->SendCommandMessage(CMD_GACHA_SLOT_CLICKED, (INT_PTR)this, 0);
     }
 
     if ( g_pCGInterface->GetMessageBoxManager()->HasMessageBoxes() || m_primaryTextureName.empty()

@@ -324,7 +324,7 @@ struct SWorld : public IMAP
     // The visibility sets (constant-initialised globals; arenas made by LoadEnvironmentAndObjectInfo).
     static fast_set<DWORD>                      s_setVisibleCells;      // 0xEC54BC cells z | x << 16 under the view pyramid (10000)
     static fast_multi_map<DWORD, SBlockCache*>  s_mapBlocksByDistance;  // 0xEC54E0 squared block distance -> visible block in the frustum (10000)
-    static fast_set<DWORD>                      s_setSortedRegions;     // 0xEC5504 the regions (SRegionCache*) of the sorted blocks (1000)
+    static fast_set<DWORD_PTR>                      s_setSortedRegions;     // 0xEC5504 the regions (SRegionCache*) of the sorted blocks (1000)
     static fast_set<WORD>                       s_setTerrainLayerKeys;  // 0xEC5528 SBlockCache::BuildTerrainLayer: the layer's tile sort keys (1024)
 
     // The alpha atlas layouts of the terrain layers (SBlockCache::BuildTerrainLayer; the layer sizes and

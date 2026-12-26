@@ -71,7 +71,7 @@ CPrim::~CPrim()
 // ------------------------------------------------------------------------------------------------
 
 // 0xBC65A0 (vtable slot 1)
-int CPrim::OnQueryName(void* pNarrowString, int /*a2*/)
+int CPrim::OnQueryName(void* pNarrowString, INT_PTR /*a2*/)
 {
     // The asm is `m_name.assign(*pName, 0, npos)` (0x425BF0): ECX = this+0xC (&m_name) is the
     // destination and the argument is the source name.
@@ -82,7 +82,7 @@ int CPrim::OnQueryName(void* pNarrowString, int /*a2*/)
 // 0xBC6320 (vtable slot 2)
 void CPrim::ClearElements()
 {
-    for (LVector<int>::Type::iterator it = m_elements.begin(); it != m_elements.end(); ++it)
+    for (LVector<INT_PTR>::Type::iterator it = m_elements.begin(); it != m_elements.end(); ++it)
         ReleaseElement(*it);
     // The original then runs an erase of [first,last) whose move count is 0; it only collapses the live
     // range to the front (capacity kept) - i.e. clear().
@@ -159,16 +159,16 @@ bool CPrim::CheckFileSignature(void* pLoader)
 // ------------------------------------------------------------------------------------------------
 
 // 0xBC60E0
-int CPrim::ReleaseElement(int hElement)
+int CPrim::ReleaseElement(INT_PTR hElement)
 {
     void* node = (void*)hElement;
     // 0xBC4990: the node's format word (the low word of CSubPrim::m_field04).
     int format = static_cast<short>(reinterpret_cast<CSubPrim*>(node)->m_field04);
     switch (format)
     {
-    case 0: return (int)ReturnToNodePool0(&g_PrimNodePool0, (void***)node);
-    case 1: return (int)ReturnToNodePool1(&g_PrimNodePool1, (void***)node);
-    case 2: return (int)ReturnToNodePool2(&g_PrimNodePool2, (void***)node);
+    case 0: return (int)(INT_PTR)ReturnToNodePool0(&g_PrimNodePool0, (void***)node);
+    case 1: return (int)(INT_PTR)ReturnToNodePool1(&g_PrimNodePool1, (void***)node);
+    case 2: return (int)(INT_PTR)ReturnToNodePool2(&g_PrimNodePool2, (void***)node);
     default:
         if (node)
         {
@@ -180,15 +180,15 @@ int CPrim::ReleaseElement(int hElement)
 }
 
 // 0xBC5650
-int CPrim::CreatePrimByFormat(int format, int /*nOwner*/)
+INT_PTR CPrim::CreatePrimByFormat(int format, int /*nOwner*/)
 {
     switch ((short)format)
     {
     // 0xBC52B0 / 0xBC5320 / 0xBC5390: a constructed node from the format's pool (NULL when the pool
     // has none); nOwner is not read.
-    case 0: return reinterpret_cast<int>(g_PrimNodePool0.New());
-    case 1: return reinterpret_cast<int>(g_PrimNodePool1.New());
-    case 2: return reinterpret_cast<int>(g_PrimNodePool2.New());
+    case 0: return reinterpret_cast<INT_PTR>(g_PrimNodePool0.New());
+    case 1: return reinterpret_cast<INT_PTR>(g_PrimNodePool1.New());
+    case 2: return reinterpret_cast<INT_PTR>(g_PrimNodePool2.New());
     default: return 0;
     }
 }
@@ -199,7 +199,7 @@ int* CPrim::ReturnToNodePool1(void* pPool, void*** pNode) { return ReleaseNodeTo
 int* CPrim::ReturnToNodePool2(void* pPool, void*** pNode) { return ReleaseNodeToPool(pPool, pNode); }
 
 // 0x446D50
-int CPrim::ReadBigEndianField(int pHeader)
+int CPrim::ReadBigEndianField(INT_PTR pHeader)
 {
     // Byte-level big-endian decode of the 32-bit field at +0x08 (byte arithmetic is inherent here).
     unsigned int  w   = *(const unsigned int*)(pHeader + 8);

@@ -55,7 +55,7 @@ public:
     virtual void OnTimer(DWORD dwTimerId);
     // 0x52F3A0 (slot 15, RenderAssociatedName): the status pass (TRANSFORM_STATUS) moves the label line
     // up 20 px and draws "[guild]" over a guild-owned structure. No CICharactor handler is chained.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x5319B0 (slot 19, OnLeave): unregister the structure, run its leave animation, release the
     // guild record, then CIGIDObject::Despawn.
     virtual void Despawn(int bImmediate);

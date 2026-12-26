@@ -56,7 +56,7 @@ public:
     virtual void Render();
     // 0x9C6820 (slot 15, OnMessage): the status-bar pass also draws the owner name 20 px above the
     // labels; then CICharactor's handler.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x9C66E0 (slot 19): keep the last position in the local COS record, then CIGIDObject's despawn
     // with a fade of the model (and of the ride, when the record shows one).
     virtual void Despawn(int bImmediate);

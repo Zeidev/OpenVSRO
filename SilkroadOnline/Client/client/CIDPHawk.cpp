@@ -199,7 +199,7 @@ void CIDPHawk::SetAttackTarget(DWORD dwTargetGID, WORD wDamage)
 }
 
 // 0xA57090 (CAnimationCallback slot 0)
-int CIDPHawk::OnAnimationEvent(int nEvent, int nParam2, int /*nParam3*/)
+int CIDPHawk::OnAnimationEvent(int nEvent, INT_PTR nParam2, int /*nParam3*/)
 {
     if (nEvent == ANIMATION_EVENT_HIT)
     {

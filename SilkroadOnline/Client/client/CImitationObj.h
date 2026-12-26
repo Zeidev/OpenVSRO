@@ -46,7 +46,7 @@ public:
     // flag, MESSAGE_SELECTION with the display flags.
     virtual void Update();
     // slot 15 (0x9C3BC0): MESSAGE_SELECTION: non-zero parameter starts the pulse, zero stops it.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // slot 27 (0x9C3D90): stop the pulse, recompute the world position and model height, set the
     // placement matrix (the yaw and the world position) and take over the model's bounding box.
     virtual void ApplySpawnPosition();

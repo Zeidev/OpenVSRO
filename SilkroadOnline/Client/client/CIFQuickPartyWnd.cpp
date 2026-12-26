@@ -233,7 +233,7 @@ char CIFQuickPartyWnd::DispatchInputTree(MSG* /*pMsg*/)
 }
 
 // slot 28 (0x6DB5E0)
-char CIFQuickPartyWnd::DefaultReject(CGWnd* pSource, int arg2, int /*nDepth*/)
+char CIFQuickPartyWnd::DefaultReject(CGWnd* pSource, INT_PTR arg2, int /*nDepth*/)
 {
     // arg2 is the window pSource was dropped on.
     CGWnd* pTarget = reinterpret_cast<CGWnd*>(arg2);

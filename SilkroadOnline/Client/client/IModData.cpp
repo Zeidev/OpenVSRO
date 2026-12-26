@@ -40,19 +40,19 @@ char IModData::CopyPayload(const IModData* src)
 // 0xC5C130 (vslot 3): append the header then the 28-byte payload, growing the buffer before each store.
 int IModData::Serialize(SModDataArchive* ar)
 {
-    if ( (unsigned int)(ar->cursor + 1) > (unsigned int)ar->end ) AsArchive(ar)->Flush();
+    if ( (UINT_PTR)(ar->cursor + 1) > (UINT_PTR)ar->end ) AsArchive(ar)->Flush();
     *ar->cursor = (int)m_header;              ar->cursor += 1;
-    if ( (unsigned int)(ar->cursor + 1) > (unsigned int)ar->end ) AsArchive(ar)->Flush();
+    if ( (UINT_PTR)(ar->cursor + 1) > (UINT_PTR)ar->end ) AsArchive(ar)->Flush();
     *(float*)ar->cursor = m_value;            ar->cursor += 1;
-    if ( (unsigned int)(ar->cursor + 1) > (unsigned int)ar->end ) AsArchive(ar)->Flush();
+    if ( (UINT_PTR)(ar->cursor + 1) > (UINT_PTR)ar->end ) AsArchive(ar)->Flush();
     *ar->cursor = (int)m_word1;               ar->cursor += 1;
-    if ( (unsigned int)(ar->cursor + 1) > (unsigned int)ar->end ) AsArchive(ar)->Flush();
+    if ( (UINT_PTR)(ar->cursor + 1) > (UINT_PTR)ar->end ) AsArchive(ar)->Flush();
     *ar->cursor = (int)m_word2;               ar->cursor += 1;
-    if ( (unsigned int)(ar->cursor + 1) > (unsigned int)ar->end ) AsArchive(ar)->Flush();
+    if ( (UINT_PTR)(ar->cursor + 1) > (UINT_PTR)ar->end ) AsArchive(ar)->Flush();
     *ar->cursor = (int)m_word3;               ar->cursor += 1;
-    if ( (unsigned int)(ar->cursor + 1) > (unsigned int)ar->end ) AsArchive(ar)->Flush();
+    if ( (UINT_PTR)(ar->cursor + 1) > (UINT_PTR)ar->end ) AsArchive(ar)->Flush();
     *ar->cursor = (int)m_word4;               ar->cursor += 1;
-    if ( (unsigned int)(ar->cursor + 1) > (unsigned int)ar->end ) AsArchive(ar)->Flush();
+    if ( (UINT_PTR)(ar->cursor + 1) > (UINT_PTR)ar->end ) AsArchive(ar)->Flush();
     *ar->cursor = (int)m_word5;               ar->cursor += 1;
 
     // The four bytes one at a time, each after its own buffer check (0xC5C1F8..0xC5C28B).
@@ -60,12 +60,12 @@ int IModData::Serialize(SModDataArchive* ar)
                                        (unsigned char)m_byte3, (unsigned char)m_byte4 };
     for ( int i = 0; i < 4; ++i )
     {
-        if ( (unsigned int)ar->cursor + 1 > (unsigned int)ar->end ) AsArchive(ar)->Flush();
+        if ( (UINT_PTR)ar->cursor + 1 > (UINT_PTR)ar->end ) AsArchive(ar)->Flush();
         unsigned char* p = (unsigned char*)ar->cursor;
         *p = abBytes[i];
         ar->cursor = (int*)(p + 1);
     }
-    return (int)ar;
+    return (int)(INT_PTR)ar;
 }
 
 // 0xC5C2A0 (vslot 4): read the payload back (header is consumed by the caller, not here).
@@ -87,5 +87,5 @@ int IModData::DeserializePayload(SModDataArchive* ar)
     m_byte3 = bytes[2];
     m_byte4 = bytes[3];
     ar->cursor = (int*)(bytes + 4);
-    return (int)ar;
+    return (int)(INT_PTR)ar;
 }

@@ -63,22 +63,28 @@ char (&MsgMapResultKind(TResult* pResult))[2];
         [!MSGSIG_USES_RESULT(nSig) || sizeof(MsgMapResultKind((TResult*)0)) == 2 ? 1 : -1]
 
 // The SMsgMapHandler image of any member-function pointer: the code address is the pointer's first
-// dword in every MSVC representation, the this adjustment its second one (multiple / virtual /
-// unknown inheritance; the single-inheritance form has none).
+// member in every MSVC representation, the this adjustment (an int) its second one (multiple /
+// virtual / unknown inheritance; the single-inheritance form has none).
 template <class TMemberFn>
 inline SMsgMapHandler MsgMapHandlerFromPointer(TMemberFn pfnMember)
 {
     union
     {
         TMemberFn   pfn;
-        DWORD       adwImage[4];
+        struct
+        {
+            void*   pfnCode;
+            int     anAdjust[4];
+        } parts;
     } image;
-    image.adwImage[0] = image.adwImage[1] = image.adwImage[2] = image.adwImage[3] = 0;
+    image.parts.pfnCode = NULL;
+    image.parts.anAdjust[0] = image.parts.anAdjust[1] = 0;
+    image.parts.anAdjust[2] = image.parts.anAdjust[3] = 0;
     image.pfn = pfnMember;
 
     SMsgMapHandler handler;
-    handler.pfn = reinterpret_cast<void*>(image.adwImage[0]);
-    handler.nThisAdjust = sizeof(TMemberFn) >= 8 ? (int)image.adwImage[1] : 0;
+    handler.pfn = image.parts.pfnCode;
+    handler.nThisAdjust = sizeof(TMemberFn) > sizeof(void*) ? image.parts.anAdjust[0] : 0;
     handler.nVbPtrOffset = 0;
     handler.nVbIndex = 0;
     return handler;

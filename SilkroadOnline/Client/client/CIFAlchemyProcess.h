@@ -80,7 +80,7 @@ public:
     virtual int SetVisible(unsigned char bVisible);
     // slot 28 (0x726930): an inventory item dropped on the pane goes into its slot (the Rondo /
     // recipe into slot 0, a material into the next free slot); other slots are given back.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x7267F0

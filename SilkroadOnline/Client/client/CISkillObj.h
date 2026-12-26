@@ -46,7 +46,7 @@ public:
     // 0x9DF900 (slot 14): move the effect by the region-change offset.
     virtual void OnRegionShift(const D3DXVECTOR3* pOffset);
     // 0x9DFB00 (slot 15): on TRANSFORM_POSITION place the effect 10 units above the world position.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x9DFF00 (slot 19): unregister; a looping effect is told to stop looping (it ends by itself and
     // Update removes the object), else the entity manager removes the object.
     virtual void Despawn(int bImmediate);

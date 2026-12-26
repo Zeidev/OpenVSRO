@@ -1073,7 +1073,7 @@ void CNetProcessSecond::OnMentorMatchJoinRequest(CMsgStreamBuffer* pMsg)
     // The box reads the request at once (CIFMessageBox::SetupMessageBox); the address does not outlive
     // the call.
     g_pCGInterface->GetMessageBoxManager()->CreateMessageBox(g_pCGInterface, CIFMessageBox::MSGBOX_PARTYMATCH_JOIN,
-                                                             (DWORD)&request, 0,
+                                                             (DWORD_PTR)&request, 0,
                                                              MultiToLWString(request.strName));   // 0x77F0A0
 }
 

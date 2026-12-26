@@ -28,13 +28,13 @@ public:
     virtual ~CRTModProgEquipPow();
 
     // slot 1 (0xC844D0): CRTMod::Initialize, then the texture factor from the data's start colour.
-    virtual int Initialize(int param0C, int context08, int param10, int param04, int param14);
+    virtual int Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14);
     // slot 2 (0xC845D0): advance by nElapsedMs: the pulse colour (when the data has a period) and the
     // texture scroll of both matrices.
     virtual int Reserved02(int nElapsedMs);
     // slot 4 (0xC848A0): set up the glow pass: the state flags (saved), the alpha test, the texture
     // factor, the two texture stages, the texture, the scroll constants and the texture transform.
-    virtual int Reserved04(int id, int param2, int* pStateFlags);
+    virtual int Reserved04(int id, INT_PTR param2, int* pStateFlags);
     // slot 5 (0xC84B00): undo slot 4 (the renderer's default texture matrix restored).
     virtual int Reserved05(int id, int* pStateFlags);
 

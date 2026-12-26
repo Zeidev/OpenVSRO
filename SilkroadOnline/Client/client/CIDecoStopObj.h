@@ -52,11 +52,11 @@ public:
     virtual void Render();
     // 0xA55500 (slot 15): POSITION: move the world position by m_vOffset and place the model and the effect
     // there; ANGLE: turn the model by the yaw and place the effect with the yaw around m_byRotationAxis.
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
 
     // 0xA55BD0 (CAnimationCallback slot 1): the animation event ANIMATION_EVENT_END removes the object.
     // Returns 0.
-    virtual int OnAnimationEvent(int nEvent, int nParam2, int nParam3);
+    virtual int OnAnimationEvent(int nEvent, INT_PTR nParam2, int nParam3);
 
 public:
     // 0xA556B0: the CIObject base, the vptrs, axis Y, the start sound pending without delay, an opaque effect

@@ -17,16 +17,16 @@ public:
     CRTAniCyclic();
 
     // slot 0 (0xC74F70): base InitializeBound, then Reset on success.
-    virtual int InitializeBound(DWORD field04, DWORD bindingKey, SAniTypeEntry* binding,
+    virtual int InitializeBound(DWORD_PTR field04, DWORD bindingKey, SAniTypeEntry* binding,
                                 CRTModSet* modSet, const LString& name, int bindingId);
     // slot 1 (0xC74240): base Reset, then weight 0 / target 0, kind 0, state 0, the cycle words 0.
     virtual void Reset();
     // slot 2 (0xC74790): advance the cursor by delta * rate (the fraction carried), wrap it at the
     // animation length, and blend the weight toward the target; 5 once the blend reached a zero target
     // (the registered targets reset), else 0. *output is 0.
-    virtual int Update(int delta, float* output, DWORD context);
+    virtual int Update(int delta, float* output, DWORD_PTR context);
     // slot 4 (0xC73170): base InitializeUnbound, then Reset on success.
-    virtual int InitializeUnbound(DWORD field04, DWORD bindingKey, CPrimAnimation* resource);
+    virtual int InitializeUnbound(DWORD_PTR field04, DWORD bindingKey, CPrimAnimation* resource);
 
     // 0xC731A0: blend the weight to fTargetWeight over dwBlendTime ms. Returns 1.
     int SetBlendTarget(float fTargetWeight, DWORD dwBlendTime);

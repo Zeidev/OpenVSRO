@@ -433,8 +433,8 @@ it stops. The VC++ 2005 build does the same.
 
 `build.cmd ARCH=x64 servers gameserver gfxfilemanager` builds the servers and GFXFileManager.dll
 as 64-bit programs, below `build\x64`. The packets are the same, so 32-bit and 64-bit servers work
-in one farm, with the same databases, data folders and client. The client and the launcher stay
-32-bit (a 64-bit client is a [trial](MODERNIZE.md#64-bit-client-a-trial)).
+in one farm, with the same databases, data folders and client. The [client](MODERNIZE.md#64-bit-client)
+and the service manager (`smc_all`) can be built the same way; the launcher stays 32-bit.
 
 - Put the 64-bit `GFXFileManager.dll` next to 64-bit servers. A DLL of the other kind is refused
   with a line in the log.

@@ -572,7 +572,7 @@ int CIFCOSInfo::OnRenameInputResult(CIFMessageBox* pBox, int nResult)
             g_pCGInterface->ShowSystemMessage(12, SYSMSG_INVALID_PET_NAME, SYSMSG_COLOR, 0, 1);
             return 1;
         }
-        const DWORD dwCosGid = pBox->GetParam(s_szParamCosGid);
+        const DWORD dwCosGid = (DWORD)pBox->GetParam(s_szParamCosGid);
         if ( dwCosGid != (DWORD)-1 && CreateRenameDialog(CONTROL_RENAME_CONFIRM) )
         {
             m_pMsgBox->SetParam(s_szParamCosGid, dwCosGid);
@@ -594,7 +594,7 @@ int CIFCOSInfo::OnRenameConfirmed(DWORD wParam, int nResult)
 
     if ( nResult == 1 )
     {
-        DWORD dwCosGid = m_pMsgBox->GetParam(s_szParamCosGid);
+        DWORD dwCosGid = (DWORD)m_pMsgBox->GetParam(s_szParamCosGid);
         if ( dwCosGid != (DWORD)-1 && m_strNewName.size() && BeginNetRequest(OPCODE_COS_RENAME, FALSE) )
         {
             CMsgStreamBuffer msg(OPCODE_COS_RENAME);

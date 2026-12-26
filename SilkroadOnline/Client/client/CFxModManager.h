@@ -48,7 +48,7 @@ public:
     // 0xC801F0: ensure a palette exists for `id` (creating + initializing one from the geometry's
     // resource descriptor if absent), then create/find the "!prog_modset" set and attach the program
     // modifier described by `param`. Returns the set (NULL only when the geometry is absent).
-    CRTModSet* CreateProgramModifier(DWORD id, DWORD param);
+    CRTModSet* CreateProgramModifier(DWORD id, DWORD_PTR param);
 
     // 0xC7DB00: if the "!prog_modset" set of palette `id` carries more than one modifier, remove just
     // this program's modifier and return nonzero; if it carries the last one, drop the whole set and

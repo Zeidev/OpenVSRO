@@ -231,7 +231,7 @@ void CIFExchange::OnGoldClicked()
 }
 
 // slot 28 (0x7B2600): the target and the depth are not used.
-char CIFExchange::DefaultReject(CGWnd* pSource, int /*arg2*/, int /*nDepth*/)
+char CIFExchange::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     if ( !IsPartnerLocked() )
     {

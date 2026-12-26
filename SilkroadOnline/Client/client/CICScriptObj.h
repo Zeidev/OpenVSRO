@@ -51,7 +51,7 @@ public:
     virtual void Despawn(int bImmediate);
     // CAnimationCallback slot 0 (0x9E2320, `retn 0Ch`): 0 - a script character ignores the animation
     // events (no sounds, lights or state handlers).
-    virtual int OnAnimationEvent(int nKind, int nParam, int nExtra);
+    virtual int OnAnimationEvent(int nKind, INT_PTR nParam, int nExtra);
 
 public:
     // 0x9E4520: CICUser base, an empty move queue; no GID, CICharactor::m_dwUnknown464 = 2.

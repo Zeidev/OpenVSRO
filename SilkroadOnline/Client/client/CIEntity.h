@@ -50,7 +50,7 @@ public:
     // 0x4DFDB0 (slot 12, `ret 4`): handle one event. Default: accept it (true).
     virtual bool HandleQueuedEvent(SEntityEvent* pEvent);
     // 0x4DFDC0 (slot 13, `ret 8`): two-argument notification hook. Default: 0.
-    virtual int OnEntityMessage(DWORD dwMessage, DWORD dwParam);
+    virtual INT_PTR OnEntityMessage(DWORD dwMessage, DWORD dwParam);
 
 public:
     // 0xB93AF0: take the pending entity/creator ids preset by the creator and reset them to 0;

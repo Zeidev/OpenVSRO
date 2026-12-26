@@ -111,7 +111,7 @@ void* CIFItemMallInventory::GetSharedDispatchMetadata()
 // slot 4 (0x7D22D0)
 int CIFItemMallInventory::ReturnMinusOneForArgument(void* pId)
 {
-    const unsigned int nId = (unsigned int)pId;
+    const unsigned int nId = (unsigned int)(UINT_PTR)pId;
     const unsigned int nTabs = (unsigned int)m_vecTabs.size();
     if ( nId < CONTROL_TAB_BASE || nId >= nTabs + CONTROL_TAB_BASE )
         return -1;

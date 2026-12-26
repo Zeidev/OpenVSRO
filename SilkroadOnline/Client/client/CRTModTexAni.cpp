@@ -43,7 +43,7 @@ C_ASSERT(offsetof(TexAniMeshView, scrollM20)  == 0x58);
 
 // The event sink reached through m_context08 when a one-shot animation finishes (m_context08+0xF8), keyed
 // by m_field0C: its vtable slot 0 receives the finished notification.
-struct TexAniEventVtbl { int (__thiscall* Notify)(void* self, int code, int param, int flag); };
+struct TexAniEventVtbl { int (__thiscall* Notify)(void* self, int code, INT_PTR param, int flag); };
 struct TexAniEventSink { TexAniEventVtbl* vtbl; };
 
 // 0xC82A00
@@ -68,7 +68,7 @@ CRTModTexAni::CRTModTexAni()
 CRTModTexAni::~CRTModTexAni() {}
 
 // 0xC825B0 (vslot 1)
-int CRTModTexAni::Initialize(int param0C, int context08, int param10, int param04, int param14)
+int CRTModTexAni::Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14)
 {
     int result = CRTMod::Initialize(param0C, context08, param10, param04, param14);
     if (!result)
@@ -200,7 +200,7 @@ int CRTModTexAni::TickFrames(CRTModTexAni* self, int deltaMs)
         {
             TexAniEventSink* sink = reinterpret_cast<TexAniEventSink*>(pMixer->m_pEventSink);
             if (sink)
-                result = sink->vtbl->Notify(sink, 104, (int)(INT_PTR)&reinterpret_cast<CRTModSet*>(self->m_field0C)->m_str0, 0);
+                result = sink->vtbl->Notify(sink, 104, (INT_PTR)&reinterpret_cast<CRTModSet*>(self->m_field0C)->m_str0, 0);
         }
     }
     return result;
@@ -217,11 +217,11 @@ int CRTModTexAni::ScrollMatrix(CRTModTexAni* self, int deltaMs)
     self->m_texMatrix[5] += mesh->scrollM11 * dt;
     self->m_texMatrix[8] += mesh->scrollM20 * dt;
     self->m_texMatrix[9] += mesh->scrollM21 * dt;
-    return reinterpret_cast<int>(mesh);
+    return (int)reinterpret_cast<INT_PTR>(mesh);
 }
 
 // 0xC82970 (vslot 4): render pass.
-int CRTModTexAni::Reserved04(int id, int /*param2*/, int* pStateFlags)
+int CRTModTexAni::Reserved04(int id, INT_PTR /*param2*/, int* pStateFlags)
 {
     if ((*pStateFlags & 0x80000) != 0 || !MeetsContextThreshold())
         return 0;
@@ -250,7 +250,7 @@ int CRTModTexAni::Reserved04(int id, int /*param2*/, int* pStateFlags)
 // 0xC828C0 (vslot 5): render teardown.
 int CRTModTexAni::Reserved05(int id, int* pStateFlags)
 {
-    int result = reinterpret_cast<int>(pStateFlags);
+    int result = (int)reinterpret_cast<INT_PTR>(pStateFlags);
     if ((*pStateFlags & 0x80000) == 0 && MeetsContextThreshold())
     {
         const TexAniMeshView* mesh = reinterpret_cast<const TexAniMeshView*>(m_field04);

@@ -49,7 +49,7 @@ CRTModEnvMap::CRTModEnvMap()
 CRTModEnvMap::~CRTModEnvMap() {}
 
 // 0xC83690 (vslot 4)
-int CRTModEnvMap::Reserved04(int id, int /*param2*/, int* pStateFlags)
+int CRTModEnvMap::Reserved04(int id, INT_PTR /*param2*/, int* pStateFlags)
 {
     int result = *pStateFlags;
     if ((result & 0x10000) != 0)
@@ -132,7 +132,7 @@ int CRTModEnvMap::Reserved04(int id, int /*param2*/, int* pStateFlags)
 // 0xC83910 (vslot 5)
 int CRTModEnvMap::Reserved05(int id, int* pStateFlags)
 {
-    int result = reinterpret_cast<int>(pStateFlags);
+    int result = (int)reinterpret_cast<INT_PTR>(pStateFlags);
     if ((*pStateFlags & 0x10000) != 0)
         return result;
 

@@ -112,7 +112,7 @@ CTextureLoadingManager::~CTextureLoadingManager()
 // 0xB87680
 void CTextureLoadingManager::SetDevice(IDirect3DDevice9* pDev)
 {
-    InterlockedExchange((volatile LONG*)&m_pDevice, (LONG)(LONG_PTR)pDev);
+    InterlockedExchangePointer((void* volatile*)&m_pDevice, pDev);
 }
 
 // 0xB87690
@@ -126,7 +126,7 @@ void CTextureLoadingManager::SetFileManagerByIndex(UINT nFMType, IFileManager* p
 {
     if (nFMType >= THREADTEXTURE_FMTYPE_NUM)
         BSAssertDialog(514, s_szRtLoadingFile, "(nFMType >= 0) && ( nFMType < THREADTEXTURE_FMTYPE_NUM)");
-    InterlockedExchange((volatile LONG*)&m_apFileManager[nFMType], (LONG)(LONG_PTR)pFM);
+    InterlockedExchangePointer((void* volatile*)&m_apFileManager[nFMType], pFM);
 }
 
 // 0xB87700

@@ -40,7 +40,7 @@ CNIFTextBoard::CNIFTextBoard()
     // The default font is element [0] of the font manager's list (g_NGFontCharManager.m_fonts at
     // 0x115E1F0; checked access, as in the original).
     SNGFont* pFont = g_NGFontCharManager.m_fonts[0];
-    m_fontContextHandle = (DWORD)pFont;
+    m_fontContextHandle = (DWORD_PTR)pFont;
     m_font.SetFont(pFont);
 
     m_dw94 = 0xFFFFFFFF;

@@ -46,7 +46,7 @@ bool CRTModProgEquipPow::IsActive()
 }
 
 // 0xC844D0 (vslot 1)
-int CRTModProgEquipPow::Initialize(int param0C, int context08, int param10, int param04, int param14)
+int CRTModProgEquipPow::Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14)
 {
     if (!CRTMod::Initialize(param0C, context08, param10, param04, param14))
         return 0;
@@ -97,7 +97,7 @@ int CRTModProgEquipPow::Reserved02(int nElapsedMs)
 }
 
 // 0xC848A0 (vslot 4)
-int CRTModProgEquipPow::Reserved04(int /*id*/, int /*param2*/, int* pStateFlags)
+int CRTModProgEquipPow::Reserved04(int /*id*/, INT_PTR /*param2*/, int* pStateFlags)
 {
     if (!IsActive())
         return 0;

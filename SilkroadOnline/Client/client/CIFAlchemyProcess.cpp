@@ -672,7 +672,7 @@ void CIFAlchemyProcess::MoveIntoSlot(CIFSlotWithHelp* pTarget, CIFSlotWithHelp* 
 }
 
 // slot 28 (0x726930)
-char CIFAlchemyProcess::DefaultReject(CGWnd* pSourceWnd, int /*arg2*/, int /*nDepth*/)
+char CIFAlchemyProcess::DefaultReject(CGWnd* pSourceWnd, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     if ( m_bProcessing )
         return 1;

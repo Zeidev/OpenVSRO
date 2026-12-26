@@ -176,9 +176,9 @@ int TryEquipItemByName(CICharactor* pChar, int nGender, const wchar_t* pszName, 
             for (LVector<SItemOptionVariantRecord>::Type::iterator it = pEffects->begin(); it != pEffects->end(); ++it)
             {
                 // ICompoundObj slot 51 takes its pointer arguments as words.
-                pModel->ConfigurePaletteModifier(nHandle, reinterpret_cast<int>(&it->strColumn2),
-                                                 reinterpret_cast<int>(&it->strColumn4),
-                                                 reinterpret_cast<int>(it->afColumn5), 1, it->fColumn3Percent, 0);
+                pModel->ConfigurePaletteModifier(nHandle, reinterpret_cast<INT_PTR>(&it->strColumn2),
+                                                 reinterpret_cast<INT_PTR>(&it->strColumn4),
+                                                 reinterpret_cast<INT_PTR>(it->afColumn5), 1, it->fColumn3Percent, 0);
             }
         }
     }

@@ -299,9 +299,9 @@ char CIFMinimap::OnCreate(int /*nParam*/)
     m_pAreaName = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_AREA_NAME, true));
     m_pCoordX = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_X, true));
     m_pCoordY = static_cast<CIFStatic*>(m_resource.FindValueByKey(CONTROL_Y, true));
-    m_pAreaName->m_dw1EC = (DWORD)this;
-    m_pCoordX->m_dw1EC = (DWORD)this;
-    m_pCoordY->m_dw1EC = (DWORD)this;
+    m_pAreaName->m_dw1EC = (DWORD_PTR)this;
+    m_pCoordX->m_dw1EC = (DWORD_PTR)this;
+    m_pCoordY->m_dw1EC = (DWORD_PTR)this;
     m_pAreaName->SetVisible(1);
     m_pCoordX->SetVisible(1);
     m_pCoordY->SetVisible(1);

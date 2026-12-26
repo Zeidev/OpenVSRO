@@ -256,7 +256,7 @@ public:
     LString*                         m_pAnimationName;    // +0x130 the definition's animation set (pFile04)
     int                              m_anAnimation[6];    // +0x134 per phase (PHASE_*; [4] the ready animation),
                                                           //        -1 for none
-    DWORD                            m_dwAnimHandle;      // +0x14C the caster's play handle of the running animation
+    DWORD_PTR                            m_dwAnimHandle;      // +0x14C the caster's play handle of the running animation
     const SSkillAfterimage*          m_pAfterimage;       // +0x150 &definition->afterimage
     CSkillData*                      m_pSkillData;        // +0x154 the skill record (NULL for client-side effects)
     NavPlace                         m_moveTarget;        // +0x158 the place of the skill motion / packet

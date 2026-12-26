@@ -12,14 +12,14 @@ class CMsgStreamBuffer;
 // +0x24, a byte flag, a byte entry count, and a raw ordinary-new allocation at +0x44 that is freed
 // through CRT free (not the pool).
 
-// The raw allocation at __SQuestContents+0x44: a 12-byte reserved header (3 DWORDs the code never
+// The raw allocation at __SQuestContents+0x44: a 12-byte reserved header (3 words the code never
 // initialises) followed by the entry DWORDs. It is an ordinary-new buffer freed with CRT free, NOT a
 // pooled/STL container, so it is modelled as a typed header struct with a trailing flexible array rather
 // than raw pointer arithmetic on a void*.
 struct SQuestEntryBuffer
 {
-    DWORD reserved[3];   // +0x00  leading header, left uninitialised
-    DWORD entries[1];    // +0x0C  m_entryCount40 entry DWORDs (flexible array)
+    DWORD_PTR reserved[3];   // +0x00  leading header, left uninitialised
+    DWORD_PTR entries[1]; // +0x0C  m_entryCount40 entry DWORDs (flexible array)
 };
 
 struct __SQuestContents

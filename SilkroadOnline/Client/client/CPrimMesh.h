@@ -4,7 +4,7 @@
 #include <stddef.h>   // offsetof
 #include <d3dx9math.h> // D3DXVECTOR3 (the segment tests)
 #include "SSegmentHit.h" // the segment tests' result
-#include "CPrim.h"           // base: CPrim : public IPrim (sizeof 0x38, LString m_name, LVector<int> m_elements)
+#include "CPrim.h"           // base: CPrim : public IPrim (sizeof 0x38, LString m_name, LVector<INT_PTR> m_elements)
 #include "GeoSubBlock.h"     // GeoSubBlock (+0x13C), GeoVec3
 #include "MeshBlock.h"       // MeshBlock (+0x204), MeshBlockVertex / MeshBlockSkin
 #include "SkinedNavMesh.h"   // SkinedNavMesh (m_node254), MeshSkinWeights2 (m_vec6b element)
@@ -112,7 +112,7 @@ public:
 
     // vtable slot 1 (0xC1C170) overrides CPrim::OnQueryName: open the .bms named by the argument and
     // load the whole mesh (header, geometry, bones, bounds, navigation), then build the LOD / bounds.
-    virtual int OnQueryName(void* pNamePath, int nContext);
+    virtual int OnQueryName(void* pNamePath, INT_PTR nContext);
 
     // vtable slot 2 (0xC16940) overrides CPrim::ClearElements: release the base children, the resource
     // handle, the LOD / bounds vectors and the pooled nav node (own vectors/strings keep stale data).
@@ -204,7 +204,7 @@ public:
     LVector<unsigned short>::Type m_wideVec[5]; // +0x1A8 five 16-bit LOD index buffers (0x50 total)
     int         m_serializedFlag; // +0x1F8 ctor = 1; written by WriteToArchive, read by ReadFromArchive
     CPrim*      m_pTexture;       // +0x1FC ctor = 0: the texture primitive (cache kind 4) named by m_str3
-    int         m_field200;       // +0x200 ctor = 0 (bound skeleton CPrim*, set by BindSkeleton)
+    INT_PTR         m_field200;       // +0x200 ctor = 0 (bound skeleton CPrim*, set by BindSkeleton)
     MeshBlock   m_meshBlock;      // +0x204 runtime vertex/index/skin buffers
     LVector<Elem24>::Type m_vec24;  // +0x244 per-vertex bounds (stride 24)
     SkinedNavMesh* m_node254;     // +0x254 ctor = 0 (pooled nav sub-mesh)

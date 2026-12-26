@@ -350,7 +350,7 @@ char CCompoundObj::GetBehaviorByte() { return (char)m_behaviorByte; }
 // slot 58 (0xC1F160)
 char CCompoundObj::SetBehaviorByte(char value) { m_behaviorByte = (BYTE)value; return value; }
 // slot 25 (0xC1F120)
-int CCompoundObj::SetAuxiliaryValue(int value) { m_auxiliaryValue = (DWORD)value; return value; }
+int CCompoundObj::SetAuxiliaryValue(INT_PTR value) { m_auxiliaryValue = (DWORD_PTR)value; return (int)value; }
 // slot 75 (0xC1F140)
 int CCompoundObj::ReturnNoSpecialObject() { return 0; }
 // slot 68 (0xC1F0F0)
@@ -796,7 +796,7 @@ int CCompoundObj::EnsureAnimationControllers(CResObject* resource)
         if (!m_pSkeleton)
         {
             m_pSkeleton = g_skeletonPool.New();
-            if (!m_pSkeleton->SetOwner((DWORD)this))
+            if (!m_pSkeleton->SetOwner((DWORD_PTR)this))
             {
                 g_skeletonPool.Delete(m_pSkeleton);
                 m_pSkeleton = NULL;
@@ -1019,7 +1019,7 @@ namespace
 }
 
 // 0xC299A0 (nonvirtual). Dungeon geometry.
-int CCompoundObj::IntersectGeometry(DWORD a, DWORD b, DWORD c, DWORD d)
+int CCompoundObj::IntersectGeometry(DWORD_PTR a, DWORD_PTR b, DWORD_PTR c, DWORD d)
 {
     return FindClosestGeometryHit(m_geometry, reinterpret_cast<const D3DXVECTOR3*>(a),
                                   reinterpret_cast<const D3DXVECTOR3*>(b), reinterpret_cast<SSegmentHit*>(c),
@@ -1027,7 +1027,7 @@ int CCompoundObj::IntersectGeometry(DWORD a, DWORD b, DWORD c, DWORD d)
 }
 
 // Slot 40 (0xC29A40). Outdoor objects require a serialized mesh.
-int CCompoundObj::TestGeometryIntersection(int a, int b, int c)
+int CCompoundObj::TestGeometryIntersection(INT_PTR a, INT_PTR b, INT_PTR c)
 {
     return FindClosestGeometryHit(m_geometry, reinterpret_cast<const D3DXVECTOR3*>(a),
                                   reinterpret_cast<const D3DXVECTOR3*>(b), reinterpret_cast<SSegmentHit*>(c),
@@ -1058,7 +1058,7 @@ int CCompoundObj::AreAllGeometryBuffersReady()
 }
 
 // slot 65 (0xC2B1D0). Find geometry then forward three words to SetMaterialPairOverride.
-int CCompoundObj::QueryGeometryTransform(DWORD key, DWORD first, DWORD second, DWORD value)
+int CCompoundObj::QueryGeometryTransform(DWORD key, DWORD first, DWORD second, DWORD_PTR value)
 {
     CRTGeometry* geom = FindRuntimeGeometry(key);
     if (!geom)
@@ -1126,7 +1126,7 @@ int CCompoundObj::SetResourceModifier(DWORD key, DWORD deactivateParam, void* ef
         return m_pModDriver ? m_pModDriver->DeactivateProgramModSet(key, deactivateParam) : 0;
     if (!m_pModDriver && !CreateModDriver())
         return 0;
-    return m_pModDriver->ActivateProgramModSet(key, (DWORD)effect) != 0;
+    return m_pModDriver->ActivateProgramModSet(key, (DWORD_PTR)effect) != 0;
 }
 
 // ==================================================================================================
@@ -1172,7 +1172,7 @@ void CCompoundObj::RemoveQueuedCommandsForGeometry(CRTGeometry* geometry)
 
 // 0xC2A410 (nonvirtual). Erase commands matching an optional resource/pointer filter and a mode
 // (-1 all, 1 nonzero class, 2 zero class) tested against the geometry's filter class (+0x84).
-void CCompoundObj::RemoveQueuedCommandsByFilter(int filter, int mode)
+void CCompoundObj::RemoveQueuedCommandsByFilter(INT_PTR filter, int mode)
 {
     for (LList<SCCompoundObjCommandElem>::Type::iterator it = m_commands.begin(); it != m_commands.end(); )
     {
@@ -1183,7 +1183,7 @@ void CCompoundObj::RemoveQueuedCommandsByFilter(int filter, int mode)
             CRTGeometry* gv = geom;
             bool filterMatch = (filter == 0) ||
                                (it->resourceFilter == (DWORD)filter) ||
-                               (reinterpret_cast<DWORD>(gv->m_resource) == (DWORD)filter);
+                               (reinterpret_cast<DWORD_PTR>(gv->m_resource) == (DWORD)filter);
             if (filterMatch)
             {
                 if (mode == -1)
@@ -1203,7 +1203,7 @@ void CCompoundObj::RemoveQueuedCommandsByFilter(int filter, int mode)
 
 // 0xC29EB0 (index CCompChar; really a CCompoundObj member). Erase queued commands matching a resource
 // filter / geometry pointer.
-void CCompoundObj::RemoveQueuedCommandsForResource(DWORD resourceFilter, void* geometry)
+void CCompoundObj::RemoveQueuedCommandsForResource(DWORD_PTR resourceFilter, void* geometry)
 {
     for (LList<SCCompoundObjCommandElem>::Type::iterator it = m_commands.begin(); it != m_commands.end(); )
     {
@@ -1414,7 +1414,7 @@ void CCompoundObj::OnRegionShift(const D3DXVECTOR3* pOffset)
     for (LList<SCompoundCallbackView*>::Type::iterator c = m_callbacks.begin(); c != m_callbacks.end(); ++c)
         reinterpret_cast<IAttachmentCallback*>(*c)->OnRegionShift(pOffset);
     for (LMap<DWORD, CRTModParticle*>::Type::iterator p = m_paletteModifiers.begin(); p != m_paletteModifiers.end(); ++p)
-        p->second->Reserved13(reinterpret_cast<int>(pOffset));   // slot 13: forwarded to every entry's runtime
+        p->second->Reserved13(reinterpret_cast<INT_PTR>(pOffset));   // slot 13: forwarded to every entry's runtime
 }
 
 // ==================================================================================================
@@ -1461,8 +1461,8 @@ int CCompoundObj::SetNodeRotation(const LString& name, float x, float y, float z
     if (!m_pSkeleton->FindBranchContainingSocket(name, &socket) || !socket)
         return FALSE;
 
-    DWORD socketKey = reinterpret_cast<DWORD>(socket);
-    LMap<DWORD, SCCompoundObjRotationElem>::Type::iterator it = m_rotations.find(socketKey);
+    DWORD_PTR socketKey = reinterpret_cast<DWORD_PTR>(socket);
+    LMap<DWORD_PTR, SCCompoundObjRotationElem>::Type::iterator it = m_rotations.find(socketKey);
     if (it == m_rotations.end())
     {
         SCCompoundObjRotationElem rot;
@@ -1492,8 +1492,8 @@ int CCompoundObj::StopNodeRotation(const LString& name, int immediate)
     if (!m_pSkeleton->FindBranchContainingSocket(name, &socket) || !socket)
         return FALSE;
 
-    LMap<DWORD, SCCompoundObjRotationElem>::Type::iterator it =
-        m_rotations.find(reinterpret_cast<DWORD>(socket));
+    LMap<DWORD_PTR, SCCompoundObjRotationElem>::Type::iterator it =
+        m_rotations.find(reinterpret_cast<DWORD_PTR>(socket));
     if (it == m_rotations.end())
         return FALSE;
     if (immediate)
@@ -1780,10 +1780,10 @@ void* CCompoundObj::FindOrCreateAnimation(DWORD key, const LString& name, int ar
     if (!geom)
         return NULL;
 
-    DWORD animation = geom->FindNamedGeometryValueA(name, (DWORD)arg4);
+    DWORD_PTR animation = geom->FindNamedGeometryValueA(name, (DWORD)arg4);
     if (!animation)
     {
-        animation = reinterpret_cast<DWORD>(m_pMixer->CreateAnimation(key, name, (DWORD)arg4, m_pSkeleton));
+        animation = reinterpret_cast<DWORD_PTR>(m_pMixer->CreateAnimation(key, name, (DWORD)arg4, m_pSkeleton));
         if (animation)
             geom->SetNamedGeometryCacheValueA(name, (DWORD)arg4, animation);
     }
@@ -1960,7 +1960,7 @@ void CCompoundObj::ApplyFogState(DWORD* pFogParameter)
 
 // slot 51 (0xC30C20). Find or pool-create the palette for the resource id (initializing a new one),
 // then create/configure its particle runtime effect.
-int CCompoundObj::ConfigurePaletteModifier(int arg2, int arg3, int arg4, int arg5, int arg6, float arg7, int arg8)
+int CCompoundObj::ConfigurePaletteModifier(int arg2, INT_PTR arg3, INT_PTR arg4, INT_PTR arg5, int arg6, float arg7, int arg8)
 {
     CRTModParticle* pParticles;
     LMap<DWORD, CRTModParticle*>::Type::iterator it = m_paletteModifiers.find((DWORD)arg2);
@@ -1968,7 +1968,7 @@ int CCompoundObj::ConfigurePaletteModifier(int arg2, int arg3, int arg4, int arg
     {
         pParticles = g_modParticlePool.New();
         m_paletteModifiers[(DWORD)arg2] = pParticles;
-        pParticles->Initialize(0, reinterpret_cast<int>(this), arg2, 0, 0);
+        pParticles->Initialize(0, reinterpret_cast<INT_PTR>(this), arg2, 0, 0);
     }
     else
     {
@@ -1993,7 +1993,7 @@ void CCompoundObj::UpdateNodeRotations(int dt)
     if (!m_pSkeleton || !m_pSkeleton->GetPrimaryBranch() || m_rotations.empty())
         return;
 
-    for (LMap<DWORD, SCCompoundObjRotationElem>::Type::iterator it = m_rotations.begin(); it != m_rotations.end(); )
+    for (LMap<DWORD_PTR, SCCompoundObjRotationElem>::Type::iterator it = m_rotations.begin(); it != m_rotations.end(); )
     {
         CRTBone* socket = reinterpret_cast<CRTBone*>(it->first);   // (a dummy has no weights, m_kind is 2)
         SCCompoundObjRotationElem& rot = it->second;
@@ -2028,7 +2028,7 @@ void CCompoundObj::UpdateNodeRotations(int dt)
 
         if (rot.stopWhenReached && doneX && doneY && doneZ)
         {
-            LMap<DWORD, SCCompoundObjRotationElem>::Type::iterator dead = it++;
+            LMap<DWORD_PTR, SCCompoundObjRotationElem>::Type::iterator dead = it++;
             m_rotations.erase(dead);
         }
         else
@@ -2118,7 +2118,7 @@ void CCompoundObj::BindAfterimageEndpoints()
 // allocate the 0xB8 trail, reset both splines, (re)allocate the vertex buffer for the selected format and
 // seed its v-texcoords, and enable sampling. Returns FALSE when the branch or either socket is absent.
 BOOL CCompoundObj::StartAfterimage(unsigned channel, DWORD resourceKey, DWORD lifetime,
-                                   DWORD arg5, DWORD arg6, DWORD arg7, int colored)
+                                   DWORD_PTR arg5, DWORD arg6, DWORD arg7, int colored)
 {
     if (channel >= 2 && !BSAssertDialog(2740, s_szCompoundFile,
                                         "( nPos >= 0 ) && ( nPos < AFTERIMAGE_POS_NUM)"))
@@ -2211,12 +2211,12 @@ BOOL CCompoundObj::StartAfterimage(unsigned channel, DWORD resourceKey, DWORD li
 }
 
 // slot 33 (0xC30CF0). StartAfterimage on channel 0.
-int CCompoundObj::StartFirstAfterimage(DWORD key, DWORD lifetime, DWORD arg4, DWORD arg5, DWORD arg6, int colored)
+int CCompoundObj::StartFirstAfterimage(DWORD key, DWORD lifetime, DWORD_PTR arg4, DWORD arg5, DWORD arg6, int colored)
 {
     return StartAfterimage(0, key, lifetime, arg4, arg5, arg6, colored);
 }
 // slot 34 (0xC30D20). StartAfterimage on channel 1.
-int CCompoundObj::StartSecondAfterimage(DWORD key, DWORD lifetime, DWORD arg4, DWORD arg5, DWORD arg6, int colored)
+int CCompoundObj::StartSecondAfterimage(DWORD key, DWORD lifetime, DWORD_PTR arg4, DWORD arg5, DWORD arg6, int colored)
 {
     return StartAfterimage(1, key, lifetime, arg4, arg5, arg6, colored);
 }

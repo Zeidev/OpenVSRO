@@ -22,7 +22,7 @@ class CJArchiveFm;
 //                           low word is also the resource-manager cache kind (0..5)
 //                           ctor stores 0xFFFF = "no format", so the base always passes the check
 //   +0x0C name string: pooled LString (0x1C-byte VC2005 layout: proxy +0x0C, buffer +0x10)
-//   +0x28 m_elements        pooled LVector<int> (0x10-byte image: proxy +0x28, first/last/end +0x2C..+0x37)
+//   +0x28 m_elements        pooled LVector<INT_PTR> (0x10-byte image: proxy +0x28, first/last/end +0x2C..+0x37)
 //
 // m_name and m_elements are the real pooled library types; their inlined construct/grow/free/clear is
 // re-inlined by the compiler, as are the out-of-line std::vector<int> template instantiations the
@@ -42,7 +42,7 @@ public:
 
     // vtable slot 1 (0xBC65A0): default implementation clears the narrow string handed in and returns
     // true. Original source name unresolved; behaviour-faithful best-effort name.
-    virtual int OnQueryName(void* pNarrowString, int nContext);
+    virtual int OnQueryName(void* pNarrowString, INT_PTR nContext);
 
     // vtable slot 2 (0xBC6320): release every child handle through ReleaseElement, then empty the
     // element vector (capacity retained). This is the virtual "clear children" entry.
@@ -78,11 +78,11 @@ public:
 
     // 0xBC60E0: release one child handle. Reads the node's +0x04 format word and returns it to the
     // matching per-format node pool (0..2), else invokes the node's virtual scalar-deleting destructor.
-    static int ReleaseElement(int hElement);
+    static int ReleaseElement(INT_PTR hElement);
 
     // 0xBC5650: construct a primitive for the low-word format of `format` (0/1/2 dispatch); other
     // formats yield 0. Returns the new instance (or 0).
-    static int CreatePrimByFormat(int format, int nOwner);
+    static INT_PTR CreatePrimByFormat(int format, int nOwner);
 
     // 0xBC5BE0 / 0xBC5CE0 / 0xBC5DE0: three emitted copies of "return a node to its per-format pool":
     // run the node's non-deleting destructor, stamp the free-list marker 0xFEEDFEEE, push its header
@@ -94,13 +94,13 @@ public:
 
     // 0x446D50: byte-swap the 32-bit big-endian field at pHeader+0x08 into host order (used by the
     // version-mismatch assert path in CheckFileSignature).
-    static int ReadBigEndianField(int pHeader);
+    static int ReadBigEndianField(INT_PTR pHeader);
 
 public:
     int   m_nRefCount;      // +0x04  cache references (CResourceMgr::AcquirePrimitive / ReleasePrimitiveRef)
     DWORD m_formatType;     // +0x08
     LString m_name;         // +0x0C  pooled narrow name (proxy +0x0C, buffer +0x10); proxy untouched by ctor
-    LVector<int>::Type m_elements; // +0x28  owned child-handle vector (proxy +0x28, first/last/end)
+    LVector<INT_PTR>::Type m_elements; // +0x28  owned child-handle vector (proxy +0x28, first/last/end)
 };
 
 C_ASSERT(sizeof(CPrim)                       == 0x38);

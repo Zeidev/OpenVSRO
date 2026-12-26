@@ -11,7 +11,7 @@ CRTAniCyclic::CRTAniCyclic()
 }
 
 // 0xC74F70 (slot 0)
-int CRTAniCyclic::InitializeBound(DWORD field04, DWORD bindingKey, SAniTypeEntry* binding,
+int CRTAniCyclic::InitializeBound(DWORD_PTR field04, DWORD bindingKey, SAniTypeEntry* binding,
                                   CRTModSet* modSet, const LString& name, int bindingId)
 {
     if (!CRTAnimation::InitializeBound(field04, bindingKey, binding, modSet, name, bindingId))
@@ -36,7 +36,7 @@ void CRTAniCyclic::Reset()
 }
 
 // 0xC74790 (slot 2)
-int CRTAniCyclic::Update(int delta, float* output, DWORD /*context*/)
+int CRTAniCyclic::Update(int delta, float* output, DWORD_PTR /*context*/)
 {
     const DWORD dwDuration = m_resource->GetDuration();
     if (m_status > dwDuration)
@@ -68,7 +68,7 @@ int CRTAniCyclic::Update(int delta, float* output, DWORD /*context*/)
 }
 
 // 0xC73170 (slot 4)
-int CRTAniCyclic::InitializeUnbound(DWORD field04, DWORD bindingKey, CPrimAnimation* resource)
+int CRTAniCyclic::InitializeUnbound(DWORD_PTR field04, DWORD bindingKey, CPrimAnimation* resource)
 {
     if (!CRTAnimation::InitializeUnbound(field04, bindingKey, resource))
         return 0;

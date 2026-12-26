@@ -241,7 +241,7 @@ void* CIFItemMall::GetSharedDispatchMetadata()
 // slot 4 (0x7BD0B0)
 int CIFItemMall::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int i = 0; i < CATEGORY_COUNT; ++i )
     {
         if ( nId == CONTROL_TAB_BASE + i || nId == CONTROL_TAB_ICON_BASE + i )

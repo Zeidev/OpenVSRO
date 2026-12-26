@@ -81,7 +81,7 @@ INT_PTR CWRainWaveSplash::GetClassMetadataValue()
 // 0xA44820 (slot 7)
 void CWRainWaveSplash::OnCreate(void* pCreateParam)
 {
-    m_dwStartDelay = (DWORD)pCreateParam;   // the delay in ms travels in the pointer-sized creation parameter
+    m_dwStartDelay = (DWORD)(DWORD_PTR)pCreateParam;   // the delay in ms travels in the pointer-sized creation parameter
     m_bStarted     = 0;
 }
 

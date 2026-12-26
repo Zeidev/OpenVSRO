@@ -134,7 +134,7 @@ void* CIFFriend::GetSharedDispatchMetadata()
 // slot 4 (0x70D050)
 int CIFFriend::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     if ( nId >= CONTROL_FIRST_SLOT && nId < CONTROL_FIRST_SLOT + MAX_FRIENDS )
         return CONTROL_FIRST_SLOT;
     return -1;
@@ -222,7 +222,7 @@ int CIFFriend::OnDeleteConfirmResult(int nBoxId, int nResult)
     if ( pBox )
     {
         if ( pBox->GetParam("type") == MSGBOX_KIND_DELETE && nResult == 1 )
-            g_InterfaceNetSender.SendDeleteFriend(pBox->GetParam("del_friend_id"));
+            g_InterfaceNetSender.SendDeleteFriend((DWORD)pBox->GetParam("del_friend_id"));
         g_pCGInterface->CloseSimpleMsgBox(nBoxId);
     }
     return 1;

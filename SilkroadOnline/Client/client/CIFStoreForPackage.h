@@ -65,7 +65,7 @@ public:
     // slot 28 (0x6D4D10): pSource was dropped on the store: an inventory item is sold (asks first for
     // a buy-back-less item), a trade pet's goods go to the specialty deal, the rest is refused with a
     // message; a pet summon item (slot kind 39) sells the summoned pet. Always handled.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 43 (0x6D2800): while the interface closes stores itself (m_by7B4): the close sound and the
     // NPC trade windows; 0. Else 1.
     virtual char CloseWindow();

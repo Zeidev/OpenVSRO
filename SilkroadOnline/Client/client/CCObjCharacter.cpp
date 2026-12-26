@@ -805,9 +805,9 @@ void CCObjCharacter::ApplyItemVisualEffects(DWORD dwItemId, int nResource, BYTE 
         if (byPlus >= it->byMinPlus && byPlus <= it->byMaxPlus)
         {
             // ICompoundObj slot 51 takes its pointer arguments as words.
-            m_pAnim->ConfigurePaletteModifier(nResource, reinterpret_cast<int>(&it->strColumn2),
-                                              reinterpret_cast<int>(&it->strColumn4),
-                                              reinterpret_cast<int>(it->afColumn5), 1, it->fColumn3Percent, 0);
+            m_pAnim->ConfigurePaletteModifier(nResource, reinterpret_cast<INT_PTR>(&it->strColumn2),
+                                              reinterpret_cast<INT_PTR>(&it->strColumn4),
+                                              reinterpret_cast<INT_PTR>(it->afColumn5), 1, it->fColumn3Percent, 0);
         }
     }
 }

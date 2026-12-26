@@ -77,7 +77,7 @@ CRTBranch* CRTSkeleton::FindBranchContainingSocket(const LString& name, CRTSocke
 }
 
 // 0xC47AC0
-BOOL CRTSkeleton::SetOwner(DWORD owner)
+BOOL CRTSkeleton::SetOwner(DWORD_PTR owner)
 {
     m_owner = owner;
     return TRUE;

@@ -124,7 +124,7 @@ void* CNIFQuestReward_ItemWnd::GetSharedDispatchMetadata()
 // slot 4 (0x605A40)
 int CNIFQuestReward_ItemWnd::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     if ( (unsigned int)(nId - CONTROL_SLOT_FIRST) > CONTROL_SLOT_LAST - CONTROL_SLOT_FIRST )
         return -1;
     for ( int nSlot = CONTROL_SLOT_FIRST; nSlot <= CONTROL_SLOT_LAST; ++nSlot )

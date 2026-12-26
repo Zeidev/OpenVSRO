@@ -20,16 +20,16 @@ public:
 
     // All five CRTAnimation slots are overridden (declaration order == vtable slot order):
     // slot 0 (0xC74FC0): base InitializeBound, then Reset on success.
-    virtual int InitializeBound(DWORD field04, DWORD bindingKey, SAniTypeEntry* binding,
+    virtual int InitializeBound(DWORD_PTR field04, DWORD bindingKey, SAniTypeEntry* binding,
                                 CRTModSet* modSet, const LString& name, int bindingId);
     // slot 1 (0xC74280): base Reset, then the one-shot playback defaults (idle state 2).
     virtual void Reset();
     // slot 2 (0xC749A0): advance one frame step; drive fade-in/out, keyframe events, apply and sampling.
-    virtual int Update(int delta, float* output, DWORD context);
+    virtual int Update(int delta, float* output, DWORD_PTR context);
     // slot 3 (0xC73340): current frame, clamped to the resource's last frame.
     virtual DWORD GetStatus();
     // slot 4 (0xC73280): base InitializeUnbound, then Reset on success.
-    virtual int InitializeUnbound(DWORD field04, DWORD bindingKey, CPrimAnimation* resource);
+    virtual int InitializeUnbound(DWORD_PTR field04, DWORD bindingKey, CPrimAnimation* resource);
 
     // 0xC732B0: set the fade-in / fade-out durations (ms). A zero fade-in starts playing (state 4) at
     // full weight; a nonzero fade-in starts fading in (state 3). Writes the state directly (not SetState).

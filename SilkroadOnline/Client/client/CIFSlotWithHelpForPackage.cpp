@@ -238,23 +238,23 @@ void CIFSlotWithHelpForPackage::OnWndMessage(const MSG* pMsg)
 }
 
 // slot 25 (0x688510)
-char CIFSlotWithHelpForPackage::OnDragBegin(int /*nParam*/)
+char CIFSlotWithHelpForPackage::OnDragBegin(INT_PTR /*nParam*/)
 {
     if ( HasNoIcon() )
         return 0;
-    return m_pParent->OnDragBegin((int)this);
+    return m_pParent->OnDragBegin((INT_PTR)this);
 }
 
 // slot 26 (0x687F60)
-void CIFSlotWithHelpForPackage::OnDragEnd(int /*nParam*/)
+void CIFSlotWithHelpForPackage::OnDragEnd(INT_PTR /*nParam*/)
 {
-    m_pParent->OnDragEnd((int)this);
+    m_pParent->OnDragEnd((INT_PTR)this);
 }
 
 // slot 28 (0x687F30)
-char CIFSlotWithHelpForPackage::DefaultReject(CGWnd* pSource, int /*arg2*/, int nDepth)
+char CIFSlotWithHelpForPackage::DefaultReject(CGWnd* pSource, INT_PTR /*arg2*/, int nDepth)
 {
-    return m_pParent->DefaultReject(pSource, (int)this, nDepth + 1);
+    return m_pParent->DefaultReject(pSource, (INT_PTR)this, nDepth + 1);
 }
 
 // slot 29 (0x68A6C0)

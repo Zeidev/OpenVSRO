@@ -74,7 +74,7 @@ BOOL CRTModDriver::ActivateModSet(const LString& name, DWORD value)
 }
 
 // 0xC47810
-BOOL CRTModDriver::ActivateProgramModSet(DWORD id, DWORD param)
+BOOL CRTModDriver::ActivateProgramModSet(DWORD id, DWORD_PTR param)
 {
     m_pModSource->CreateProgramModifier(id, param);
     LString name(PROG_MODSET_NAME, 12);

@@ -27,7 +27,7 @@ void CRTAniOneShot::Reset()
 }
 
 // 0xC74FC0 (slot 0)
-int CRTAniOneShot::InitializeBound(DWORD field04, DWORD bindingKey, SAniTypeEntry* binding,
+int CRTAniOneShot::InitializeBound(DWORD_PTR field04, DWORD bindingKey, SAniTypeEntry* binding,
                                    CRTModSet* modSet, const LString& name, int bindingId)
 {
     if (CRTAnimation::InitializeBound(field04, bindingKey, binding, modSet, name, bindingId))
@@ -39,7 +39,7 @@ int CRTAniOneShot::InitializeBound(DWORD field04, DWORD bindingKey, SAniTypeEntr
 }
 
 // 0xC73280 (slot 4)
-int CRTAniOneShot::InitializeUnbound(DWORD field04, DWORD bindingKey, CPrimAnimation* resource)
+int CRTAniOneShot::InitializeUnbound(DWORD_PTR field04, DWORD bindingKey, CPrimAnimation* resource)
 {
     if (CRTAnimation::InitializeUnbound(field04, bindingKey, resource))
     {
@@ -107,7 +107,7 @@ void CRTAniOneShot::FireRegisteredEvents(DWORD fromFrame, DWORD toFrame)
 }
 
 // 0xC749A0 (slot 2)
-int CRTAniOneShot::Update(int delta, float* output, DWORD context)
+int CRTAniOneShot::Update(int delta, float* output, DWORD_PTR context)
 {
     DWORD dt = static_cast<DWORD>(delta);
     int frameStep = 0;

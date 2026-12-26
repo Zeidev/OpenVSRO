@@ -73,7 +73,7 @@ CNInterfaceResource::~CNInterfaceResource()
 }
 
 // 0x469350
-void CNInterfaceResource::Initialize(DWORD dwRMHandle, BYTE byLanguage, BYTE byImeLanguage, BYTE bEditMode,
+void CNInterfaceResource::Initialize(DWORD_PTR dwRMHandle, BYTE byLanguage, BYTE byImeLanguage, BYTE bEditMode,
                                      const SIZE* pScreenSize, const char* pszFontFace)
 {
     m_byLanguage = byLanguage;

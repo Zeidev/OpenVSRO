@@ -45,7 +45,7 @@ struct BumpBindingVtbl
 {
     void* _slot0;
     void* _slot1;
-    int (__thiscall* ResolveBumpStage)(void* self, int param);   // slot 2 (+0x08)
+    INT_PTR (__thiscall* ResolveBumpStage)(void* self, INT_PTR param);   // slot 2 (+0x08)
 };
 struct BumpBindingObj
 {
@@ -67,7 +67,7 @@ CRTModBumpEnv::CRTModBumpEnv()
 CRTModBumpEnv::~CRTModBumpEnv() {}
 
 // 0xC83C30 (vslot 4)
-int CRTModBumpEnv::Reserved04(int id, int param2, int* /*pStateFlags*/)
+int CRTModBumpEnv::Reserved04(int id, INT_PTR param2, int* /*pStateFlags*/)
 {
     int result = MeetsContextThreshold();
     if (!result || !g_GlobalObj.IsBumpMappingEnabled())
@@ -89,7 +89,7 @@ int CRTModBumpEnv::Reserved04(int id, int param2, int* /*pStateFlags*/)
         return result;
 
     BumpBindingObj* pBinding = reinterpret_cast<BumpBindingObj*>(&pTexture->m_runtime);
-    int bumpStage = pBinding->vtbl->ResolveBumpStage(pBinding, param2);
+    INT_PTR bumpStage = pBinding->vtbl->ResolveBumpStage(pBinding, param2);
     g_RStateMgr.SetTexture(m_stage0, reinterpret_cast<IDirect3DBaseTexture9*>(bumpStage));
     g_RStateMgr.SetTextureStageState(m_stage0, D3DTSS_TEXCOORDINDEX, 0);
     if (g_GlobalObj.GetBumpMapFormat() == D3DFMT_V8U8)   // 0xBC10F0
@@ -154,12 +154,12 @@ int CRTModBumpEnv::ApplyBumpPass1(CRTModBumpEnv* self)
 }
 
 // 0xC5AEE0
-int CRTModBumpEnv::VectorAt(void* pVec, unsigned int index)
+INT_PTR CRTModBumpEnv::VectorAt(void* pVec, unsigned int index)
 {
     const CheckedVec* v = reinterpret_cast<const CheckedVec*>(pVec);
     if (!v->first || index >= static_cast<unsigned int>((v->last - v->first) / sizeof(void*)))
         _invalid_parameter_noinfo();
-    return reinterpret_cast<int>(v->first) + (int)sizeof(void*) * static_cast<int>(index);
+    return reinterpret_cast<INT_PTR>(v->first) + (INT_PTR)sizeof(void*) * static_cast<int>(index);
 }
 
 // 0xC83AD0: orphan accessor, no call sites; reads a dword at +0x198 past the constructed object. Modeled

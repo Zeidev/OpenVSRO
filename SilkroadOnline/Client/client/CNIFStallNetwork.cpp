@@ -140,7 +140,7 @@ void* CNIFStallNetwork::GetSharedDispatchMetadata()
 // slot 4 (0x6BC5A0)
 int CNIFStallNetwork::ReturnMinusOneForArgument(void* pId)
 {
-    switch ( (int)pId )
+    switch ( (int)(INT_PTR)pId )
     {
     case 120: case 129: case 137: case 145: case 154:
     case 162: case 170: case 178: case 186: case 194:

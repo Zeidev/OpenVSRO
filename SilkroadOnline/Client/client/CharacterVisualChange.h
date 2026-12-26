@@ -119,7 +119,7 @@ struct CharacterVisualChange
         int     nField04;   // +0x04
         int     nField08;   // +0x08  seeded to -1
         int     dwID;       // +0x0C  copied from CObject::m_dwID
-        int     nField10;   // +0x10
+        INT_PTR     nField10;   // +0x10
         LString strVisual;  // +0x14  the chosen visual name, converted to narrow
     };
 

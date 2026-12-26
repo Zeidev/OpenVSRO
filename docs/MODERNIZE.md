@@ -4,8 +4,9 @@ What the branch `modernize` adds to the rewrite, how it was checked and what is 
 
 1. Visual Studio 2026 (MSVC v145) is the default compiler, VC++ 2005 SP1 stays selectable.
 2. The servers run with their window or as console programs; `NO_UI=1` leaves the window code out.
-3. The servers and `GFXFileManager.dll` also build as 64-bit programs. The client stays 32-bit; a
-   64-bit build of it is a [trial](#64-bit-client-a-trial).
+3. The servers, the service manager, `GFXFileManager.dll` and the [client](#64-bit-client) also build
+   as 64-bit programs. The default is still 32-bit.
+4. The code is compiled as C++20, with precompiled headers and in parallel.
 
 One source tree serves all of it. The bytes of the packets, to the client and between the servers,
 are the same in every build, so servers of different builds work in one farm.
@@ -15,7 +16,7 @@ are the same in every build, so servers of different builds work in one farm.
 ```bat
 build.cmd servers gameserver gfxfilemanager client launcher
 build.cmd TOOLSET=vc80 servers gameserver gfxfilemanager client launcher
-build.cmd ARCH=x64 servers gameserver gfxfilemanager
+build.cmd ARCH=x64 servers gameserver gfxfilemanager smc_all client
 build.cmd NO_UI=1 servers gameserver gfxfilemanager
 ```
 
@@ -24,6 +25,7 @@ build.cmd NO_UI=1 servers gameserver gfxfilemanager
 | `TOOLSET` | `v145` (default), `vc80` | `build`, `build\vc80` |
 | `ARCH` | `x86` (default), `x64` (v145 only) | `build\x64` |
 | `NO_UI=1` | servers and `GFXFileManager.dll` without window code | `build\noui`, `build\x64\noui` |
+| `PCH=0` | without the precompiled headers, shows a missing `#include` | |
 | `FAST=1` | no link time code generation, for development | `...\fast` |
 | `WIRE_CHECK=1` | writes the packet types into the objects, see [Packets](#packets) | `...\wire` |
 
@@ -39,6 +41,18 @@ A console server writes its log to standard output and takes the commands `help`
 `servers`, `dump`, `log`, `suspected`, `reload` and `quit`. It needs no `ServerFrameworkRes.dll`.
 Ctrl+C, `quit`, the stop event of MachineManager and a closed console window all end it the way
 the window does. No message box and no assertion dialog waits there, they go to the log.
+
+## C++20 and precompiled headers
+
+The Visual Studio 2026 builds use `/std:c++20`, which includes `/permissive-`. Under these rules a
+string literal does not convert to `char*`, a name of a dependent base class needs `this->` or a
+qualifier, and an array passed to an overloaded template may pick another overload. The last one
+changes data without a warning: a `char[N]` went out raw instead of as a string. The
+[packet check](#packets) between vc80 and v145 finds that.
+
+`JMX_Library\BSLib\Pch.h` holds the Windows and C++ library headers, `SR_GameServer\Pch.h` also the
+headers of the game server. The VC++ 2005 build has no precompiled header, so it needs every
+`#include` in its place.
 
 ## Visual Studio 2026 instead of VC++ 2005
 
@@ -114,29 +128,34 @@ A loop over such a container visits the elements in another order than before. T
 build.cmd WIRE_CHECK=1 servers gameserver
 build.cmd WIRE_CHECK=1 ARCH=x64 servers gameserver
 python tools\check_packets.py
+python tools\check_layouts.py
 ```
 
 `check_packets.py` lists every type that goes into or comes out of a message, a byte stream, a
 reference data row or a game file, with its size, for both builds. It fails when one differs or
-when it is a pointer. With the target `client_lib` added to both builds it covers the client too
-(that needs a DirectX SDK with 64-bit libraries; CI checks the servers). It cannot see a wrong length in a raw `WriteBytes`; the farm tests cover that.
+when it is a pointer. `check_layouts.py` reads the PDB files and compares every field of these
+structures: offset, size and kind. That finds a member that moved while the size stayed the same.
+With the targets `smc_all client_lib` added to both builds they cover the service manager and the
+client too. They cannot see a wrong length in a raw `WriteBytes`; the farm tests cover that.
 
-### 64-bit client, a trial
+### 64-bit client
 
 ```bat
+python -I toolchain\fetch_d3dx.py
 build.cmd ARCH=x64 client gfxfilemanager
 ```
 
-This is an experiment next to the 32-bit client, not a replacement.
-
-- `DXSDK_LIB` must belong to a DirectX SDK that has `Lib\x64`. The client then loads
-  `d3dx9_43.dll` (SDK of June 2010), which the DirectX end-user runtime installs.
-- It needs the 64-bit `GFXFileManager.dll` next to it and uses the same pk2 files.
-- About 900 source lines keep a pointer in a 32-bit member, as the original does. The exe is
-  therefore linked with `/LARGEADDRESSAWARE:NO`: all addresses are below 2 GB and such a pointer
-  loses nothing. The trial has no more memory than the 32-bit client.
+- The script downloads the last D3DX 9 (`toolchain\d3dx`). `D3DX9_43.dll` from its `bin\x64` folder
+  and the 64-bit `GFXFileManager.dll` go next to the client. The other DirectX parts are in the
+  Windows SDK, `DXSDK_LIB` is not used. The pk2 files are the same.
+- The original keeps pointers in 32-bit members in about 900 source lines: list box data, window
+  parameters, animation events, the keys of the texture and geometry maps. They are
+  `DWORD_PTR`/`INT_PTR` now, which is the old type on x86. The exe may use addresses above 2 GB.
+- Members that are read from a file keep 4 bytes, for example the element indices of a mesh.
 - Code that read another class through fixed x86 offsets now uses that class's members, in the
   32-bit client too.
+- With `set CL=/w34263 /w34264` before the build the compiler names a virtual function that no
+  longer overrides its base because only one of the two was widened.
 
 ## Tests
 
@@ -148,7 +167,8 @@ Without a database (`build.cmd tests gamemath`, also in CI):
 | `tests\ThreadDep.cpp` | threads of all kinds start with DEP on |
 | `tests\CrtRuntime.cpp` | `printf`, `scanf`, sorting and the C library behave as recorded from VC++ 2005 |
 | `tests\GameMath.cpp` | prints parameters, damage and positions (with map data also cells, moves and sight); `tools\compare_math.py` compares two builds |
-| `tools\check_packets.py` | packet types of x86 and x64 |
+| `tools\check_packets.py` | packet and file types of x86 and x64, or of the two compilers |
+| `tools\check_layouts.py` | the fields of these structures |
 | `tools\check_imports.py <folder>` | a NO_UI build imports no window DLL |
 
 With a farm ([INSTALL.md](INSTALL.md) describes the setup):
@@ -184,7 +204,7 @@ All end with 0 errors.
 | v145 x64 | 8 servers, `GFXFileManager.dll`; no C4302, C4311 or C4312 | here and in CI |
 | v145 x86 and x64, `NO_UI=1` | 8 servers, `GFXFileManager.dll`; no window DLL imported | here and in CI |
 | v145 x86 and vc80 | service manager and its plugins (`smc_all`) | here |
-| v145 x64 | client (trial), about 780 C4302/C4311 and 160 C4312 warnings | here |
+| v145 x64 | client, service manager and its plugins; no C4302, C4311 or C4312 | here |
 
 CI is `.github\workflows\modernize.yml`. It also runs the tests, compares the game math of the
 three compilers and checks the packet types.
@@ -195,7 +215,8 @@ three compilers and checks the packet types.
 |---|---|
 | `StlChecks`, `ThreadDep`, `CrtRuntime` | pass on vc80 x86, v145 x86 and v145 x64 |
 | `GameMath`, 1,819,834 lines | vc80 and v145 x86 are identical byte for byte. x64: 361 integers 1 off, none more; sight and navigation identical |
-| Packet types, servers, client and game files | 81 types in 2,136 objects, no difference between x86 and x64 |
+| Packet and file types, servers, service manager and client | 159 types in 2,549 objects, no difference between x86 and x64 |
+| Fields of these structures | 92 structures, no difference between x86 and x64 |
 
 ### Farm
 
@@ -242,7 +263,8 @@ session keys, random numbers and positions, as between two runs of one build.
 |---|---|---|
 | v145 x86 | x64 | login, character selection, world, walking, inventory, exit through the menu; position and logout time were stored |
 | vc80 x86 | x64 | the same |
-| v145 x64 (trial) | x64 | the same, also the windows for character, skills, community, alchemy and quests |
+| v145 x64 | x64 | the same, also the windows for character, skills, community, alchemy and quests |
+| v145 x64 | x86 and x64, C++20 | login, character selection, a dungeon with monsters, exit through the menu code |
 
 A character that was given skills without skill point costs (38 of the 247 that `world_survey.py`
 learns) ends every client when it enters the world: the skill window of the original checks
@@ -270,9 +292,11 @@ answers for all items and monsters.
   with many players or over days.
 - **Fortress war, job caravans, guild functions and quests** have no scripted test. Their code was
   compiled and read, not played.
-- **64-bit client.** It is a trial: chat by keyboard, NPCs, fights, skills, teleporting, sound and
-  long sessions were not tested. The places that keep pointers in 32-bit members are still there;
-  the zero for C4302, C4311 and C4312 holds for the servers and `GFXFileManager.dll`.
+- **64-bit client.** Chat by keyboard, NPCs, fights, skills, teleporting, sound and long sessions
+  were not tested.
+- **Dungeon paths of monsters.** In the Tomb of Qin-Shi the servers assert in
+  `CRefBlock::GetPortalPoints`: the cell of a monster that walks home is not in the table of its
+  block (cell 541 of 485). x86 and x64 do the same. It was not compared with the original yet.
 
 ## Bugs fixed on the way
 

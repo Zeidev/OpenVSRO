@@ -139,7 +139,7 @@ int CPrimMesh::ReadFromArchive(CJArchiveFm* pAr, BOOL bKeepData)
 }
 
 // 0xC1C170 (vtable slot 1, index name LoadFromFile) - overrides CPrim::OnQueryName
-int CPrimMesh::OnQueryName(void* pNamePath, int nContext)
+int CPrimMesh::OnQueryName(void* pNamePath, INT_PTR nContext)
 {
     // Base stores the source path into CPrim::m_name (see the CPrim::OnQueryName fix).
     if (!CPrim::OnQueryName(pNamePath, nContext))
@@ -531,7 +531,7 @@ void CPrimMesh::BindSkeleton(CPrim* skeleton, int bReset)
 
     if (m_meshBlock.m_state)           // already built against some skeleton
     {
-        if (m_field200 == (int)skeleton)
+        if (m_field200 == (INT_PTR)skeleton)
             return;
         // BUG(CL-PRIMMESH-REBIND): binding a DIFFERENT skeleton logs the three names and trips a dev
         // assert; in retail the assert returns non-zero and it silently rebinds (keeping the old state).
@@ -544,7 +544,7 @@ void CPrimMesh::BindSkeleton(CPrim* skeleton, int bReset)
             __debugbreak();
     }
 
-    m_field200 = (int)skeleton;
+    m_field200 = (INT_PTR)skeleton;
     m_meshBlock.BuildVerticesAndIndices(*this);
     m_meshBlock.m_state = 1;
     if (m_field200 && !m_vec6b.empty())

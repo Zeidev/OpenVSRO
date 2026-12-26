@@ -163,7 +163,7 @@ CIFNewItemMallShopSlot::~CIFNewItemMallShopSlot()
     {
         for ( SlotItemMap::iterator it = itTab->second.begin(); it != itTab->second.end(); ++it )
         {
-            const int nRecord = reinterpret_cast<int>(it->second);
+            const INT_PTR nRecord = reinterpret_cast<INT_PTR>(it->second);
             bool bInBasket = false;
             if ( g_pCGInterface )   // NULL while the interface itself is destroyed
             {
@@ -227,7 +227,7 @@ void* CIFNewItemMallShopSlot::GetSharedDispatchMetadata()
 // slot 4 (0x7E04D0)
 int CIFNewItemMallShopSlot::ReturnMinusOneForArgument(void* pId)
 {
-    return (int)pId != CONTROL_DISPATCH_EXCEPT ? CONTROL_DISPATCH : -1;
+    return (int)(INT_PTR)pId != CONTROL_DISPATCH_EXCEPT ? CONTROL_DISPATCH : -1;
 }
 
 // slot 10 (0x7E5EB0)
@@ -448,7 +448,7 @@ void CIFNewItemMallShopSlot::SearchItems(LWString strKeyword)
             CIFNewItemMallShopItemSlot* pTile = CreateTile(m_pSearchColumn, nTileId);
             pTile->SetItem(dwPackageId, pItem, 0);
             m_pSearchColumn->m_nColumns = TILES_PER_ROW;
-            m_pSearchColumn->AddSlot(pTile, (int)pPrevious);
+            m_pSearchColumn->AddSlot(pTile, (INT_PTR)pPrevious);
             pPrevious = pTile;
         }
     }
@@ -510,7 +510,7 @@ void CIFNewItemMallShopSlot::BuildSpecialCategories(CIFNewItemMallShopMainSlot* 
             CIFNewItemMallShopItemSlot* pTile = CreateTile(pColumn, nTileId);
             pTile->SetItem(dwShopId, pItem, 0);
             pColumn->m_nColumns = TILES_PER_ROW;
-            pColumn->AddSlot(pTile, (int)pPrevious);
+            pColumn->AddSlot(pTile, (INT_PTR)pPrevious);
             pPrevious = pTile;
         }
     }
@@ -561,7 +561,7 @@ void CIFNewItemMallShopSlot::BuildHotItems()
             CIFNewItemMallShopItemSlot* pTile = CreateTile(pList, nTileId);
             pTile->SetItem(dwShopId, pItem, 0);
             pList->m_nColumns = TILES_PER_ROW;
-            pList->AddSlot(pTile, (int)pPrevious);
+            pList->AddSlot(pTile, (INT_PTR)pPrevious);
             pPrevious = pTile;
             m_setListedPackages.insert(dwPackageId);
         }
@@ -612,7 +612,7 @@ void CIFNewItemMallShopSlot::RebuildBasketItems()
             CIFNewItemMallShopItemSlot* pTile = CreateTile(m_pBasketColumn, m_nBasketTabId | m_nBasketIdCounter);
             pTile->SetItem(nIndex, pItem, 1);
             m_pBasketColumn->m_nColumns = TILES_PER_ROW;
-            m_pBasketColumn->AddSlot(pTile, (int)pPrevious);
+            m_pBasketColumn->AddSlot(pTile, (INT_PTR)pPrevious);
             m_listBasketTiles.push_back(pTile);
             m_listOwnedWnds.push_back(pTile);
             pPrevious = pTile;
@@ -786,7 +786,7 @@ void CIFNewItemMallShopSlot::BuildSubcategoryItems(CIFNewItemMallShopMainSlot* p
             pItem->SetMallValues(m_dwShopId, pShopGroup->GetData()->wGroupID, (BYTE)nTabIndex, (BYTE)nSlot, pGoods,
                                  pTab->GetData()->nID);
             slots.insert(SlotItemMap::value_type(nSlot, pItem));
-            g_pCGInterface->UpdateQueuedAction(pPackage->GetData()->nID, reinterpret_cast<int>(pItem));
+            g_pCGInterface->UpdateQueuedAction(pPackage->GetData()->nID, reinterpret_cast<INT_PTR>(pItem));
 
             // The special lists of its sale tags.
             const WORD wSaleTag = pPackage->GetData()->wSaleTag;
@@ -804,7 +804,7 @@ void CIFNewItemMallShopSlot::BuildSubcategoryItems(CIFNewItemMallShopMainSlot* p
                 // the game data). Not in the original (fix): goods with both tags are listed once.
                 if ( wSaleTag & (SALE_TAG_ADVERTISING | SALE_TAG_LIMITED_PERIOD) )
                     m_avecSpecial[4].push_back(pItem);
-                g_pCGInterface->AddPendingAction(PackageIdOf(pItem->GetPackageItem()), reinterpret_cast<int>(pItem));
+                g_pCGInterface->AddPendingAction(PackageIdOf(pItem->GetPackageItem()), reinterpret_cast<INT_PTR>(pItem));
             }
             // The original reads the package's first scrap entry (checked) and drops it; the first
             // item of the goods is marked valid.
@@ -815,7 +815,7 @@ void CIFNewItemMallShopSlot::BuildSubcategoryItems(CIFNewItemMallShopMainSlot* p
             CIFNewItemMallShopItemSlot* pTile = CreateTile(*ppColumn, m_nLastTileId);
             pTile->SetItem(nSlot, pItem, 0);
             (*ppColumn)->m_nColumns = TILES_PER_ROW;
-            (*ppColumn)->AddSlot(pTile, (int)pPrevious);
+            (*ppColumn)->AddSlot(pTile, (INT_PTR)pPrevious);
             pPrevious = pTile;
         }
 

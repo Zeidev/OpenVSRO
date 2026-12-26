@@ -36,8 +36,8 @@ C_ASSERT(offsetof(stDropItemData, dwPickupLockMs) == 0x18);
 // CIItem::ReadSpawnData): the region id sits at +0x08 and the world xyz at +0x0C.
 struct SDropSpawnPos
 {
-    DWORD reserved00;   // +0x00  (not read here)
-    DWORD reserved04;   // +0x04  (not read here)
+    DWORD_PTR reserved00;   // +0x00  (not read here)
+    DWORD_PTR reserved04;   // +0x04  (not read here)
     WORD  wRegionID;    // +0x08
     WORD  reserved0A;   // +0x0A
     float fPosX;        // +0x0C

@@ -103,7 +103,7 @@ void* CIFCASRequestResult::GetSharedDispatchMetadata()
 // slot 4 (0x7F1630)
 int CIFCASRequestResult::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( unsigned int i = 0; i <= m_listRequests.size(); ++i )
     {
         if ( nId == (int)i + CONTROL_FIRST_SLOT )

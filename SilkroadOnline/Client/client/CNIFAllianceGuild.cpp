@@ -201,7 +201,7 @@ int CNIFAllianceGuild::OnSimpleMsgBoxResult(DWORD wParam, int nResult)
     if ( m_dwSimpleMsgBoxId != wParam && !BSAssertDialog(560, s_szSourceFile, "m_dwSimpleMsgBoxID == wParam") )
         __debugbreak();
     CIFMessageBox* pBox = static_cast<CIFMessageBox*>(g_pCGInterface->GetSimpleMsgBox((BYTE)wParam));
-    const int nKind = pBox->GetParam("type");
+    const int nKind = (int)pBox->GetParam("type");
     if ( nKind == MSGBOX_LEAVE )
     {
         if ( nResult == 1 )
@@ -209,7 +209,7 @@ int CNIFAllianceGuild::OnSimpleMsgBoxResult(DWORD wParam, int nResult)
     }
     else if ( nKind == MSGBOX_EXPEL && nResult == 1 )
     {
-        g_InterfaceNetSender.SendAllianceExpel(pBox->GetParam("ban_guild_id"));
+        g_InterfaceNetSender.SendAllianceExpel((DWORD)pBox->GetParam("ban_guild_id"));
     }
     g_pCGInterface->CloseSimpleMsgBox((BYTE)wParam);
     m_dwSimpleMsgBoxId = 0;

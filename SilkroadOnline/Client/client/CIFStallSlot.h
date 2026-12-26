@@ -38,7 +38,7 @@ public:
     virtual char OnCreate(int nParam);
     // slot 28 (0x6CB5C0): an item dropped here is passed to the parent with this row and one more
     // depth.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x6CB550

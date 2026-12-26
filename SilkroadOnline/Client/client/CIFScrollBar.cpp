@@ -202,7 +202,7 @@ int CIFScrollBar::SetLinkedView(CLinkedScroll* pView)
     m_pLinkedView = pView;
     if ( pView )
         pView->SyncScrollBar();
-    return (int)pView;
+    return (int)(INT_PTR)pView;
 }
 
 // 0x6593C0

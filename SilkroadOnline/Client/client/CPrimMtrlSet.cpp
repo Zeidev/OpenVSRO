@@ -31,7 +31,7 @@ CPrimMtrlSet::~CPrimMtrlSet()
 // ------------------------------------------------------------------------------------------------
 
 // 0xBF9950
-int CPrimMtrlSet::OnQueryName(void* pNamePath, int nContext)
+int CPrimMtrlSet::OnQueryName(void* pNamePath, INT_PTR nContext)
 {
     // Base stores pNamePath into m_name (CPrim::OnQueryName = m_name.assign(pNamePath)).
     if (!CPrim::OnQueryName(pNamePath, nContext))
@@ -62,10 +62,10 @@ int CPrimMtrlSet::OnQueryName(void* pNamePath, int nContext)
                 CPrimMtrl* mat = reinterpret_cast<CPrimMtrl*>(CPrim::CreatePrimByFormat(0, 0));  // new CPrimMtrl (format 0)
                 if (!mat->Load(&ar, this))                                   // slot 1
                 {
-                    CPrim::ReleaseElement((int)mat);
+                    CPrim::ReleaseElement((INT_PTR)mat);
                     break;
                 }
-                m_elements[i] = (int)mat;
+                m_elements[i] = (INT_PTR)mat;
                 if (i + 1 >= count)
                 {
                     loaded = 1;
@@ -89,7 +89,7 @@ int CPrimMtrlSet::FindMaterialIndex(const char* pszName)
     // Linear scan; each child material exposes its name string through its vtable slot 2. The original's
     // checked-iterator (secure SCL) asserts are debug-only and dropped.
     int index = 0;
-    for (LVector<int>::Type::iterator it = m_elements.begin(); it != m_elements.end(); ++it, ++index)
+    for (LVector<INT_PTR>::Type::iterator it = m_elements.begin(); it != m_elements.end(); ++it, ++index)
     {
         CPrimMtrl* mat = reinterpret_cast<CPrimMtrl*>(*it);
         const LString* matName = mat->GetName();                    // slot 2
@@ -121,7 +121,7 @@ int CPrimMtrlSet::Save()
         int count = (int)m_elements.size();
         ar.WriteRaw(&count, sizeof(count));
 
-        for (LVector<int>::Type::iterator it = m_elements.begin(); it != m_elements.end(); ++it)
+        for (LVector<INT_PTR>::Type::iterator it = m_elements.begin(); it != m_elements.end(); ++it)
             ar << reinterpret_cast<const CPrimMtrl*>(*it)->m_data;   // 0xBF8970: each material's record
 
         result = 1;

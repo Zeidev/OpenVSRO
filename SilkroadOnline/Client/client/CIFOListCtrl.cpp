@@ -311,7 +311,7 @@ void CIFOListCtrl::GetCellText(int nRow, int nColumn, LWString* pOut)
 }
 
 // 0x80E2C0
-void CIFOListCtrl::GetCellData(int nRow, int nColumn, DWORD* pOut)
+void CIFOListCtrl::GetCellData(int nRow, int nColumn, DWORD_PTR* pOut)
 {
     if ( nColumn >= 0 && nColumn < (int)m_columns.size() )
         m_columns[nColumn]->GetItemData(nRow, pOut);

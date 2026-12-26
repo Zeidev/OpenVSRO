@@ -88,20 +88,20 @@ void* CNIFMiniConfirm::GetSharedDispatchMetadata()
 // slot 43 (0x591740): the result goes to the owner pane (0x591743: mov ecx, [this+0x7A8]).
 char CNIFMiniConfirm::CloseWindow()
 {
-    m_pOwner->SendCommandMessage(CMD_MSGBOX_RESULT, (int)this, 0);
+    m_pOwner->SendCommandMessage(CMD_MSGBOX_RESULT, (INT_PTR)this, 0);
     return 1;
 }
 
 // 0x591760
 void CNIFMiniConfirm::OnOkClicked()
 {
-    m_pOwner->SendCommandMessage(CMD_MSGBOX_RESULT, (int)this, 1);
+    m_pOwner->SendCommandMessage(CMD_MSGBOX_RESULT, (INT_PTR)this, 1);
 }
 
 // 0x591780
 void CNIFMiniConfirm::OnCancelClicked()
 {
-    m_pOwner->SendCommandMessage(CMD_MSGBOX_RESULT, (int)this, 0);
+    m_pOwner->SendCommandMessage(CMD_MSGBOX_RESULT, (INT_PTR)this, 0);
 }
 
 // 0x592840

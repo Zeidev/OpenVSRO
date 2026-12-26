@@ -134,7 +134,7 @@ void* CIFOption::GetSharedDispatchMetadata()
 // slot 4 (0x6EE280)
 int CIFOption::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int nTab = 0; nTab < TAB_COUNT; ++nTab )
     {
         if ( nId == CONTROL_TAB_FIRST + nTab )

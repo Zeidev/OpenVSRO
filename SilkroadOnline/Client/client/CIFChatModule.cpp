@@ -47,7 +47,7 @@ namespace
     // The chat lines and the participants share the text-box set-up of OnCreate.
     void SetUpTextBox(CIFTextBox* pBox, CIFWnd* pOwner, int nMaxVisibleRows, BYTE bBottomAlign)
     {
-        pBox->m_dw1EC = reinterpret_cast<DWORD>(pOwner);   // the box's owner window
+        pBox->m_dw1EC = reinterpret_cast<DWORD_PTR>(pOwner);   // the box's owner window
         pBox->SetVisible(1);
         pBox->SetRowHeight(LIST_ROW_HEIGHT);
         pBox->m_nMaxItems = CHAT_MAX_LINES;

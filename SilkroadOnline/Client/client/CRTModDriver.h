@@ -47,7 +47,7 @@ public:
     BOOL ActivateModSet(const LString& name, DWORD value);
 
     // 0xC47810: ask the FX source to create the program modifier, then ActivateModSet("!prog_modset",0).
-    BOOL ActivateProgramModSet(DWORD id, DWORD param);
+    BOOL ActivateProgramModSet(DWORD id, DWORD_PTR param);
 
     // 0xC465D0: if no palette owns `id` return FALSE; else, when the FX source removed it as a program
     // modifier return TRUE, otherwise unlink its set from m_activeSets and DeactivateModSet("!prog_modset").

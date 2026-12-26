@@ -11,7 +11,7 @@
 struct SIFTextBoxLine
 {
     LWString strText;          // +0x00 the text (may hold line breaks: '\n', "\\n")
-    DWORD    dwData;           // +0x1C the value of its rows (SIFListItem::dwData)
+    DWORD_PTR    dwData;           // +0x1C the value of its rows (SIFListItem::dwData)
     DWORD    dwColor;          // +0x20 the text colour: the rows' colour slot 0 and their CreateText colour
     DWORD    dwMaskValue;      // +0x24 the state slot 5 value of the rows (CGFontTexture::SetMaskSlot 5)
     DWORD    dwHoverColor;     // +0x28 the rows' colour slot 1

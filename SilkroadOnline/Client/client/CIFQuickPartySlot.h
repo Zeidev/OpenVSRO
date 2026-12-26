@@ -72,7 +72,7 @@ public:
     virtual void UpdateChildrenAndOrder();
     // slot 28 (0x6D8420): plays the window-close sound and passes the drop on to the parent
     // (DefaultReject(pSource, this, nDepth + 1)).
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 30 (0x6D8500): a click selects the member's character as the target (when it is in sight)
     // and plays the window-open sound. 1.
     virtual int StubReturnZero30(int arg1, int arg2, int arg3);

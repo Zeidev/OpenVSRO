@@ -81,7 +81,7 @@ int CIFExtQuickSlotSlot::DispatchEnabledPhases()
 }
 
 // slot 28 (0x65FB50)
-char CIFExtQuickSlotSlot::DefaultReject(CGWnd* pSource, int arg2, int nDepth)
+char CIFExtQuickSlotSlot::DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth)
 {
     CGWnd* pLinked = CGWnd::GetWindowById(m_dwLinkedSlotId);
     if ( pLinked )
@@ -103,7 +103,7 @@ void CIFExtQuickSlotSlot::OnWndMessage(const MSG* pMsg)
 }
 
 // slot 25 (0x65FBF0)
-char CIFExtQuickSlotSlot::OnDragBegin(int /*nParam*/)
+char CIFExtQuickSlotSlot::OnDragBegin(INT_PTR /*nParam*/)
 {
     CGWnd::SetDragWindow(CGWnd::GetWindowById(m_dwLinkedSlotId));
     return 1;

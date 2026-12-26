@@ -41,7 +41,7 @@ void CTextureRuntime::ReplaceTexture(IDirect3DTexture9* pTex, int nLOD)
                 m_pTexture->Release();
             m_pTexture = NULL;
         }
-        InterlockedExchange((volatile LONG*)&m_pLoadedTexture, (LONG)(LONG_PTR)pTex);
+        InterlockedExchangePointer((void* volatile*)&m_pLoadedTexture, pTex);
         m_pTexture = pTex;   // +4 and +8 alias one reference (no AddRef)
         InterlockedExchange(&m_nState, TEX_READY);
     }
@@ -52,7 +52,7 @@ void CTextureRuntime::ReplaceTexture(IDirect3DTexture9* pTex, int nLOD)
 IDirect3DTexture9* CTextureRuntime::GetTexture()
 {
     if (!m_pTexture)
-        InterlockedExchange((volatile LONG*)&m_pTexture, (LONG)(LONG_PTR)m_pLoadedTexture);
+        InterlockedExchangePointer((void* volatile*)&m_pTexture, m_pLoadedTexture);
     return m_pTexture;
 }
 
@@ -88,7 +88,7 @@ int CTextureRuntime::GetLOD()
 void CTextureRuntime::SetLoadedTexture(IDirect3DTexture9* pTex)
 {
     pTex->SetLOD((DWORD)GetLOD());
-    InterlockedExchange((volatile LONG*)&m_pLoadedTexture, (LONG)(LONG_PTR)pTex);
+    InterlockedExchangePointer((void* volatile*)&m_pLoadedTexture, pTex);
     InterlockedExchange(&m_nState, TEX_READY);
 }
 

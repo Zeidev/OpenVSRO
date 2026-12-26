@@ -124,7 +124,7 @@ void* CIFStallNetwork::GetSharedDispatchMetadata()
 // slot 4 (0x6BC820)
 int CIFStallNetwork::ReturnMinusOneForArgument(void* pId)
 {
-    int nId = (int)pId;
+    int nId = (int)(INT_PTR)pId;
     if ( nId >= CONTROL_ROW_FIRST && nId < CONTROL_ROW_FIRST + SLOT_COUNT )
         return CONTROL_ROW_FIRST;
     return -1;

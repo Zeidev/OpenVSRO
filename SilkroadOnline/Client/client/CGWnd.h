@@ -66,14 +66,14 @@ public:
     virtual int RedrawAtReferenceOffset(int x, int y);
     // slot 25 (0xB9DB70): called by SetDragWindow on the new drag window; the window keeps the role
     // only when this returns non-zero. Default: accept (AL=1, one argument).
-    virtual char OnDragBegin(int nParam);
+    virtual char OnDragBegin(INT_PTR nParam);
     // slot 26 (0xB9DB80, `ret 4`): called by SetDragWindow on the previous drag window. Default: no-op.
-    virtual void OnDragEnd(int nParam);
+    virtual void OnDragEnd(INT_PTR nParam);
     // slot 27 (0xB9DB90): default accept (return 1, no argument).
     virtual char DefaultAccept();
     // slot 28 (0xB9DBA0): default reject (AL=0, three arguments). CIFWnd's input filter calls it on the
     // hover window and its ancestors with (the receiving window, 0, ancestor depth) until one accepts.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
     // slots 29-35 (0x46FD70..0x46FD10): shared `xor eax, eax; retn 0Ch` stubs - three arguments,
     // return 0 in the full EAX.
@@ -140,7 +140,7 @@ public:
     int SetEnabled(unsigned char bEnabled);
     // 0xB9D8A0: send command nCode (wParam, lParam) to this window's own message map (depth 1).
     // Returns the handled flag.
-    int SendCommandMessage(int nCode, int wParam, int lParam);
+    int SendCommandMessage(int nCode, INT_PTR wParam, int lParam);
     // 0xB9D8F0: send command nCode to this window and its parent (depth 2); 0 without a parent.
     int SendCommandMessageAndParent(int nCode, int wParam, int lParam);
     // 0xB9D940: true when this window is pWnd or one of pWnd's ancestors.

@@ -53,7 +53,7 @@ CPrimBranch::~CPrimBranch()
 // Load (vtable slot 1) - 0xBFB580
 // ------------------------------------------------------------------------------------------------
 
-int CPrimBranch::OnQueryName(void* pNamePath, int nContext)
+int CPrimBranch::OnQueryName(void* pNamePath, INT_PTR nContext)
 {
     // Base stores pNamePath into CPrim::m_name.
     if (!CPrim::OnQueryName(pNamePath, nContext))
@@ -90,12 +90,12 @@ int CPrimBranch::OnQueryName(void* pNamePath, int nContext)
             typedef int (__thiscall* FnChildLoad)(void*, void*, void*);
             if (!((FnChildLoad)(*(void***)child)[1])(child, &ar, this))
             {
-                CPrim::ReleaseElement((int)child);
+                CPrim::ReleaseElement((INT_PTR)child);
                 goto done;
             }
 
             static_cast<CPrimNode*>(static_cast<CSubPrim*>(child))->SetBoneData(record);
-            m_elements[i] = (int)child;
+            m_elements[i] = (INT_PTR)child;
         }
 
         // Link the hierarchy starting from the first child element.
@@ -192,7 +192,7 @@ CJArchiveFm& CPrimBranch::ReadTransform(CJArchiveFm& ar, float* pTransform)
 // 0xBFA720
 CPrimNode* CPrimBranch::FindChildByName(const LString& name) const
 {
-    for (LVector<int>::Type::const_iterator it = m_elements.begin(); it != m_elements.end(); ++it)
+    for (LVector<INT_PTR>::Type::const_iterator it = m_elements.begin(); it != m_elements.end(); ++it)
     {
         CSubPrim* element = reinterpret_cast<CSubPrim*>(*it);
         if (!_stricmp(element->GetName()->c_str(), name.c_str()))   // slot 2; 0x402BF0 = c_str
@@ -205,7 +205,7 @@ CPrimNode* CPrimBranch::FindChildByName(const LString& name) const
 int CPrimBranch::FindChildIndexByName(const LString& name) const
 {
     int nIndex = 0;
-    for (LVector<int>::Type::const_iterator it = m_elements.begin(); it != m_elements.end(); ++it, ++nIndex)
+    for (LVector<INT_PTR>::Type::const_iterator it = m_elements.begin(); it != m_elements.end(); ++it, ++nIndex)
     {
         CSubPrim* element = reinterpret_cast<CSubPrim*>(*it);
         if (element && !_stricmp(element->GetName()->c_str(), name.c_str()))   // slot 2
@@ -251,9 +251,9 @@ int CPrimBranch::VectorAt(DWORD* pVec, unsigned int index)
 {
     int first = pVec[11];
     if (first && index < (unsigned int)((pVec[12] - first) >> 2))
-        return *(int*)(first + 4 * index);
+        return *(int*)(INT_PTR)(first + 4 * index);
     // _invalid_parameter_noinfo() fires here in the original's checked build (dropped in retail).
-    return *(int*)(pVec[11] + 4 * index);
+    return *(int*)(INT_PTR)(pVec[11] + 4 * index);
 }
 
 // 0xBF9F80: iterator-image construct {0, a2} then overwrite [0] with a3 (invalid-arg checked).

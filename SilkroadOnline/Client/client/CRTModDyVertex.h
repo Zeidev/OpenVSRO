@@ -15,7 +15,7 @@ public:
     virtual ~CRTModDyVertex();        // slot 0 (real dtor 0xC84350; scalar-deleting thunk 0xC84360)
 
     // slot 1 (0xC84310): store the five configuration parameters via the base, return the boolean form.
-    virtual int Initialize(int param0C, int context08, int param10, int param04, int param14);
+    virtual int Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14);
 
     // slot 2 (0xC84340): this reserved slot is bound to the base context-threshold test.
     virtual int Reserved02(int);

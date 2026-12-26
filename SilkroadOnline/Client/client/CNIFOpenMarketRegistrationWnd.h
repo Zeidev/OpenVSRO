@@ -58,7 +58,7 @@ public:
     virtual char OnCreate(int nParam);
     // slot 28 (0x5E3FF0): an item dropped on a registration row (arg2, from the row's own slot 28)
     // opens the price box for that row (OpenRegistrationDialog). 1.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x5E74B0

@@ -114,7 +114,7 @@ char CIFSystemMessage::OnCreate(int /*nParam*/)
 
     // The text box: its owner, 14-pixel rows, 100 lines kept, the lines of the height shown at the
     // bottom, wrapped lines indented, bars the text wide; linked to the bar.
-    m_pTextBox->m_dw1EC = (DWORD)this;
+    m_pTextBox->m_dw1EC = (DWORD_PTR)this;
     m_pTextBox->SetRowHeight(kRowHeight);
     m_pTextBox->m_nMaxItems = MAX_LINES;
     m_pTextBox->m_nMaxVisibleRows = LINES_PER_STEP * m_nSizeStep;

@@ -322,7 +322,7 @@ void* CIFChatViewer::GetSharedDispatchMetadata()
 // slot 4 (0x7A9970)
 int CIFChatViewer::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int i = 0; i < TAB_COUNT; ++i )
     {
         if ( nId == CONTROL_TAB_BUTTON_BASE + i )
@@ -407,7 +407,7 @@ char CIFChatViewer::OnCreate(int /*nParam*/)
     for ( int i = 0; i < TAB_COUNT; ++i )
     {
         CIFTextBox* pBoard = m_apBoards[i];
-        pBoard->m_dw1EC = (DWORD)this;     // the owner the boards report to
+        pBoard->m_dw1EC = (DWORD_PTR)this;     // the owner the boards report to
         pBoard->SetVisible(i == 0 ? 1 : 0);
         pBoard->SetRowHeight(BOARD_ROW_HEIGHT);
         pBoard->m_nMaxItems = BOARD_MAX_ITEMS;

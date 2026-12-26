@@ -788,7 +788,7 @@ void CICPlayer::OnRegionShift(const D3DXVECTOR3* pOffset)
 }
 
 // 0x9D49C0 (slot 15)
-void CICPlayer::OnTransformChanged(int nKind, int nParam)
+void CICPlayer::OnTransformChanged(int nKind, INT_PTR nParam)
 {
     if (nKind == TRANSFORM_ANGLE && g_pCGInterface)
         g_pCGInterface->RefreshCameraAndWorldMap(0, 1);

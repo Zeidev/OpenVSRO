@@ -216,7 +216,7 @@ int CIFQuestReward::OnConfirmationResult(DWORD dwBoxId, int nAnswer)
     if ( m_dwSimpleMsgBoxID != dwBoxId && !BSAssertDialog(220, s_szSourceFile, "m_dwSimpleMsgBoxID == wParam") )
         __debugbreak();
     CIFMessageBox* pBox = static_cast<CIFMessageBox*>(g_pCGInterface->GetSimpleMsgBox(dwBoxId));
-    const DWORD dwType = pBox->GetParam("type");
+    const DWORD dwType = (DWORD)pBox->GetParam("type");
     if ( (dwType == CONFIRM_GIVE_UP || dwType == CONFIRM_GIVE_UP_SPECIAL) && nAnswer == ANSWER_YES )
     {
         g_InterfaceNetSender.SendRequest70D9(m_dwQuestId);

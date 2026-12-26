@@ -176,7 +176,7 @@ int CIFStorageRoom::DispatchEnabledPhases()
 }
 
 // slot 25 (0x6CC6E0)
-char CIFStorageRoom::OnDragBegin(int nParam)
+char CIFStorageRoom::OnDragBegin(INT_PTR nParam)
 {
     CIFSlotWithHelp* pSlot = reinterpret_cast<CIFSlotWithHelp*>(nParam);
     if ( !pSlot )
@@ -195,7 +195,7 @@ char CIFStorageRoom::OnDragBegin(int nParam)
 }
 
 // slot 28 (0x6CD350)
-char CIFStorageRoom::DefaultReject(CGWnd* pSource, int arg2, int /*nDepth*/)
+char CIFStorageRoom::DefaultReject(CGWnd* pSource, INT_PTR arg2, int /*nDepth*/)
 {
     CIFSlotWithHelp* pTarget = reinterpret_cast<CIFSlotWithHelp*>(arg2);
     if ( !pTarget )

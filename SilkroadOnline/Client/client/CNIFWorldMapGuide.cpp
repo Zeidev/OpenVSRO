@@ -126,7 +126,7 @@ void* CNIFWorldMapGuide::GetSharedDispatchMetadata()
 // slot 4 (0x625CE0)
 int CNIFWorldMapGuide::ReturnMinusOneForArgument(void* pId)
 {
-    const DWORD dwId = (DWORD)pId;
+    const DWORD dwId = (DWORD)(UINT_PTR)pId;
     if ( dwId >= 100 && dwId < 1000 )
         return MAP_ID_CATEGORY;
     if ( dwId >= 1000 && dwId < 30000 )

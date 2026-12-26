@@ -174,7 +174,7 @@ int CFxModManager::EnsureRuntimeModPalette(DWORD id, CResObject* pResource)
 // --------------------------------------------------------------------------------------------------
 
 // 0xC801F0
-CRTModSet* CFxModManager::CreateProgramModifier(DWORD id, DWORD param)
+CRTModSet* CFxModManager::CreateProgramModifier(DWORD id, DWORD_PTR param)
 {
     CRTGeometry* pGeom = m_pOwner->FindRuntimeGeometry(id);
     if (!pGeom)
@@ -217,7 +217,7 @@ CRTModSet* CFxModManager::CreateProgramModifier(DWORD id, DWORD param)
     }
 
     CRTMod* pModifier = static_cast<CRTMod*>(
-        pSet->CreateAndAttachModifier(reinterpret_cast<int>(m_pOwner),
+        pSet->CreateAndAttachModifier(reinterpret_cast<INT_PTR>(m_pOwner),
                                       static_cast<int>(id), static_cast<int>(param)));
     if (pModifier)
     {

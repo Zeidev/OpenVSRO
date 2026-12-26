@@ -30,7 +30,7 @@ public:
     // 0x9C7260 (slot 15, DrawGuildLabel): the status-bar pass (TRANSFORM_STATUS) moves the label line
     // up 20 px and draws "[guild]" over a guard of a guild. The other kinds do nothing (no
     // CICharactor handler is chained).
-    virtual void OnTransformChanged(int nKind, int nParam);
+    virtual void OnTransformChanged(int nKind, INT_PTR nParam);
     // 0x9C6F20 (slot 20, CanSelect): CICharactor's test, only while the guard is shown.
     virtual bool IsVisible();
     // 0x9C70E0 (slot 25): reference data, spawn position and custom data, then the guild id and name,

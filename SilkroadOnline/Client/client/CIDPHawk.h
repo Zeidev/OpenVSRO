@@ -57,7 +57,7 @@ public:
 
     // 0xA57090 (CAnimationCallback slot 0): ANIMATION_EVENT_HIT shows the hit (m_wDamage) on the target;
     // ANIMATION_EVENT_END of the attack animation (nParam2 its handle) starts FLIGHT_HOVER. Returns 0.
-    virtual int OnAnimationEvent(int nEvent, int nParam2, int nParam3);
+    virtual int OnAnimationEvent(int nEvent, INT_PTR nParam2, int nParam3);
 
 public:
     // 0xA56A20: the CIDPMover base, the vptrs, an own empty model wrapper; no target, perched, heading 0.

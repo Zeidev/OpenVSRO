@@ -567,10 +567,10 @@ char CGFXMainFrame::AddTrackedFontResource(const char* pszPath)
 }
 
 // 0xBA5460
-int CGFXMainFrame::GetFontHandle(UINT nIndex)
+INT_PTR CGFXMainFrame::GetFontHandle(UINT nIndex)
 {
     // The client passes the face record around as an int "font handle" (CTextBoard, CIFWnd, ...).
-    return reinterpret_cast<int>(m_fonts[nIndex]);
+    return reinterpret_cast<INT_PTR>(m_fonts[nIndex]);
 }
 
 // 0x835620

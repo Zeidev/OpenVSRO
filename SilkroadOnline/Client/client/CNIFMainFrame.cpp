@@ -28,7 +28,7 @@ namespace
         pChild->SetContentMargins(pNoMargins);
         // The default font (checked access: an empty table is a range failure, 0x4942B0).
         SNGFont* pFont = g_NGFontCharManager.m_fonts[0];
-        pChild->m_fontContextHandle = (DWORD)pFont;
+        pChild->m_fontContextHandle = (DWORD_PTR)pFont;
         pChild->m_font.SetFont(pFont);
         pChild->SetLayoutValue1(1);
         pChild->SetLayoutValue2(0);

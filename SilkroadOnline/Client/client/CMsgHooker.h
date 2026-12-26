@@ -17,10 +17,10 @@ struct CMsgHooker : public SMsgHooker
 
     virtual BOOL Slot0();                 // 0x56E060: return 1
     virtual BOOL Slot1();                 // 0x56E070: return 1
-    virtual BOOL Slot2(DWORD dwArg);      // 0x56E080: return 0
+    virtual BOOL Slot2(DWORD_PTR dwArg);      // 0x56E080: return 0
     virtual BOOL InstallHooks(HWND hWnd); // 0x56E160: install keyboard hook + wndproc subclass
     virtual BOOL Slot4();                 // 0x56E1B0: return 1
-    virtual BOOL Slot5(DWORD dwArg);      // 0x56E1C0: return 1
+    virtual BOOL Slot5(DWORD_PTR dwArg);      // 0x56E1C0: return 1
     virtual BOOL Slot6();                 // 0x56E1D0: return 1
     virtual BOOL Slot7();                 // 0x56E1E0: return 1
 

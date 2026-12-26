@@ -600,7 +600,7 @@ void CIFNewItemMallMessageBox::OnBasketConfirm()
     const int nPackageId = m_pPackageItem->GetPackage()->GetData()->nID;
     if ( m_bAddToBasket )
     {
-        g_pCGInterface->AddQueuedAction(nPackageId, reinterpret_cast<int>(m_pItem));
+        g_pCGInterface->AddQueuedAction(nPackageId, reinterpret_cast<INT_PTR>(m_pItem));
     }
     else
     {

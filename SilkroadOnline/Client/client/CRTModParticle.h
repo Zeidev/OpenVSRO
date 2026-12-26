@@ -34,7 +34,7 @@ public:
 
     // slot 1 (0xC77A20): base-init, then build one entry per ModDataParticle keyframe and (optionally)
     // enable them. Returns 1 on success, 0 on the first entry-init failure.
-    virtual int Initialize(int param0C, int context08, int param10, int param04, int param14);
+    virtual int Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14);
 
     // slot 2 (0xC76B70): threshold-gated per-entry delay tick (forward delta to every entry).
     virtual int Reserved02(int delta);
@@ -54,7 +54,7 @@ public:
     // slot 12 (0xC76CB0): stop every entry whose runtime is not already finished.
     virtual int Reserved12();
     // slot 13 (0xC76D80): forward an argument to every entry's runtime.
-    virtual int Reserved13(int argument);
+    virtual int Reserved13(INT_PTR argument);
     // slot 14 (0xC76D20): push a runtime value onto every entry.
     virtual int Reserved14(int value);
 

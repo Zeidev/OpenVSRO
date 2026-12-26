@@ -290,7 +290,7 @@ int CIFFortressWarApplyWndSlot::OnSimpleMsgBoxResult(DWORD dwBoxId, int nResult)
 
     if ( nResult == 1 )
     {
-        const DWORD dwBoxType = m_pMsgBox->GetParam(s_szBoxTypeParam);
+        const DWORD dwBoxType = (DWORD)m_pMsgBox->GetParam(s_szBoxTypeParam);
         CIF_NPCWindow* pNpcWindow = static_cast<CIF_NPCWindow*>(g_pCGInterface->GetNpcWindow());
         const DWORD dwNpcId = pNpcWindow->GetNpcUniqueId();   // inline 0x704080
         SUIEventInfo request;

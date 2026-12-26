@@ -410,7 +410,7 @@ void CIFUnderBar::SaveQuickSlot(BYTE byIndex)
 }
 
 // slot 26 (0x68D140)
-void CIFUnderBar::OnDragEnd(int nParam)
+void CIFUnderBar::OnDragEnd(INT_PTR nParam)
 {
     if ( !m_bClearOnDragEnd )
     {
@@ -643,7 +643,7 @@ void CIFUnderBar::RemapQuickSlots(BYTE byOldKind, BYTE byOldSlot, BYTE byNewKind
 }
 
 // slot 28 (0x68DD10)
-char CIFUnderBar::DefaultReject(CGWnd* pSource, int nTarget, int /*nDepth*/)
+char CIFUnderBar::DefaultReject(CGWnd* pSource, INT_PTR nTarget, int /*nDepth*/)
 {
     CIFSlotWithHelp* pFrom = static_cast<CIFSlotWithHelp*>(pSource);
     CIFSlotWithHelp* pTo = reinterpret_cast<CIFSlotWithHelp*>(nTarget);

@@ -48,11 +48,11 @@ public:
     virtual int DispatchEnabledPhases();
     // slot 25 (0x6CC6E0): a slot (nParam) starts dragging: its page / index are kept and the drag
     // picture (window 99) takes its icon. 0 without a slot.
-    virtual char OnDragBegin(int nParam);
+    virtual char OnDragBegin(INT_PTR nParam);
     // slot 28 (0x6CD350): pSource was dropped on the slot arg2: by its kind an inventory item is
     // deposited, a storage item moved inside the storage / between the servers' storages / inside the
     // guild storage. Always handled.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 43 (0x6CC080): the storage (19) hides the server storages, the guild storage closes, any
     // other hides; while the interface keeps an NPC trade window the trade window closes. 1.
     virtual char CloseWindow();

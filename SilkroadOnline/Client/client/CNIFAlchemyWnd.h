@@ -64,7 +64,7 @@ public:
     virtual void OnTimer(DWORD dwTimerId);
     // slot 28 (0x59DCA0): an inventory item (slot kind 70) dropped on the page is loaded by the
     // active manager. 0 while busy or when the item was refused.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
     // slot 43 (0x591540): remove interface 5. 1.
     virtual char CloseWindow();
 

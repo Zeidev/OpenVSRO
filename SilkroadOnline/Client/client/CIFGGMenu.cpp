@@ -181,7 +181,7 @@ void* CIFGGMenu::GetSharedDispatchMetadata()
 // slot 4 (0x766100)
 int CIFGGMenu::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     if ( nId == SCROLL_ID )
         return -1;
     return (unsigned int)(nId - CONTROL_TAB_FIRST) > TAB_COUNT - 1 ? CONTROL_ROW : CONTROL_TAB_FIRST;

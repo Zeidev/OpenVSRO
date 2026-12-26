@@ -30,7 +30,7 @@ public:
 
     // slot 1 (0xC825B0): store the five base parameters, then, on success, (re)start the animation
     // through the virtual Start slot so a derived override can bind.
-    virtual int Initialize(int param0C, int context08, int param10, int param04, int param14);
+    virtual int Initialize(INT_PTR param0C, INT_PTR context08, int param10, INT_PTR param04, int param14);
 
     // slot 2 (0xC82890): per-tick dispatch. When the context threshold is met, run the mesh-selected
     // update callback (TickFrames or ScrollMatrix) and return its result.
@@ -38,7 +38,7 @@ public:
 
     // slot 4 (0xC82970): render pass. Pushes the animated texture matrix to the device and flags the
     // render state the mesh asks for.
-    virtual int Reserved04(int id, int param2, int* pStateFlags);
+    virtual int Reserved04(int id, INT_PTR param2, int* pStateFlags);
 
     // slot 5 (0xC828C0): render teardown. Clears the texture stage the mesh bound.
     virtual int Reserved05(int id, int* pStateFlags);

@@ -144,7 +144,7 @@ bool CIEntity::HandleQueuedEvent(SEntityEvent* /*pEvent*/)
 }
 
 // 0x4DFDC0 (slot 13)
-int CIEntity::OnEntityMessage(DWORD /*dwMessage*/, DWORD /*dwParam*/)
+INT_PTR CIEntity::OnEntityMessage(DWORD /*dwMessage*/, DWORD /*dwParam*/)
 {
     return 0;
 }

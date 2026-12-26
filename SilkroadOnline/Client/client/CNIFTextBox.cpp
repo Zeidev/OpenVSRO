@@ -209,7 +209,7 @@ char CNIFTextBox::AddLine(const SIFTextBoxLine& source)
     line.dwMaskValue = source.dwMaskValue;
     line.dwHoverColor = source.dwColor;
     line.dwSelectedColor = source.dwColor;
-    line.dw30 = (DWORD)m_font.GetFont();   // stored, not read
+    line.dw30 = (DWORD)(DWORD_PTR)m_font.GetFont();   // stored, not read
     return StoreAndAppendLine(line);
 }
 

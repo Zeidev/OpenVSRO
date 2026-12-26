@@ -416,7 +416,7 @@ void CIFAlchemyReinforce::MoveIntoSlot(CIFSlotWithHelp* pTarget, CIFSlotWithHelp
 }
 
 // slot 28 (0x72E5C0)
-char CIFAlchemyReinforce::DefaultReject(CGWnd* pSourceWnd, int /*arg2*/, int /*nDepth*/)
+char CIFAlchemyReinforce::DefaultReject(CGWnd* pSourceWnd, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     if ( m_bProcessing || m_pEffect->GetCurrentFrame() )
         return 1;

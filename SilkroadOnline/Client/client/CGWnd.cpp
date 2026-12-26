@@ -163,13 +163,13 @@ int CGWnd::RedrawAtReferenceOffset(int x, int y)
 }
 
 // slot 25 (0xB9DB70)
-char CGWnd::OnDragBegin(int /*nParam*/)
+char CGWnd::OnDragBegin(INT_PTR /*nParam*/)
 {
     return 1;
 }
 
 // slot 26 (0xB9DB80)
-void CGWnd::OnDragEnd(int /*nParam*/)
+void CGWnd::OnDragEnd(INT_PTR /*nParam*/)
 {
     // Empty hook (`ret 4`).
 }
@@ -181,7 +181,7 @@ char CGWnd::DefaultAccept()
 }
 
 // slot 28 (0xB9DBA0)
-char CGWnd::DefaultReject(CGWnd* /*pSource*/, int /*arg2*/, int /*nDepth*/)
+char CGWnd::DefaultReject(CGWnd* /*pSource*/, INT_PTR /*arg2*/, int /*nDepth*/)
 {
     return 0;
 }
@@ -258,7 +258,7 @@ int CGWnd::SetEnabled(unsigned char bEnabled)
 }
 
 // 0xB9D8A0
-int CGWnd::SendCommandMessage(int nCode, int wParam, int lParam)
+int CGWnd::SendCommandMessage(int nCode, INT_PTR wParam, int lParam)
 {
     // The command travels as a MSG {message = code, wParam, lParam}; hwnd/time/pt stay unset as in
     // the original. Depth 1: only this window's handlers.

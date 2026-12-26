@@ -75,7 +75,7 @@ public:
     // slot 28 (0x59F3E0): an item dropped on the page (pSource: its slot, arg2: the target window): an
     // equipment item of class 11 or more with sockets goes into the item slot; a socket stone on an
     // empty, open socket asks for the insert (box job 3). Error lines in the system messages.
-    virtual char DefaultReject(CGWnd* pSource, int arg2, int nDepth);
+    virtual char DefaultReject(CGWnd* pSource, INT_PTR arg2, int nDepth);
 
 public:
     // 0x591830

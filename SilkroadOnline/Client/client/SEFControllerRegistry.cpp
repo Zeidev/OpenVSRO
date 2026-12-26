@@ -28,7 +28,7 @@ void SEFControllerRegistry::Register(const char* category, const char* name, DWO
     type.pClass = pClass;
     type.dwOrder = dwOrder;
     m_names.insert(std::make_pair(pClass, strName));
-    AppendEFNameList(&m_categories, category, name, NULL);
+    AppendEFNameList(&m_categories, category, name, (const char*)NULL);
 }
 
 // 0xCA0300
@@ -46,7 +46,7 @@ void __cdecl SEFControllerRegistry::AddExclusions(const char* name, ...)
         for (LList<LString>::Type::iterator itOther = names.begin(); itOther != names.end(); ++itOther)
         {
             if (itName != itOther)
-                AppendEFNameList(&m_exclusions, itName->c_str(), itOther->c_str(), NULL);
+                AppendEFNameList(&m_exclusions, itName->c_str(), itOther->c_str(), (const char*)NULL);
         }
     }
 }

@@ -173,7 +173,7 @@ void CICScriptObj::Despawn(int bImmediate)
 }
 
 // 0x9E2320 (CAnimationCallback slot 0)
-int CICScriptObj::OnAnimationEvent(int /*nKind*/, int /*nParam*/, int /*nExtra*/)
+int CICScriptObj::OnAnimationEvent(int /*nKind*/, INT_PTR /*nParam*/, int /*nExtra*/)
 {
     return 0;
 }

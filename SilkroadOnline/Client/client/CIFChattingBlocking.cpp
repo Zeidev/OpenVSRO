@@ -113,7 +113,7 @@ void* CIFChattingBlocking::GetSharedDispatchMetadata()
 // slot 4 (0x71CE60)
 int CIFChattingBlocking::ReturnMinusOneForArgument(void* pId)
 {
-    const int nId = (int)pId;
+    const int nId = (int)(INT_PTR)pId;
     for ( int nIndex = 0; nIndex <= m_nMaxSlotIndex; ++nIndex )
     {
         if ( nId == CONTROL_SLOT_BASE + nIndex )

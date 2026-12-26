@@ -48,9 +48,8 @@ OPTIONS = {
     # original binaries were built with. vc80 is the reference: same flags, same code layout as
     # the originals, x86 only; its output goes to build\vc80.
     'TOOLSET': 'v145',
-    # x86 (the originals) or x64: 64-bit servers and GFXFileManager.dll, with v145 only, below
-    # build\x64 (docs\MODERNIZE.md). Launcher and service manager stay x86, and so does the client
-    # that is meant for use; its x64 build is a trial.
+    # x86 (the originals) or x64: 64-bit servers, service manager, client and GFXFileManager.dll,
+    # with v145 only, below build\x64 (docs\MODERNIZE.md). The launcher stays x86.
     'ARCH': 'x86',
     # Not for the originals' code layout: compiles without /GL and links without /LTCG, so the
     # code generation runs in the parallel compile instead of the single-threaded LTCG link
@@ -911,9 +910,7 @@ def describe(b, o):
     CL_SYSLIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'advapi32.lib', 'shell32.lib',
                   'ole32.lib', 'oleaut32.lib', 'winmm.lib', 'ws2_32.lib', 'wininet.lib',
                   'imm32.lib', 'version.lib', 'comctl32.lib', 'shlwapi.lib', 'iphlpapi.lib']
-    # x64: the original keeps pointers in 32-bit members all over (about 800 places, C4302 / C4311 /
-    # C4312). The exe asks for addresses below 2 GB, where such a pointer loses nothing.
-    b.link(BIN + '\\sro_client.exe', LDFLAGS + (['/LARGEADDRESSAWARE:NO'] if x64 else []),
+    b.link(BIN + '\\sro_client.exe', LDFLAGS,
            CL_OBJS + LN_ZLIB + [cl_res] + CL_DXLIBS + CL_SYSLIBS, manifest=1,
            fail=None if o.DXSDK_LIB is not None or x64 else
            'build.cmd client needs DXSDK_LIB=^<DirectX 9 SDK Lib folder^> (see targets.py)')
