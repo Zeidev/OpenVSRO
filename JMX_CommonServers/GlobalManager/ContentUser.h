@@ -2,7 +2,7 @@
 
 #include <winsock2.h>
 #include <windows.h>
-#include <hash_set>
+#include "BSLib/StdextHash.h"
 #include <map>
 #include <string>
 
@@ -201,7 +201,7 @@ public:
     void RemoveAll();
 
     // sub_402CD0: row trigger of LoadFranchiseIPs.
-    int OnFranchiseIPRow(DWORD dwQuery, DWORD dwUnused);
+    int OnFranchiseIPRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 
 public:
     ContentUserIPMap            m_mapIP;            // +4

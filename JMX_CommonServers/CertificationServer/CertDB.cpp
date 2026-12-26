@@ -91,7 +91,7 @@ public:
     {
     }
 
-    int OnRow(DWORD dwQuery, DWORD)
+    int OnRow(DWORD_PTR dwQuery, DWORD_PTR)
     {
         CDBQuery* pQuery = (CDBQuery*)dwQuery;
         const int nTable = (int)pQuery->m_dwParam;

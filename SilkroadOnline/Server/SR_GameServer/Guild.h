@@ -1,7 +1,7 @@
 #pragma once
 #include <winsock2.h>
 #include <windows.h>
-#include <hash_map>
+#include "BSLib/StdextHash.h"
 #include <string>
 #include <utility>
 #include <vector>
@@ -56,7 +56,7 @@ public:
     // to the local members; the broadcast's result.
     virtual BOOL NotifyAllyInfo(CGuildCommon* pAlly, BYTE byMask);          // 9
     // CGuild::vf10 (0x5C4DC0, chunk 70): after a master change (new, old member).
-    virtual int OnMasterChanged(GuildMember* pNewMaster, GuildMember* pOldMaster);    // 10
+    virtual INT_PTR OnMasterChanged(GuildMember* pNewMaster, GuildMember* pOldMaster);    // 10
 
     // CGuild::BroadcastToLocalMember (0x5C4260, guild in ecx; packet, CharID pushed): the packet
     // to every online member except the CharID (0: nobody), then the packet is freed.
@@ -514,8 +514,8 @@ public:
     // with the fields of the query type (see Guild.cpp), started in the overlapped job manager.
     // 1 when started; 0 for an unknown type, a missing guild or member (logged for 2 / 3) or a
     // failed start (the job's OnFailure(2)); the job is deleted then.
-    static int SendGuildJobReq(DWORD dwValue, void* pArg, CGObjPC* pPC, BYTE byQueryType,
-                               DWORD dwValue2);                         // 0x5C80A0
+    static int SendGuildJobReq(DWORD_PTR dwValue, void* pArg, CGObjPC* pPC, BYTE byQueryType,
+                               DWORD_PTR dwValue2);                         // 0x5C80A0
     // sub_5C7000 (__fastcall war, killer; victim, attacker pushed): 0x78FE {29, war ID, the
     // victim's guild ID, ID and nickname, the killer's guild ID, ID and nickname, the points}
     // to the shard manager. The points come from the level of the attacker (a COS) or of the
@@ -699,7 +699,7 @@ public:
     static void OnSiegeAuthorityUpdated(trs_sm_guildjob* pJob);         // 0x5C9A80
 };
 
-C_ASSERT(FIELD_OFFSET(CGuildManager, m_hashGuildByName) == 0x2C);
+C_ASSERT(FIELD_OFFSET(CGuildManager, m_hashGuildByName) == BS_LAYOUT(0x2C, 0x28));
 
 // 0xCF6F68: the static object (dynamic initializer sub_5C5B90).
 extern CGuildManager g_GuildManager;

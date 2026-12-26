@@ -459,7 +459,7 @@ LONG AI::CTactics::ReleaseCmdMsg(CMsg* pMsg)
     return GetSingleton_CGameAI()->ReleaseCmdMsg(pMsg);
 }
 
-int AI::CTactics::OnEvent(int nEvent, DWORD dwParam1, DWORD dwParam2)
+int AI::CTactics::OnEvent(int nEvent, DWORD_PTR dwParam1, DWORD dwParam2)
 {
     if (!m_pCurState)
     {
@@ -572,7 +572,7 @@ BYTE AI::CTactics::Update()
     return 1;
 }
 
-int AI::CTactics::Start()
+INT_PTR AI::CTactics::Start()
 {
     if (!m_pRef)
         return BSAssertFail();
@@ -625,7 +625,7 @@ int AI::CTactics::Start()
         nInterval = 1000;
     }
     m_TimeManager.SetTimer(nInterval, 1, nRandom + 10, dwNow, 0);
-    return (int)(INT_PTR)ChangeState(AI_STATE_SPAWN, 0, 0);
+    return (INT_PTR)ChangeState(AI_STATE_SPAWN, 0, 0);
 }
 
 RefTacticsRow* AI::CTactics::InitSkills()
@@ -747,7 +747,7 @@ RefTacticsRow* AI::CTactics::SetupSkills()
     m_fBattleRange = (float)((double)m_fBCRadius + (double)(int)wParam);
 
     const RefObjChar* pRefObj =
-        *(const RefObjChar* const*)((const BYTE*)pOwner->m_pRecord + 0x18);
+        (const RefObjChar*)((const CInstanceObj*)pOwner->m_pRecord)->m_pRefObj;
     for (int i = 0; i < 10; ++i)
     {
         const RefSkill* pSkill =
@@ -867,7 +867,7 @@ int AI::CTactics::ProcessMsg()
     return 1;
 }
 
-CAIState* AI::CTactics::ChangeState(int nState, DWORD dwParam1, DWORD dwParam2)
+CAIState* AI::CTactics::ChangeState(int nState, DWORD_PTR dwParam1, DWORD dwParam2)
 {
     if (nState < 0 || nState >= AI_STATE_COUNT)
         BSAssertFail();
@@ -923,7 +923,7 @@ bool CGObj::IsObjKind(BYTE byMask)
 // ---------------------------------------------------------------------------------------------
 // AI::CTactics: the targets and the squad
 
-bool AI::CTactics::SetTarget(DWORD dwTargetID, BYTE bForce)
+bool AI::CTactics::SetTarget(DWORD_PTR dwTargetID, BYTE bForce)
 {
     if (!dwTargetID)
     {
@@ -935,7 +935,7 @@ bool AI::CTactics::SetTarget(DWORD dwTargetID, BYTE bForce)
     DWORD dwFlags = m_pRef->dw90;
     if ((dwFlags & 4) || (dwFlags & 0x80))
         bForce = 1;
-    m_aTarget[0].dwID = dwTargetID;
+    m_aTarget[0].dwID = (DWORD)dwTargetID;
     m_aTarget[0].dwTime = g_dwAITick;
     if (JoinTargetSquad(bForce))
     {
@@ -1068,7 +1068,8 @@ BYTE AI::CTactics::SendWarpCmd(GOBJ_PLACE place)
     if (!(m_pOwner->GetPlace().wRegionID & 0x8000) && (place.wRegionID & 0x8000))
         return (BYTE)LogPrintf(0x2000001, "Trying to warp to dungeon!!!");
     CMsg* pMsg = AllocCmdMsg(0x7022);
-    pMsg->WriteBytes(&place, sizeof(place));
+    // A command of this process: the place goes in with its pointers.
+    pMsg->WriteBytes((const void*)&place, sizeof(place));
     return (BYTE)PushCmd(pMsg);
 }
 
@@ -1085,7 +1086,7 @@ BOOL AI::CTactics::SendSkillCmd(DWORD dwSkillID, DWORD dwTarget)
 int AI::CTactics::UpdateRunMode(float fParam)
 {
     BYTE byRunMode = 0;
-    (this->*m_apfnAction[10])((DWORD)(DWORD_PTR)&fParam, (DWORD)(DWORD_PTR)&byRunMode);
+    (this->*m_apfnAction[10])((DWORD_PTR)&fParam, (DWORD_PTR)&byRunMode);
     if (m_pOwner->m_Move.bySpeedMode != byRunMode)
     {
         BYTE byKind = (BYTE)((byRunMode == 1) + 2);
@@ -1296,7 +1297,7 @@ bool AI::CTactics::CollectNearestMonsters(const DWORD* pdwRange, std::vector<DWO
                      (const DWORD*)m_pOwner->GetWorldID(&pos), fRange);
 
     // The cell index is a WORD compared with the low WORD of the count.
-    DWORD dwCells = g_vecAICells.size();
+    DWORD dwCells = (DWORD)g_vecAICells.size();
     if (dwCells)
     {
         WORD i = 0;
@@ -1344,7 +1345,7 @@ bool AI::CTactics::CollectNearestMonsters(const DWORD* pdwRange, std::vector<DWO
     return pvecID->size() == 0;
 }
 
-bool AI::CTactics::ScanCells(DWORD dwFlags, BYTE byHandler, std::vector<DWORD>* pvecResult,
+bool AI::CTactics::ScanCells(DWORD dwFlags, BYTE byHandler, std::vector<DWORD_PTR>* pvecResult,
                              DWORD* pdwRange)
 {
     pvecResult->resize(1);
@@ -1379,10 +1380,10 @@ bool AI::CTactics::ScanCells(DWORD dwFlags, BYTE byHandler, std::vector<DWORD>* 
                         CGObj* pObj = (CGObj*)it->second;
                         if (pObj != (CGObj*)m_pOwner)
                         {
-                            (this->*pfnHandler)(dwFlags, (DWORD)(DWORD_PTR)pvecResult,
-                                                (DWORD)(DWORD_PTR)pObj,
-                                                (DWORD)(DWORD_PTR)pdwRange,
-                                                (DWORD)(DWORD_PTR)&dwFound);
+                            (this->*pfnHandler)(dwFlags, (DWORD_PTR)pvecResult,
+                                                (DWORD_PTR)pObj,
+                                                (DWORD_PTR)pdwRange,
+                                                (DWORD_PTR)&dwFound);
                         }
                     }
                 }
@@ -1396,10 +1397,10 @@ bool AI::CTactics::ScanCells(DWORD dwFlags, BYTE byHandler, std::vector<DWORD>* 
                         CGObj* pObj = it->second;
                         if (pObj != (CGObj*)m_pOwner)
                         {
-                            (this->*pfnHandler)(dwFlags, (DWORD)(DWORD_PTR)pvecResult,
-                                                (DWORD)(DWORD_PTR)pObj,
-                                                (DWORD)(DWORD_PTR)pdwRange,
-                                                (DWORD)(DWORD_PTR)&dwFound);
+                            (this->*pfnHandler)(dwFlags, (DWORD_PTR)pvecResult,
+                                                (DWORD_PTR)pObj,
+                                                (DWORD_PTR)pdwRange,
+                                                (DWORD_PTR)&dwFound);
                         }
                     }
                 }
@@ -1438,7 +1439,7 @@ DWORD_PTR AI::CTactics::CallForHelp()
     GOBJ_POSITION pos;
     CMap::CollectCells(&g_vecAICells, &m_pOwner->GetPlace(),
                      (const DWORD*)m_pOwner->GetWorldID(&pos), fRadius);
-    DWORD dwCells = g_vecAICells.size();
+    DWORD dwCells = (DWORD)g_vecAICells.size();
     for (DWORD i = 0; i < dwCells; ++i)
     {
         CMsgBlock* pBlock = (CMsgBlock*)g_vecAICells.at(i);
@@ -1529,7 +1530,7 @@ int AI::CTactics::OnMsg1(CAIMsg* pMsg)
     CGObjChar* pTarget = FindValidTarget(dwTargetID);
     if (!pTarget)
         return 0;
-    if (!m_pOwner->IsEnemy((int)(INT_PTR)pTarget, 1))
+    if (!m_pOwner->IsEnemy((INT_PTR)pTarget, 1))
         return 0;
     double dHP = (double)m_pOwner->GetCurHP() * 100.0;
     float fHPPercent = (float)(dHP / (double)m_pOwner->GetMaxHP());
@@ -1683,12 +1684,12 @@ int AI::CTactics::SetTimer(int nID, UINT nInterval, UINT dwRandom, DWORD dwNow, 
 BYTE AI::CTactics::GetSkillRanges(DWORD* pdwRange, DWORD* pdwDefault)
 {
     CAISkill* pSkill = m_pSkill;
-    DWORD dwTarget = pSkill->m_dwTarget;
+    DWORD_PTR dwTarget = pSkill->m_dwTarget;
     DWORD dwDefault = pSkill->m_dw48;
     *pdwDefault = dwDefault;
     *pdwRange = dwDefault;
     if (dwTarget)
-        *pdwRange = *(const DWORD*)(dwTarget + 0x78);
+        *pdwRange = (DWORD)((const RefSkill*)dwTarget)->Action_ActionDuration;
     return 1;
 }
 
@@ -1724,18 +1725,18 @@ int AI::CTactics::MoveInDungeon(GOBJ_PLACE* pDest, GOBJ_PLACE* pPlace)
     }
     if (!(pPlace->wRegionID & 0x8000))
         BSAssertFail();
-    DWORD dwCurBlock = ((CRTNavCell*)(DWORD_PTR)pPlace->dw00)->GetPlaceCell(
-        (const NavPlace*)(DWORD_PTR)pPlace->dw04);
+    DWORD dwCurBlock = ((CRTNavCell*)pPlace->dw00)->GetPlaceCell(
+        (const NavPlace*)pPlace->dw04);
     if (!(pDest->wRegionID & 0x8000))
         BSAssertFail();
-    DWORD dwDestBlock = ((CRTNavCell*)(DWORD_PTR)pDest->dw00)->GetPlaceCell(
-        (const NavPlace*)(DWORD_PTR)pDest->dw04);
+    DWORD dwDestBlock = ((CRTNavCell*)pDest->dw00)->GetPlaceCell(
+        (const NavPlace*)pDest->dw04);
     DWORD dwCurCell = 0;
     DWORD dwDestCell = 0;
     if (pPlace->dw00)
-        dwCurCell = ((CRTNavCell*)(DWORD_PTR)pPlace->dw00)->GetMember08();
+        dwCurCell = ((CRTNavCell*)pPlace->dw00)->GetMember08();
     if (pDest->dw00)
-        dwDestCell = ((CRTNavCell*)(DWORD_PTR)pDest->dw00)->GetMember08();
+        dwDestCell = ((CRTNavCell*)pDest->dw00)->GetMember08();
 
     if (dwCurBlock != dwDestBlock)
     {
@@ -1890,7 +1891,7 @@ BYTE AI::CTactics::SetSkillBattleRange(CGObjChar* pTarget, const RefSkill* pSkil
     if (!pSkill || !pTarget)
         return 0;
     int nTargetRadius = pTarget->GetBCRadius();
-    WORD wSkillRange = *(const WORD*)((const BYTE*)pSkill + 0x92);
+    WORD wSkillRange = (WORD)pSkill->Action_Range;
     m_fBattleRange = (float)((double)nTargetRadius
                              + ((double)m_fBCRadius + (double)(int)wSkillRange));
     return 1;

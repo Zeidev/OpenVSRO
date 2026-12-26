@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "BSLib/Util/StringUtil.h"
 #include "BSNet/IBSNet.h"
 #include "ServerFramework/ServerBody.h"
 #include "ServerFramework/ServerDataExtern.h"
@@ -64,7 +65,7 @@ bool Util_StrContainsAtSign(const std::string& str)
     {
         if (*p == '@')
             return true;
-        p = CharNextA(p);
+        p = BSCharNext(p);
     }
     return false;
 }
@@ -143,7 +144,7 @@ CMainProcess::~CMainProcess()
 // ---------------------------------------------------------------------------------------------
 // Message loop
 
-DWORD CMainProcess::Run(volatile LONG* pbStop, int nIndex)
+DWORD CMainProcess::Run(volatile LONG* pbStop, INT_PTR nIndex)
 {
     if (*pbStop)
         return 0;
@@ -178,7 +179,7 @@ DWORD CMainProcess::Run(volatile LONG* pbStop, int nIndex)
                     {
                         if (!nIndex)
                             BSAssertFail();
-                        pMsg->m_pOwner = (void*)(INT_PTR)nIndex;
+                        pMsg->m_pOwner = (void*)nIndex;
                         Dispatch(pMsg, 0, 0, NULL);
                         CheckMsgFullyConsumed(pMsg);
                         g_pBSNet->ReleaseMsg(pMsg);
@@ -241,7 +242,7 @@ void CMainProcess::OnTickScheduler(DWORD dwElapsed)
 struct MAIN_PROCESS_HANDLER
 {
     WORD                                                    wOpcode;
-    void (CMainProcess::*pfn)(CMsg*, DWORD, DWORD, CMassiveMsg*);
+    void (CMainProcess::*pfn)(CMsg*, DWORD, DWORD_PTR, CMassiveMsg*);
 };
 
 #define MP_HANDLER(op, fn) { op, &CMainProcess::fn }
@@ -346,14 +347,14 @@ void CMainProcess::InitMsgHandlers()
     }
 }
 
-void CMainProcess::OnMsg_Ignore(CMsg*, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_Ignore(CMsg*, DWORD, DWORD_PTR, CMassiveMsg*)
 {
 }
 
 // ---------------------------------------------------------------------------------------------
 // Framework hooks
 
-void CMainProcess::OnUnhandledMsg(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnUnhandledMsg(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     if (ServerCordMap_FindBySession(pMsg->m_dwSessionID))
     {
@@ -387,7 +388,7 @@ void CMainProcess::OnCordClosed(SERVER_CORD* pCord, SERVER_BODY* pPeer)
     GetSingleton_CClientManager()->OnServerDisconnected(pCord, pPeer);
 }
 
-void CMainProcess::OnRelayFailed(WORD wOpcode, DWORD dwContext)
+void CMainProcess::OnRelayFailed(WORD wOpcode, DWORD_PTR dwContext)
 {
     // The opcode tree of vf17 (0x40f670): 0x620E..0x6210 (jump table 0x40f878) and 0x6207 return
     // quietly, 0x620B / 0x620D assert.
@@ -412,7 +413,7 @@ void CMainProcess::OnRelayFailed(WORD wOpcode, DWORD dwContext)
                 }
                 if ((unsigned)wOpcode - 0x7802 <= 2)
                 {
-                    DisconnectUser(dwContext, 0xFF);
+                    DisconnectUser((DWORD)dwContext, 0xFF);
                     return;
                 }
             }

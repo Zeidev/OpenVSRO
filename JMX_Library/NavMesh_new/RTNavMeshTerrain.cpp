@@ -69,7 +69,7 @@ BOOL CRTNavMeshTerrain::FindNearestObjectHit(const Vector3* pTo, const Vector3* 
         {
             *pfDist = fDist;
             pOut->pos = vWorld;
-            pOut->dw00 = (DWORD)pCell;
+            pOut->dw00 = (DWORD_PTR)pCell;
             bResult = TRUE;
         }
     }
@@ -358,7 +358,7 @@ void CRTNavMeshTerrain::CollectEventAreas(SNavMeshInst* pInst, EventAreaMap* pAr
         const std::string& strName = pMesh->m_vecEventName.at(dwIndex);
         if (strName == "event" || strName == "EVENT")
         {
-            std::set<DWORD> setEmpty;
+            std::set<DWORD_PTR> setEmpty;
             SNavEventArea& area = (*pAreas)[dwIndex];
             area.vCenter = pInst->m_vPos;
             area.setEdge = setEmpty;
@@ -404,7 +404,7 @@ void CRTNavMeshTerrain::CollectEventAreas(SNavMeshInst* pInst, EventAreaMap* pAr
             area.vCenter.z = (float)(0.5 * fSumZ);
             for (int i = 0; i < 3; ++i)
             {
-                std::set<DWORD>::iterator itEdge = area.setEdge.find(itCell->GetSideValue(i));
+                std::set<DWORD_PTR>::iterator itEdge = area.setEdge.find(itCell->GetSideValue(i));
                 if (itEdge == area.setEdge.end())
                     area.setEdge.insert(itCell->GetSideValue(i));
                 else
@@ -498,7 +498,7 @@ BOOL CRTNavMeshTerrain::Load(CJArchiveFm* pArchive)
         cell.m_dwEdgeCount = 0;
         cell.m_fCenterX = 0.0f;
         cell.m_fCenterZ = 0.0f;
-        cell.m_dw04 = (DWORD)this;
+        cell.m_dw04 = (DWORD_PTR)this;
         cell.m_dw08 = i;
         if (!cell.TryLoad(pArchive))
             return FALSE;
@@ -609,7 +609,7 @@ void CRTNavMeshTerrain::ResolveCell(NavPlace* pPlace)
     float fOrigY = pPlace->y;
     Vector3 vSaved = pPlace->pos;
     CRTNavCellQuad* pCell = FindCell(&vSaved);
-    pPlace->dw00 = (DWORD)pCell;
+    pPlace->dw00 = (DWORD_PTR)pCell;
     pPlace->dw04 = 0;
     if (!pCell)
         return;
@@ -625,8 +625,8 @@ void CRTNavMeshTerrain::ResolveCell(NavPlace* pPlace)
             if (fabs(fDY) < fabs(fBestDY))
             {
                 fBestDY = fDY;
-                pPlace->dw00 = (DWORD)pHit;
-                pPlace->dw04 = (DWORD)pInst;
+                pPlace->dw00 = (DWORD_PTR)pHit;
+                pPlace->dw04 = (DWORD_PTR)pInst;
             }
         }
     }
@@ -710,7 +710,7 @@ DWORD CRTNavMeshTerrain::MoveInInstance(NavPlace* pCur, SNavMeshInst* pInst, int
         }
         pNew->wRegionID = static_cast<CRTNavMeshDungeon*>(pInst->m_pMesh)->m_wDungeonID;
         pInst->m_pBlock->ToWorld(&pNew->pos);
-        pNew->dw04 = (DWORD)pInst->m_pBlock;
+        pNew->dw04 = (DWORD_PTR)pInst->m_pBlock;
         return dwResult;
     }
 
@@ -725,7 +725,7 @@ DWORD CRTNavMeshTerrain::MoveInInstance(NavPlace* pCur, SNavMeshInst* pInst, int
     }
     // pCur stays in the instance's space from here on (as in the binary).
     if (dwResult & 4)
-        pNew->dw04 = (DWORD)pInst;
+        pNew->dw04 = (DWORD_PTR)pInst;
     pNew->pos = *Vector3::TransformCoord(&vTmp, &pNew->pos, &pInst->m_matWorld);
 
     if (dwResult & 2)
@@ -757,11 +757,11 @@ DWORD CRTNavMeshTerrain::MoveInInstance(NavPlace* pCur, SNavMeshInst* pInst, int
         }
         else
         {
-            pNew->dw00 = (DWORD)static_cast<CRTNavMeshObj*>(pTarget->m_pMesh)->EnterByEdge(
+            pNew->dw00 = (DWORD_PTR)static_cast<CRTNavMeshObj*>(pTarget->m_pMesh)->EnterByEdge(
                 it->aw[1], &pNew->pos);
         }
         pNew->pos = *Vector3::TransformCoord(&vTmp, &pNew->pos, &pTarget->m_matWorld);
-        pNew->dw04 = (DWORD)pTarget;
+        pNew->dw04 = (DWORD_PTR)pTarget;
         pInst = pTarget;
     }
 
@@ -785,7 +785,7 @@ DWORD CRTNavMeshTerrain::MoveInInstance(NavPlace* pCur, SNavMeshInst* pInst, int
                 return 0x10000000;
             Vector3 vBefore = pNew->pos;
             CRTNavCellTri* pObjCell = pObj->FindCell(&pNew->pos);
-            pNew->dw00 = (DWORD)pObjCell;
+            pNew->dw00 = (DWORD_PTR)pObjCell;
             if (!pObjCell)
                 return pObj->ContainsPoint(&pNew->pos) != 0 ? 0x10000000 : 0x20000000;
             Vector3 vDiff;
@@ -794,7 +794,7 @@ DWORD CRTNavMeshTerrain::MoveInInstance(NavPlace* pCur, SNavMeshInst* pInst, int
             vDiff.z = vBefore.z - pNew->pos.z;
             if (vDiff.LengthSq() > 1.0f)
                 return 0x10000000;
-            pNew->dw04 = (DWORD)pObj;
+            pNew->dw04 = (DWORD_PTR)pObj;
         }
     }
     if (!bOnTerrain)
@@ -807,7 +807,7 @@ DWORD CRTNavMeshTerrain::MoveInInstance(NavPlace* pCur, SNavMeshInst* pInst, int
     if (pTerrain->GetTileValue(&pNew->pos) & 1)
         return 0x10000000;
     pTerrain->FindHeight(&pNew->pos);
-    pNew->dw00 = (DWORD)pTerrain->FindCell(&pNew->pos);
+    pNew->dw00 = (DWORD_PTR)pTerrain->FindCell(&pNew->pos);
     pNew->dw04 = 0;
     return dwResult;
 }
@@ -895,7 +895,7 @@ DWORD CRTNavMeshTerrain::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPl
             if (pCell->m_ptMin.x <= pNew->x && pCell->m_ptMax.x > pNew->x
                 && pCell->m_ptMin.z <= pNew->z && pCell->m_ptMax.z > pNew->z)
             {
-                pNew->dw00 = (DWORD)pCell;
+                pNew->dw00 = (DWORD_PTR)pCell;
                 FindHeight(&pNew->pos);
                 return dwBest;
             }
@@ -923,7 +923,7 @@ DWORD CRTNavMeshTerrain::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPl
             }
             if (nCross == 1)
             {
-                pNew->dw00 = (DWORD)pNextCell;
+                pNew->dw00 = (DWORD_PTR)pNextCell;
                 return dwBest;
             }
             if (nCross == 2)
@@ -971,7 +971,7 @@ DWORD CRTNavMeshTerrain::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPl
                     pNew->x = ptCross.x;
                     pNew->z = ptCross.z;
                     WORD wRegion = ((CRTNavMesh*)pNextCell->m_dw04)->m_w08;
-                    pNew->dw00 = (DWORD)pNextCell;
+                    pNew->dw00 = (DWORD_PTR)pNextCell;
                     pNew->wRegionID = wRegion;
                     if (wRegion != target.wRegionID)
                         ShiftToRegion(&target, wRegion);
@@ -982,7 +982,7 @@ DWORD CRTNavMeshTerrain::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPl
                     if (nArg1 & 1)
                     {
                         NavPlace from = *pCur;
-                        from.dw00 = (DWORD)pNextCell;
+                        from.dw00 = (DWORD_PTR)pNextCell;
                         if (from.wRegionID != pNew->wRegionID)
                             ShiftToRegion(&from, pNew->wRegionID);
                         if (pNextMesh->HitsCellInstance(pNew, &from, nArg1, NULL))
@@ -998,7 +998,7 @@ DWORD CRTNavMeshTerrain::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPl
                 pCur->z = ptCross.z;
                 if ((nArg1 & 1) && HitsCellInstance(pCur, &cur, nArg1, m_pSkipInst))
                     return 0x10000000;
-                pCur->dw00 = (DWORD)pNextCell;
+                pCur->dw00 = (DWORD_PTR)pNextCell;
             }
             else
             {
@@ -1019,7 +1019,7 @@ DWORD CRTNavMeshTerrain::ResolveMove(int nArg1, int nArg2, NavPlace* pCur, NavPl
     // context); a blocked or ending move stops here.
     NavPlace from = *pCur;
     NavPlace to = *pNew;
-    from.dw00 = (DWORD)FindCell(&from.pos);
+    from.dw00 = (DWORD_PTR)FindCell(&from.pos);
     from.dw04 = 0;
     SNavMoveContext ctx = *pCtx;
     m_pSkipInst = pInst;

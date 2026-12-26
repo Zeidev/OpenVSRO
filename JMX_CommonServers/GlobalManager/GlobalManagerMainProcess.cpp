@@ -245,14 +245,14 @@ void CGlobalManagerMainProcess::InitMsgHandlers()
     m_dwShardStatusTick = GetTickCount();
 }
 
-void CGlobalManagerMainProcess::OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+void CGlobalManagerMainProcess::OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                                CMassiveMsg* pMassive)
 {
     if (!m_SM.Dispatch(pMsg, pMassive, dwRelayID, dwContext))
         CServerProcessBase::OnUnhandledMsg(pMsg, dwRelayID, dwContext, pMassive);
 }
 
-void CGlobalManagerMainProcess::OnRelayFailed(WORD wOpcode, DWORD dwContext)
+void CGlobalManagerMainProcess::OnRelayFailed(WORD wOpcode, DWORD_PTR dwContext)
 {
     switch (wOpcode)
     {
@@ -347,7 +347,7 @@ void CGlobalManagerMainProcess::OnFileFailed(DWORD)
 // ---------------------------------------------------------------------------------------------
 // Content users
 
-void CGlobalManagerMainProcess::OnMsg_2320(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_2320(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwJID = ReadDwordForwardOnly(pMsg);
     sContentUser* pUser = g_ContentUserManager.Find(dwJID);
@@ -355,7 +355,7 @@ void CGlobalManagerMainProcess::OnMsg_2320(CMsg* pMsg, DWORD, DWORD, CMassiveMsg
         pUser->PlayTime.dwTime = CDateTime::GetCurrent().GetTime();
 }
 
-void CGlobalManagerMainProcess::OnMsg_6201(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6201(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwIP = 0;
     DWORD dwJID = 0;
@@ -437,7 +437,7 @@ void CGlobalManagerMainProcess::OnMsg_6201(CMsg* pMsg, DWORD dwRelayID, DWORD, C
     g_pBSNet->ReleaseMsg(pBilling);
 }
 
-void CGlobalManagerMainProcess::OnMsg_6200(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6200(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwIP;
     DWORD dwJID;
@@ -471,7 +471,7 @@ void CGlobalManagerMainProcess::OnMsg_6200(CMsg* pMsg, DWORD dwRelayID, DWORD, C
     SendRelayReply(pMsg->m_dwSessionID, dwRelayID, pReply);
 }
 
-void CGlobalManagerMainProcess::OnMsg_6202(CMsg*, DWORD dwRelayID, DWORD, CMassiveMsg* pMassive)
+void CGlobalManagerMainProcess::OnMsg_6202(CMsg*, DWORD dwRelayID, DWORD_PTR, CMassiveMsg* pMassive)
 {
     WORD wCount;
     *pMassive >> wCount;
@@ -518,7 +518,7 @@ void CGlobalManagerMainProcess::OnMsg_6202(CMsg*, DWORD dwRelayID, DWORD, CMassi
     SendRelayReplyMassive(pMassive->m_dw36, dwRelayID, pReply);
 }
 
-void CGlobalManagerMainProcess::OnMsg_620C(CMsg*, DWORD dwRelayID, DWORD, CMassiveMsg* pMassive)
+void CGlobalManagerMainProcess::OnMsg_620C(CMsg*, DWORD dwRelayID, DWORD_PTR, CMassiveMsg* pMassive)
 {
     if (!pMassive)
     {
@@ -572,14 +572,14 @@ void CGlobalManagerMainProcess::OnMsg_620C(CMsg*, DWORD dwRelayID, DWORD, CMassi
 // ---------------------------------------------------------------------------------------------
 // Shard requests
 
-void CGlobalManagerMainProcess::OnMsg_620B(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_620B(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     COverlapJob_CheckCharName* pJob = COverlapJob_CheckCharName::Alloc();
     pJob->Setup((CTask*)GetOwner(), pMsg, pMsg->m_dwSessionID, dwRelayID);
     SendOverlapJob(pJob, NULL);
 }
 
-void CGlobalManagerMainProcess::OnMsg_6306(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6306(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     if (!g_pSelfBody || g_pSelfBody->nState < 4)
         return;
@@ -611,26 +611,26 @@ void CGlobalManagerMainProcess::ManageShardCharacter(CMsg* pMsg, DWORD dwRelayID
         pJob->ReturnToPool();
 }
 
-void CGlobalManagerMainProcess::OnMsg_620E(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_620E(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     ManageShardCharacter(pMsg, dwRelayID, 0, GM_MSG_CHAR_CREATE_ACK);
 }
 
-void CGlobalManagerMainProcess::OnMsg_620F(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_620F(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     ManageShardCharacter(pMsg, dwRelayID, 1, GM_MSG_CHAR_DELETE_ACK);
 }
 
-void CGlobalManagerMainProcess::OnMsg_6210(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6210(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     ManageShardCharacter(pMsg, dwRelayID, 2, GM_MSG_CHAR_RENAME_ACK);
 }
 
-void CGlobalManagerMainProcess::OnMsg_AA00(CMsg*, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_AA00(CMsg*, DWORD, DWORD_PTR, CMassiveMsg*)
 {
 }
 
-void CGlobalManagerMainProcess::OnMsg_6111(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6111(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwCount = 0;
     DWORD dwTolerance = 0;
@@ -665,7 +665,7 @@ void CGlobalManagerMainProcess::OnMsg_6111(CMsg* pMsg, DWORD dwRelayID, DWORD, C
     SendRelayReply(pMsg->m_dwSessionID, dwRelayID, pReply);
 }
 
-void CGlobalManagerMainProcess::OnMsg_6112(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6112(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     std::string strUserID;
     *pMsg >> strUserID;
@@ -680,7 +680,7 @@ void CGlobalManagerMainProcess::OnMsg_6112(CMsg* pMsg, DWORD dwRelayID, DWORD, C
 // ---------------------------------------------------------------------------------------------
 // Billing
 
-void CGlobalManagerMainProcess::OnMsg_6900(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6900(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     if (!m_pBillingMgr)
         BSAssertFail();
@@ -701,11 +701,11 @@ void CGlobalManagerMainProcess::OnMsg_6900(CMsg* pMsg, DWORD dwRelayID, DWORD, C
     g_pBSNet->ReleaseMsg(pBilling);
 }
 
-void CGlobalManagerMainProcess::OnMsg_6901(CMsg*, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6901(CMsg*, DWORD, DWORD_PTR, CMassiveMsg*)
 {
 }
 
-void CGlobalManagerMainProcess::OnMsg_6904(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6904(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     if (!m_pBillingMgr)
         BSAssertFail();
@@ -715,17 +715,17 @@ void CGlobalManagerMainProcess::OnMsg_6904(CMsg* pMsg, DWORD dwRelayID, DWORD, C
     SendRelayReply(pMsg->m_dwSessionID, dwRelayID, pReply);
 }
 
-void CGlobalManagerMainProcess::OnMsg_A903(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_A903(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     pMsg->SkipRemaining();
 }
 
-void CGlobalManagerMainProcess::OnMsg_A902(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_A902(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     pMsg->SkipRemaining();
 }
 
-void CGlobalManagerMainProcess::OnMsg_A905(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_A905(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     BYTE byResult;
     *pMsg >> byResult;
@@ -740,7 +740,7 @@ void CGlobalManagerMainProcess::OnMsg_A905(CMsg* pMsg, DWORD, DWORD, CMassiveMsg
 // ---------------------------------------------------------------------------------------------
 // Punishments and the slave
 
-void CGlobalManagerMainProcess::OnMsg_6318(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_6318(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwJID;
     BYTE abyActive[PUNISHMENT_ACTIVE_BUFFER];
@@ -754,12 +754,12 @@ void CGlobalManagerMainProcess::OnMsg_6318(CMsg* pMsg, DWORD dwRelayID, DWORD, C
     SendRelayReply(pMsg->m_dwSessionID, dwRelayID, pReply);
 }
 
-void CGlobalManagerMainProcess::OnMsg_A317(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_A317(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     pMsg->SkipRemaining();
 }
 
-void CGlobalManagerMainProcess::OnMsg_631A(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_631A(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwValue = 0;
     WORD wBodyID = 0;
@@ -777,7 +777,7 @@ void CGlobalManagerMainProcess::OnMsg_631A(CMsg* pMsg, DWORD, DWORD, CMassiveMsg
     CGlobalManager::PostToSlave(pSlave);
 }
 
-void CGlobalManagerMainProcess::OnMsg_A31C(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_A31C(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     std::string strValue;
     *pMsg >> strValue;
@@ -788,13 +788,13 @@ void CGlobalManagerMainProcess::OnMsg_A31C(CMsg* pMsg, DWORD, DWORD, CMassiveMsg
     CGlobalManager::PostToSlave(pSlave);
 }
 
-void CGlobalManagerMainProcess::OnMsg_SkipByte(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_SkipByte(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     BYTE b;
     *pMsg >> b;
 }
 
-void CGlobalManagerMainProcess::OnMsg_2327(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGlobalManagerMainProcess::OnMsg_2327(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     WORD wOpcode = 0;
     *pMsg >> wOpcode;

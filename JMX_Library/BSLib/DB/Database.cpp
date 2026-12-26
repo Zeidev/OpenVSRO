@@ -125,8 +125,9 @@ int DB_ColumnTypeAlignment(int nType)
         return 2;
     case DBTYPE_INT:
     case DBTYPE_FLOAT:
-    case DBTYPE_STRING:
         return 4;
+    case DBTYPE_STRING:
+        return __alignof(std::string);
     case DBTYPE_INT64:
         return 8;
     default:
@@ -434,7 +435,7 @@ int CDatabase::ExecDirectWithReturnValue(CDBSessionMgr* pSession, int nConn, con
     if (hStmt == NULL)
         return -3;
 
-    SQLINTEGER cbValue = 0;
+    SQLLEN cbValue = 0;
     if (dwFlags & DBEXEC_RETURN_INT)
     {
         if (pValue)
@@ -865,9 +866,20 @@ public:
     {
     }
 
-    void Push(DWORD dw)
+    void Push(DWORD_PTR dw)
     {
         m_vec[--m_nTop] = dw;
+    }
+
+    // A 64-bit integer or a double: two DWORDs on x86, one slot on x64.
+    void PushQword(const void* p)
+    {
+#ifdef _WIN64
+        Push(*(const DWORD64*)p);
+#else
+        Push(((const DWORD*)p)[1]);
+        Push(((const DWORD*)p)[0]);
+#endif
     }
 
     // Pushes the value of one column the way the original's switch does.
@@ -877,17 +889,15 @@ public:
         switch (col.nType)
         {
         case DBTYPE_INT64:
-            Push(((const DWORD*)p)[1]);
-            Push(((const DWORD*)p)[0]);
+            PushQword(p);
             break;
         case DBTYPE_STRING:
-            Push((DWORD)((const std::string*)p)->c_str());
+            Push((DWORD_PTR)((const std::string*)p)->c_str());
             break;
         case DBTYPE_FLOAT:
             {
                 double d = *(const float*)p;
-                Push(((const DWORD*)&d)[1]);
-                Push(((const DWORD*)&d)[0]);
+                PushQword(&d);
             }
             break;
         case DBTYPE_TIMESTAMP:
@@ -929,7 +939,7 @@ public:
     }
 
 private:
-    std::vector<DWORD> m_vec;
+    std::vector<DWORD_PTR> m_vec;
     size_t m_nTop;
 };
 
@@ -1392,6 +1402,9 @@ void CDBTable::GetRecordUsage(DWORD* pdwUsed, DWORD* pdwTotal)
         m_pAllocator->vf03(pdwTotal, pdwUsed);
 }
 
+// The length or NULL mark of a bound value: 4 bytes, 8 in an x64 build.
+enum { DB_INDICATOR_SIZE = sizeof(SQLLEN) };
+
 // Fetch helpers: the shared tail of the three fetch functions.
 static int FinishFetch(SQLRETURN nRet, SQLHSTMT hStmt, const char* pszSql, int nResult)
 {
@@ -1405,7 +1418,7 @@ static int FinishFetch(SQLRETURN nRet, SQLHSTMT hStmt, const char* pszSql, int n
 // Clears a bound value the driver reported as NULL.
 static void ClearNullValue(const DBColumnInfo& col, BYTE* pValue)
 {
-    if (col.bNullable && *(SQLINTEGER*)(pValue + col.nSize) == SQL_NULL_DATA)
+    if (col.bNullable && *(SQLLEN*)(pValue + col.nSize) == SQL_NULL_DATA)
     {
         if (col.nType == DBTYPE_STRING)
             *pValue = 0;
@@ -1419,9 +1432,13 @@ static int BoundRowSize(const CDBTableInfo* pInfo)
 {
     if (!pInfo || pInfo->m_nRowSize <= 0 || pInfo->m_nColumns <= 0
         || pInfo->m_nRowSize > DB_FETCH_BUFFER_SIZE
-        || pInfo->m_nColumns > (DB_FETCH_BUFFER_SIZE - pInfo->m_nRowSize) / 4)
+        || pInfo->m_nColumns > (DB_FETCH_BUFFER_SIZE - pInfo->m_nRowSize) / DB_INDICATOR_SIZE)
         return 0;
-    return pInfo->m_nRowSize + 4 * pInfo->m_nColumns;
+    // Each bound value is followed by its indicator, which is a SQLLEN (DB_INDICATOR_SIZE: 4 on
+    // x86, 8 on x64); the row layout below spaces them by DB_INDICATOR_SIZE, so the row must
+    // reserve that, not a hard-coded 4. A plain 4 undersizes the row on x64 and the array fetch
+    // overruns abBuffer.
+    return pInfo->m_nRowSize + DB_INDICATOR_SIZE * pInfo->m_nColumns;
 }
 
 int CDBTable::FetchBoundByOrdinal(int nConn, const char* pszSql, CDBRecordList* pList)
@@ -1440,13 +1457,13 @@ int CDBTable::FetchBoundByOrdinal(int nConn, const char* pszSql, CDBRecordList* 
     nRows = 1;
 #endif
     int nResult = 0;
-    SQLUINTEGER nFetched = 0;
+    SQLULEN nFetched = 0;
     SQLHSTMT hStmt = CDatabase::AllocStmt(m_pSession, nConn);
     if (hStmt == NULL)
         return 0;
 
-    SQLSetStmtAttr(hStmt, SQL_ATTR_ROW_BIND_TYPE, (SQLPOINTER)nRowSize, 0);
-    SQLSetStmtAttr(hStmt, SQL_ATTR_ROW_ARRAY_SIZE, (SQLPOINTER)nRows, 0);
+    SQLSetStmtAttr(hStmt, SQL_ATTR_ROW_BIND_TYPE, (SQLPOINTER)(INT_PTR)nRowSize, 0);
+    SQLSetStmtAttr(hStmt, SQL_ATTR_ROW_ARRAY_SIZE, (SQLPOINTER)(INT_PTR)nRows, 0);
     SQLSetStmtAttr(hStmt, SQL_ATTR_ROWS_FETCHED_PTR, &nFetched, 0);
 
     SQLRETURN nRet;
@@ -1456,9 +1473,9 @@ int CDBTable::FetchBoundByOrdinal(int nConn, const char* pszSql, CDBRecordList* 
         DBColumnVector& vec = it->second.vecColumns;
         for (DBColumnVector::iterator col = vec.begin(); col != vec.end(); ++col)
         {
-            BYTE* pValue = abBuffer + col->nBufOffset + 4 * (col->nOrdinal - 1);
+            BYTE* pValue = abBuffer + col->nBufOffset + DB_INDICATOR_SIZE * (col->nOrdinal - 1);
             nRet = SQLBindCol(hStmt, (SQLUSMALLINT)col->nOrdinal, DB_ColumnTypeToCType(col->nType),
-                              pValue, col->nSize, (SQLINTEGER*)(pValue + col->nSize));
+                              pValue, col->nSize, (SQLLEN*)(pValue + col->nSize));
             if (!SQL_SUCCEEDED(nRet))
                 goto finish;
         }
@@ -1478,7 +1495,7 @@ int CDBTable::FetchBoundByOrdinal(int nConn, const char* pszSql, CDBRecordList* 
         if (!SQL_SUCCEEDED(nRet) || nFetched > nRows)
             goto finish;
         BYTE* pRow = abBuffer;
-        for (SQLUINTEGER nRow = 0; nRow < nFetched; ++nRow)
+        for (SQLULEN nRow = 0; nRow < nFetched; ++nRow)
         {
             CDBRecord* pRecord = CreateRecord();
             for (DBFieldGroupMap::iterator it = groups.begin(); it != groups.end(); ++it)
@@ -1486,7 +1503,7 @@ int CDBTable::FetchBoundByOrdinal(int nConn, const char* pszSql, CDBRecordList* 
                 DBColumnVector& vec = it->second.vecColumns;
                 for (DBColumnVector::iterator col = vec.begin(); col != vec.end(); ++col)
                 {
-                    BYTE* pValue = pRow + col->nBufOffset + 4 * (col->nOrdinal - 1);
+                    BYTE* pValue = pRow + col->nBufOffset + DB_INDICATOR_SIZE * (col->nOrdinal - 1);
                     ClearNullValue(*col, pValue);
                     pRecord->SetField(&*col, pValue);
                 }
@@ -1517,13 +1534,13 @@ int CDBTable::FetchBoundSequential(int nConn, const char* pszSql, CDBRecordList*
     nRows = 1;      // see FetchBoundByOrdinal
 #endif
     int nResult = 0;
-    SQLUINTEGER nFetched = 0;
+    SQLULEN nFetched = 0;
     SQLHSTMT hStmt = CDatabase::AllocStmt(m_pSession, nConn);
     if (hStmt == NULL)
         return 0;
 
-    SQLSetStmtAttr(hStmt, SQL_ATTR_ROW_BIND_TYPE, (SQLPOINTER)nRowSize, 0);
-    SQLSetStmtAttr(hStmt, SQL_ATTR_ROW_ARRAY_SIZE, (SQLPOINTER)nRows, 0);
+    SQLSetStmtAttr(hStmt, SQL_ATTR_ROW_BIND_TYPE, (SQLPOINTER)(INT_PTR)nRowSize, 0);
+    SQLSetStmtAttr(hStmt, SQL_ATTR_ROW_ARRAY_SIZE, (SQLPOINTER)(INT_PTR)nRows, 0);
     SQLSetStmtAttr(hStmt, SQL_ATTR_ROWS_FETCHED_PTR, &nFetched, 0);
 
     SQLRETURN nRet;
@@ -1536,8 +1553,8 @@ int CDBTable::FetchBoundSequential(int nConn, const char* pszSql, CDBRecordList*
         for (DBColumnVector::iterator col = vec.begin(); col != vec.end(); ++col)
         {
             nRet = SQLBindCol(hStmt, nColumn, DB_ColumnTypeToCType(col->nType), pValue,
-                              col->nSize, (SQLINTEGER*)(pValue + col->nSize));
-            pValue += col->nSize + 4;
+                              col->nSize, (SQLLEN*)(pValue + col->nSize));
+            pValue += col->nSize + DB_INDICATOR_SIZE;
             if (!SQL_SUCCEEDED(nRet))
                 goto finish;
             ++nColumn;
@@ -1560,7 +1577,7 @@ int CDBTable::FetchBoundSequential(int nConn, const char* pszSql, CDBRecordList*
             if (!SQL_SUCCEEDED(nRet) || nFetched > nRows)
                 goto finish;
             pValue = abBuffer;
-            for (SQLUINTEGER nRow = 0; nRow < nFetched; ++nRow)
+            for (SQLULEN nRow = 0; nRow < nFetched; ++nRow)
             {
                 CDBRecord* pRecord = CreateRecord();
                 for (DBFieldGroupMap::iterator it = groups.begin(); it != groups.end(); ++it)
@@ -1570,7 +1587,7 @@ int CDBTable::FetchBoundSequential(int nConn, const char* pszSql, CDBRecordList*
                     {
                         ClearNullValue(*col, pValue);
                         pRecord->SetField(&*col, pValue);
-                        pValue += col->nSize + 4;
+                        pValue += col->nSize + DB_INDICATOR_SIZE;
                     }
                 }
                 pList->push_back(pRecord);
@@ -1594,16 +1611,16 @@ int CDBTable::FetchWithGetData(const char* pszSql, CDBTable* pTable, int nConn,
     BYTE abValue[DB_STATEMENT_SIZE];
     SQLSMALLINT nColumns;
     SQLSMALLINT nDataType;
-    SQLUINTEGER nColumnSize;
+    SQLULEN nColumnSize;
     SQLSMALLINT nNullable;
-    SQLINTEGER nIndicator;
+    SQLLEN nIndicator;
 
     int nResult = 0;
     SQLHSTMT hStmt = CDatabase::AllocStmt(pTable->m_pSession, nConn);
     if (hStmt == NULL)
         return 0;
 
-    SQLUINTEGER nFetchedUnused = 0;
+    SQLULEN nFetchedUnused = 0;
     SQLSetStmtAttr(hStmt, SQL_ATTR_ROWS_FETCHED_PTR, &nFetchedUnused, 0);
     SQLRETURN nRet = SQLExecDirect(hStmt, (SQLCHAR*)pszSql, SQL_NTS);
     if (!SQL_SUCCEEDED(nRet))
@@ -1676,18 +1693,18 @@ int CDBTable::DescribeColumns()
 {
     char szColumn[129];
     char szTypeName[129];
-    SQLINTEGER cbColumn;
+    SQLLEN cbColumn;
     SQLSMALLINT nDataType;
-    SQLINTEGER cbDataType;
-    SQLINTEGER cbTypeName;
+    SQLLEN cbDataType;
+    SQLLEN cbTypeName;
     SQLINTEGER nColumnSize;
-    SQLINTEGER cbColumnSize;
+    SQLLEN cbColumnSize;
     SQLINTEGER nBufferLength;
-    SQLINTEGER cbBufferLength;
+    SQLLEN cbBufferLength;
     SQLSMALLINT nNullable;
-    SQLINTEGER cbNullable;
+    SQLLEN cbNullable;
     SQLINTEGER nOrdinal;
-    SQLINTEGER cbOrdinal;
+    SQLLEN cbOrdinal;
 
     szColumn[0] = 0;
     memset(szColumn + 1, 0, 128);
@@ -1943,7 +1960,7 @@ DWORD CDBTable::CountByKey(int nConn, int nArgs, ...)
         return 0;
 
     SQLUINTEGER nCount = 0;
-    SQLINTEGER cbCount = 0;
+    SQLLEN cbCount = 0;
     SQLHSTMT hStmt = CDatabase::AllocStmt(m_pSession, nConn);
     if (hStmt == NULL)
         return 0;

@@ -163,7 +163,7 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
 
     memcpy(&m_Config, &param, sizeof(BSNET_INIT_PARAM));
     if (param.pfnDumpMsgPool)
-        m_MsgPool.m_dw4 = (DWORD)(DWORD_PTR)param.pfnDumpMsgPool;
+        m_MsgPool.m_dw4 = (DWORD_PTR)param.pfnDumpMsgPool;
 
     CRuntimeClass* pListenClass = NULL;
     CRuntimeClass* pIoClass = NULL;
@@ -219,7 +219,7 @@ BOOL CNetEngine::Initialize(BSNET_INIT_PARAM param)
     SIZE_T dwAvailable = 0;
     GetPhysicalMemory(&dwTotal, &dwAvailable);
     if (param.dwFileCacheLimit > dwAvailable >> 1)
-        param.dwFileCacheLimit = dwAvailable >> 1;
+        param.dwFileCacheLimit = (DWORD)(dwAvailable >> 1);
     return CFileSystem::GetInstance()->Initialize(param.dwFileCacheLimit) != FALSE;
 }
 
@@ -533,7 +533,7 @@ LONG CNetEngine::ReleaseMsg(CMsg* pMsg)
     return 0;
 }
 
-int CNetEngine::SendMsg(DWORD dwSessionID, CMsg* pMsg)
+int CNetEngine::SendMsg(DWORD_PTR dwSessionID, CMsg* pMsg)
 {
     pMsg->SkipRemaining();
     CSession* pSession = m_SessionTable.FindSession(dwSessionID);
@@ -674,7 +674,8 @@ void CNetEngine::SetDebugAsserted(BYTE bAsserted)
 
 void CNetEngine::CleanupDisconnectedSessions()
 {
-    // ReapClosedSessions locks the session table and visits accepted sockets only.
+    // The original also held m_csKeepAlive here, in the other order than CSessionTable::Close
+    // (NET-012). Only accepted sessions are closed, which have no keep-alive entry.
     m_SessionTable.ReapClosedSessions();
 }
 

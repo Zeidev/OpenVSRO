@@ -27,6 +27,17 @@ void CCertificationMainProcess::InitMsgHandlers()
                   static_cast<PFN_PROCESS_TIMER>(&CCertificationMainProcess::OnStatusPollTimer));
 }
 
+// The architecture view draws the state of the body again, if there is a window.
+static void NotifyBodyChanged(SERVER_BODY* pBody)
+{
+#ifndef OPENVSRO_NO_UI
+    if (g_hServerArchView)
+        PostMessageA(g_hServerArchView, WM_SERVER_BODY_CHANGED, 0, (LPARAM)pBody);
+#else
+    (void)pBody;
+#endif
+}
+
 void CCertificationMainProcess::OnCordEstablished(SERVER_CORD* pCord, SERVER_BODY* pPeer)
 {
     if (pPeer)
@@ -38,12 +49,11 @@ void CCertificationMainProcess::OnCordEstablished(SERVER_CORD* pCord, SERVER_BOD
     if (pPeer && pPeer->nState == 0)
     {
         pPeer->nState = 3;
-        if (g_hServerArchView)
-            PostMessageA(g_hServerArchView, WM_SERVER_BODY_CHANGED, 0, (LPARAM)pPeer);
+        NotifyBodyChanged(pPeer);
     }
 }
 
-void CCertificationMainProcess::OnMsg_2001(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+void CCertificationMainProcess::OnMsg_2001(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                            CMassiveMsg* pMassive)
 {
     CServerProcessMain::OnMsg_2001(pMsg, dwRelayID, dwContext, pMassive);
@@ -67,7 +77,7 @@ void CCertificationMainProcess::OnMsg_2001(CMsg* pMsg, DWORD dwRelayID, DWORD dw
     pStatus->SendTo(pMsg->m_dwSessionID, FALSE);
 }
 
-void CCertificationMainProcess::OnMsg_2005(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+void CCertificationMainProcess::OnMsg_2005(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                            CMassiveMsg* pMassive)
 {
     // Snapshot the states before the base handler applies the answer: a poll
@@ -110,8 +120,7 @@ void CCertificationMainProcess::OnMsg_2005(CMsg* pMsg, DWORD dwRelayID, DWORD dw
         if (pBody->nState == 0 && nBefore == 3)
         {
             pBody->nState = 3;
-            if (g_hServerArchView)
-                PostMessageA(g_hServerArchView, WM_SERVER_BODY_CHANGED, 0, (LPARAM)pBody);
+            NotifyBodyChanged(pBody);
             continue;
         }
         if (pBody->nState != 0)
@@ -132,13 +141,12 @@ void CCertificationMainProcess::OnMsg_2005(CMsg* pMsg, DWORD dwRelayID, DWORD dw
         if (bCordUp)
         {
             pBody->nState = 3;
-            if (g_hServerArchView)
-                PostMessageA(g_hServerArchView, WM_SERVER_BODY_CHANGED, 0, (LPARAM)pBody);
+            NotifyBodyChanged(pBody);
         }
     }
 }
 
-void CCertificationMainProcess::OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+void CCertificationMainProcess::OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                                CMassiveMsg* pMassive)
 {
     const WORD wOpcode = pMsg ? pMsg->GetOpcode() : pMassive->m_wOpcode;
@@ -279,7 +287,7 @@ bool IsBlank(const std::string& strText)
 // 0x6310 relayed to this body (from the SMC through the GlobalManager): the shard name
 // (type 0) or user limit (type 1) is written to SRO_CERTIFICATION and to the loaded
 // architecture, then 0xA310 answers through the relay ack.
-void CCertificationMainProcess::OnMsg_6310(CMsg* pMsg, DWORD dwRelayID, DWORD,
+void CCertificationMainProcess::OnMsg_6310(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR,
                                            CMassiveMsg* pMassive)
 {
     WORD wShard = 0;
@@ -334,7 +342,7 @@ void CCertificationMainProcess::OnMsg_6310(CMsg* pMsg, DWORD dwRelayID, DWORD,
 }
 
 // 0x631C: relayed without an answer.
-void CCertificationMainProcess::OnMsg_631C(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CCertificationMainProcess::OnMsg_631C(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     if (pMsg)
         pMsg->SkipRemaining();

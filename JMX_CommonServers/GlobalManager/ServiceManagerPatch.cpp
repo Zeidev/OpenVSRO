@@ -31,7 +31,7 @@ static void WriteByte(CMassiveMsg* pMsg, BYTE b)
     pMsg->Write(&b, 1);
 }
 
-static void SendAndRelease(DWORD dwSessionID, CMsg* pMsg)
+static void SendAndRelease(DWORD_PTR dwSessionID, CMsg* pMsg)
 {
     g_pBSNet->SendMsg(dwSessionID, pMsg);
     g_pBSNet->ReleaseMsg(pMsg);
@@ -67,7 +67,7 @@ void CServiceManagerProcess::SendPatchBusy(DWORD dwSessionID)
 // ---------------------------------------------------------------------------------------------
 // 0x7100 (massive) {MODULE_VERSION, WORD count, count MODULE_VERSION_FILE}: the upload.
 
-void CServiceManagerProcess::OnMsg_7100(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
+void CServiceManagerProcess::OnMsg_7100(CMsg*, DWORD, DWORD_PTR, CMassiveMsg* pMassive)
 {
     DWORD dwSessionID = pMassive->m_dw36;
     if (m_bPatchUploading)
@@ -112,7 +112,7 @@ void CServiceManagerProcess::OnMsg_7100(CMsg*, DWORD, DWORD, CMassiveMsg* pMassi
 }
 
 // {BYTE result}: 2 cancels the upload.
-void CServiceManagerProcess::OnMsg_A305(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServiceManagerProcess::OnMsg_A305(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     if (!m_bPatchUploading || !m_pPatchUser)
         return;
@@ -258,7 +258,7 @@ static void SendPrepareResult(DWORD dwSessionID, BYTE byReason)
     pMsg->SendTo(dwSessionID, FALSE);
 }
 
-void CServiceManagerProcess::OnMsg_7104(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServiceManagerProcess::OnMsg_7104(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     BYTE byModule, byPrepare181;
     *pMsg >> byModule;
@@ -319,7 +319,7 @@ static WORD PeerBodyID(SERVER_CORD* pCord)
     return pCord->wFromID;
 }
 
-void CServiceManagerProcess::OnMsg_A308(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServiceManagerProcess::OnMsg_A308(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     BYTE byResult;
     *pMsg >> byResult;

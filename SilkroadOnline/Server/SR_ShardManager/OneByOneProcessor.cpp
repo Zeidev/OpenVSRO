@@ -90,7 +90,7 @@ void COneByOneProcessor::NotifyRelayFailure(DWORD dwTicket)
         InterlockedCompareExchange(&s_lSilkRelay, -1, (LONG)dwTicket);
 }
 
-void COneByOneProcessor::OnMsg_791F(CMsg* pMsg, DWORD, DWORD, ServerFramework::CMassiveMsg*)
+void COneByOneProcessor::OnMsg_791F(CMsg* pMsg, DWORD, DWORD_PTR, ServerFramework::CMassiveMsg*)
 {
     DWORD dwType;
     *pMsg >> dwType;

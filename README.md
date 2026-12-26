@@ -3,26 +3,27 @@
 C++ rewrite of the Joymax Silkroad Online (vSRO) server modules, based on the IDA analysis in
 `..\VSRO_Analysis` (function names, behaviour comments, per-module progress markdown).
 
-Built with the same compiler as the original binaries: **Visual C++ 2005 SP1**
-(`cl 14.00.50727.762`, x86, static CRT), kept portable inside `toolchain/` so nothing is
-installed on Windows.
+Built with **Visual Studio 2026** (MSVC v145, `cl 19.5x`, x86, static CRT) by default. The
+original binaries were built with Visual C++ 2005 SP1, which stays selectable
+(`build.cmd TOOLSET=vc80`); the code generation options stay the originals' with both. What differs
+between the two, and how it was checked, is in [docs/MODERNIZE.md](docs/MODERNIZE.md).
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `toolchain/` | Fetch script, environment script and smoke test for the portable compiler |
+| `toolchain/` | Environment script for the compilers, the fetch scripts (Ninja, the portable VC++ 2005 SP1) and a smoke test |
 | `JMX_Library/` | Shared libraries, laid out like the original `D:\WORK2005\JMX_Library` tree (BSLib, BSNet) |
 | `JMX_ServerFramework/` | Server framework, laid out like `D:\WORK2005\JMX_ServerFramework` (server application base, processes, overlap jobs, server data, config, monitor GUI, NT service) |
 | `JMX_CommonServers/` | Server applications: GatewayServer, DownloadServer, MachineManager, FarmManager (`build.cmd gateway download machine farm`). FarmManager is built on the older 2007 framework, see [its README](JMX_CommonServers/FarmManager/README.md) |
 | `docs/address-map.tsv` | Original function address and IDA name for every ported function |
 | `docs/original-bugs/` | Bugs found in the originals; reproduced on purpose and marked `BUG(<ID>)` in the code |
 | `docs/hotfixes/` | Deliberate deviations from the originals, with the binary evidence behind each one |
-| `toolchain/test/` | Smoke test: `hello.cpp` must report `_MSC_FULL_VER=140050727` |
+| `toolchain/test/` | Smoke test: `hello.cpp` reports the compiler (`_MSC_VER` 1950 or later, 1400 with VC++ 2005) |
 
 ## Build
 
-A step by step setup -- the portable compiler, the DirectX SDK, the server keys in `Server.cfg`,
+A step by step setup -- Visual Studio 2026, the DirectX SDK, the server keys in `Server.cfg`,
 and the command line, Visual Studio, Rider and CLion builds -- is in
 [docs/INSTALL.md](docs/INSTALL.md).
 
@@ -30,6 +31,9 @@ and the command line, Visual Studio, Rider and CLion builds -- is in
 build.cmd
 build.cmd servers
 build.cmd FAST=1 gameserver
+build.cmd ARCH=x64 servers gameserver gfxfilemanager
+build.cmd NO_UI=1 servers gameserver gfxfilemanager
+build.cmd tests gamemath
 ```
 
 `build.cmd` builds the libraries (the base build and the per-module builds), `build.cmd servers`
@@ -43,11 +47,25 @@ exactly what it affects, the targets compile in parallel and a build with nothin
 fraction of a second. `tools\gen_ninja.py` also writes `compile_commands.json` next to the build
 file for clangd / editors.
 
+`ARCH=x64` builds 64-bit servers, `NO_UI=1` servers without any window code and `tests gamemath` the
+tests that need no database. Each combination has its own folder below `build`. The options and
+what was tested with each are in [docs/MODERNIZE.md](docs/MODERNIZE.md), the way to Linux in
+[docs/LINUX.md](docs/LINUX.md).
+
 Compiler and linker options follow the original binaries (PE headers, Rich headers, code
 patterns): `/O2 /GL /EHa /GS /MT`, link `/LTCG /DEBUG /INCREMENTAL:NO /RELEASE`, `/OPT:NOREF
 /OPT:NOICF` for the 2007-project servers and `/OPT:REF /OPT:ICF` for SR_ShardManager and
 SR_GameServer (plus `/LARGEADDRESSAWARE`), system libraries in the original import order and the
-empty `/MT` manifest embedded with `mt.exe` as the only resource. See the comments in `targets.py`.
+manifest embedded with `mt.exe` (without UAC settings, like the originals'). See the comments in
+`targets.py`.
+
+The class layouts of the originals are recorded next to the classes as `C_ASSERT`s, which x86
+builds check. The few sizes
+and offsets that depend on the compiler's C++ library or MFC name both values:
+`BS_LAYOUT(<VC++ 2005>, <Visual Studio 2026>)`. The build uses the checked-iterator mode of the
+originals (`_ITERATOR_DEBUG_LEVEL=1`, VC++ 2005's `_SECURE_SCL=1`), which also gives the originals'
+`std::string` and container sizes; a failed check throws `std::out_of_range` as in the originals
+(`JMX_Library/BSLib/Toolset.h`, `tools/gen_stl.py`).
 
 The original source paths survive in assert strings (`D:\WORK2005\JMX_Library\BSLib\...`,
 `D:\WORK2005\JMX_ServerFramework\ServerFramework\...`, `D:\WORK2005\JMX_CommonServers\<Server>\...`);
@@ -74,21 +92,15 @@ checks behind this are in [docs/hotfixes/client-language.md](docs/hotfixes/clien
 ## Toolchain
 
 ```bat
-powershell -ExecutionPolicy Bypass -File toolchain\fetch_msvc8.ps1   :: ~20 s, ~300 MB in toolchain\msvc8sp1
-toolchain\env.cmd                                                   :: per shell: PATH/INCLUDE/LIB
+toolchain\env.cmd                                    :: per shell: PATH/INCLUDE/LIB of VS 2026 (x86)
 cl /nologo /O2 /MT /EHsc toolchain\test\hello.cpp
+toolchain\env.cmd vc80                               :: VC++ 2005 SP1 instead (toolchain\fetch_msvc8.ps1)
 ```
 
-Origin and checks (the toolchain is a community redistribution, not an official download):
-
-- Archive `archaic-msvc/msvc800_sp1` pinned by SHA-256 (same pin as `jaenster/setup-msvc`).
-- `cl.exe` reports `14.00.50727.762`; the original EXEs' Rich headers say build 50727.
-- 24 binaries carry a valid Microsoft Authenticode signature. `c1/c1xx/c2.dll` and `mspdb80.dll`
-  are unsigned (VS2005 signed them only through the MSI), so the script downloads a second,
-  independent copy (`Drahsid/ffxiv_msvc8.0sp1`) and requires all common binaries to be identical.
-- Static CRT check: 209 of 245 `libcmt` functions linked into the smoke test occur byte-identically
-  (relocations masked) in `GatewayServer.exe`; most of the rest are not used by the server
-  (`printf`, `mainCRTStartup`) or straddle the 64-byte comparison window.
+`toolchain\env.cmd` finds the newest Visual Studio 2026 install with the C++ build tools through
+`vswhere` and runs its `vcvarsall.bat` for x86 (64-bit hosted on a 64-bit Windows);
+`OPENVSRO_VS=<install folder>` picks a specific install. The launcher additionally needs the MFC
+component. Setup details: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Disclaimer
 

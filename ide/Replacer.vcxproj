@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Replacer (60-Client): "build.cmd replacer" of the repository (targets.py), driven from the IDE.
      ConfigurationType "Makefile" means the IDE never compiles anything itself - it runs
-     build.cmd, which puts the portable VC++ 2005 SP1 toolchain on PATH first.
+     build.cmd, which puts the Visual Studio 2026 (v145) toolchain on PATH first.
      Written by tools\gen_ide_projects.py; run it again after adding or removing files. -->
-<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Release|Win32">
       <Configuration>Release</Configuration>
@@ -15,14 +15,16 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
     <ProjectGuid>{B770A9AD-7AA7-5C70-B3F5-7C9C5B5299BD}</ProjectGuid>
     <ProjectName>Replacer</ProjectName>
     <Keyword>MakeFileProj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
     <ConfigurationType>Makefile</ConfigurationType>
-    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="PropertySheets">
@@ -35,8 +37,8 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) clean replacer</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\bin\Replacer.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes)</NMakeIncludeSearchPath>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN32_WINNT=0x0501;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\fast\stl</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\bin\Replacer.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\bin</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
@@ -48,11 +50,27 @@
     <NMakeReBuildCommandLine>$(OpenVsroBuild) FAST=1 clean replacer</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>$(OpenVsroBuild) FAST=1 clean</NMakeCleanCommandLine>
     <NMakeOutput>$(RepoRoot)build\fast\bin\Replacer.exe</NMakeOutput>
-    <NMakePreprocessorDefinitions>$(OpenVsroDefines);$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(OpenVsroIncludes)</NMakeIncludeSearchPath>
+    <NMakePreprocessorDefinitions>$(OpenVsroDefines);_WIN32_WINNT=0x0501;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
+    <NMakeIncludeSearchPath>$(OpenVsroIncludes);$(RepoRoot)build\fast\stl</NMakeIncludeSearchPath>
     <LocalDebuggerCommand>$(RepoRoot)build\fast\bin\Replacer.exe</LocalDebuggerCommand>
     <LocalDebuggerWorkingDirectory>$(RepoRoot)build\fast\bin</LocalDebuggerWorkingDirectory>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="..\SilkroadOnline\Client\Replacer\AutoFileManager.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Client\Replacer\FStream.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Client\Replacer\Replacer.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Client\Replacer\ReplacerDlg.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\SilkroadOnline\Client\Replacer\AutoFileManager.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\Replacer\FStream.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\Replacer\Replacer.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\Replacer\ReplacerDlg.h" />
+    <ClInclude Include="..\SilkroadOnline\Client\Replacer\resource.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\SilkroadOnline\Client\Replacer\Replacer.rc" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

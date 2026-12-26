@@ -336,7 +336,7 @@ public:
     BOOL Init(STORAGE_UPDATE* pUpdate);
 
     // sub_45E490 (the row trigger of Execute, CClassTrigger slot 2)
-    int OnQueryRow(DWORD dwQuery, DWORD dwUnused);
+    int OnQueryRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 
     // Zero on success, otherwise the diagnostic line of the failed item check.
     int CollectPurchasedItems(CGObjPC* pOwner, CGItem* (&items)[256]) const;

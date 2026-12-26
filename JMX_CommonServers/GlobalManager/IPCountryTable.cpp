@@ -164,7 +164,7 @@ int CIPCountryTable::LoadCountryCodeFile(const char* pszPath)
         return 0;
     DWORD dwCount = atol(m_szLine);
     if (dwCount < 0xF0)
-        MessageBoxA(NULL, "Probably You have Invalid CountryCodeFile..", NULL, 0);
+        BSMessageBox(NULL, "Probably You have Invalid CountryCodeFile..", NULL, 0);
     for (; dwCount; --dwCount)
     {
         const char* line = NextLine(0, 0);

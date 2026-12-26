@@ -40,7 +40,7 @@ CMsg* AllocMsg(WORD wOpcode)
     return pMsg;
 }
 
-void SendAndRelease(DWORD dwSessionID, CMsg* pMsg)
+void SendAndRelease(DWORD_PTR dwSessionID, CMsg* pMsg)
 {
     g_pBSNet->SendMsg(dwSessionID, pMsg);
     g_pBSNet->ReleaseMsg(pMsg);
@@ -230,7 +230,7 @@ void CMainProcess::OnServerBodyStateChanged(SERVER_BODY* pBody, int nOldState)
 // ---------------------------------------------------------------------------------------------
 // GlobalManager and SMC console
 
-void CMainProcess::OnMsg_A20C(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_A20C(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     pMsg->SkipRemaining();
     LogPrintf(0, "concurrent shard user info. has been successfully sent to global manager.");
@@ -238,7 +238,7 @@ void CMainProcess::OnMsg_A20C(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 
 // 0x4004 {DWORD, string operator, string notice}: the notice goes to every game server as chat
 // type 7; the console gets 0x8004 {1, shard ID, notice}.
-void CMainProcess::OnMsg_4004(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_4004(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     if (!g_pSelfBody)
     {
@@ -273,7 +273,7 @@ void CMainProcess::OnMsg_4004(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
 
 // 0x400A {DWORD, string, BYTE, string name}: 0x800A {"QueryOnlineCharJidReq", BYTE, name, JID
 // of the online character or -1}.
-void CMainProcess::OnMsg_400A(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_400A(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dw = 0;
     BYTE by = 0;
@@ -298,7 +298,7 @@ void CMainProcess::OnMsg_400A(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
 }
 
 // 0x4009 {DWORD, string, string name}: 0x8009 {"QueryCharOnlineStatusReq", name, BYTE online}.
-void CMainProcess::OnMsg_4009(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_4009(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dw = 0;
     std::string str;
@@ -328,7 +328,7 @@ void CMainProcess::OnMsg_4009(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
 // 0x4014 {DWORD, string, DWORD command, [DWORD count, JIDs] for the commands 0 and 1}: the
 // suspected user list; 0x8014 {"Invetigate Suspect User", DWORD result, WORD shard, command,
 // count, JIDs}.
-void CMainProcess::OnMsg_4014(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_4014(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dw = 0;
     std::string str;
@@ -363,7 +363,7 @@ void CMainProcess::OnMsg_4014(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
 
 // 0x4021 {DWORD, string, six WORDs}: sets the local time of the machine (only with
 // OsTimeChangeState in Server.cfg) and gives the new time to the game servers.
-void CMainProcess::OnMsg_4021(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_4021(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     if (!m_ShardInfo.dwOsTimeChangeState)
     {
@@ -433,7 +433,7 @@ void CMainProcess::PostAdminQueryJob(AQ_Base* pJob, BOOL bRequestRead)
     GetSingleton_CMainProcess()->SendOverlapJob(pJob, m_pOverlapProcessTask);
 }
 
-void CMainProcess::OnMsg_4019(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_4019(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     AQ_ScheduleInit* pJob = AQ_ScheduleInit::Alloc();
     if (!pJob)
@@ -441,7 +441,7 @@ void CMainProcess::OnMsg_4019(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
     PostAdminQueryJob(pJob, pJob->ReadRequestParam(pMsg, dwRelayID, pMsg->m_dwSessionID));
 }
 
-void CMainProcess::OnMsg_401A(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_401A(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     AQ_ScheduleDefine* pJob = AQ_ScheduleDefine::Alloc();
     if (!pJob)
@@ -449,7 +449,7 @@ void CMainProcess::OnMsg_401A(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
     PostAdminQueryJob(pJob, pJob->ReadRequestDefine(pMsg, dwRelayID, pMsg->m_dwSessionID));
 }
 
-void CMainProcess::OnMsg_401B(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_401B(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     AQ_ScheduleChange* pJob = AQ_ScheduleChange::Alloc();
     if (!pJob)
@@ -457,7 +457,7 @@ void CMainProcess::OnMsg_401B(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
     PostAdminQueryJob(pJob, pJob->ReadRequestChange(pMsg, dwRelayID));
 }
 
-void CMainProcess::OnMsg_4020(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_4020(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     AQ_ScheduleLog* pJob = AQ_ScheduleLog::Alloc();
     if (!pJob)
@@ -465,7 +465,7 @@ void CMainProcess::OnMsg_4020(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
     PostAdminQueryJob(pJob, pJob->ReadRequestRange(pMsg, dwRelayID));
 }
 
-void CMainProcess::OnMsg_4022(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_4022(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     AQ_StandardShardScheduleInfo* pJob = AQ_StandardShardScheduleInfo::Alloc();
     if (!pJob)
@@ -473,7 +473,7 @@ void CMainProcess::OnMsg_4022(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
     PostAdminQueryJob(pJob, pJob->ReadRequestParam(pMsg, dwRelayID, pMsg->m_dwSessionID));
 }
 
-void CMainProcess::OnMsg_4023(CMsg*, DWORD dwRelayID, DWORD, CMassiveMsg* pMassive)
+void CMainProcess::OnMsg_4023(CMsg*, DWORD dwRelayID, DWORD_PTR, CMassiveMsg* pMassive)
 {
     AQ_ScheduleChangeStandardShard* pJob = AQ_ScheduleChangeStandardShard::Alloc();
     if (!pJob)
@@ -481,7 +481,7 @@ void CMainProcess::OnMsg_4023(CMsg*, DWORD dwRelayID, DWORD, CMassiveMsg* pMassi
     PostAdminQueryJob(pJob, pJob->ReadRequestList(pMassive, dwRelayID, pMassive->m_dw36));
 }
 
-void CMainProcess::OnMsg_4018(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_4018(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     AQ_ServerEventLog_HandleRequest(pMsg, dwRelayID);
 }
@@ -489,7 +489,7 @@ void CMainProcess::OnMsg_4018(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
 // ---------------------------------------------------------------------------------------------
 // Shard maintainer answers (0x380E)
 
-void CMainProcess::OnMsg_380E(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_380E(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     WORD wType = pMsg->ReadForwardOnly<WORD>();
     switch (wType)
@@ -613,7 +613,7 @@ void CMainProcess::OnMsg_380E(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 
 // 0x6A00 {DWORD JID, DWORD, DWORD, BYTE, BYTE} of the GlobalManager: acknowledged with 0xAA00,
 // passed to the user's game server as 0xB808 {0xAA00, JID, ...}.
-void CMainProcess::OnMsg_6A00(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_6A00(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwJID = pMsg->ReadForwardOnly<DWORD>();
     SendRelayReply(pMsg->m_dwSessionID, dwRelayID, AllocMsg(0xAA00));
@@ -643,7 +643,7 @@ void CMainProcess::OnMsg_6A00(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
     SendAndRelease(dwSession, pOut);
 }
 
-void CMainProcess::OnMsg_A900(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_A900(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwJID = 0;
     BYTE byResult = 0;
@@ -655,7 +655,7 @@ void CMainProcess::OnMsg_A900(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 }
 
 // 0x6903 {DWORD JID, DWORD}: acknowledged with 0xA903, passed to the user's game server.
-void CMainProcess::OnMsg_6903(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_6903(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwJID = 0;
     DWORD dwValue = 0;
@@ -673,7 +673,7 @@ void CMainProcess::OnMsg_6903(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
 }
 
 // 0x6904 {DWORD JID, DWORD, DWORD} of a game server: relayed to the GlobalManager.
-void CMainProcess::OnMsg_6904(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_6904(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwJID = 0;
     DWORD dw1 = 0;
@@ -690,7 +690,7 @@ void CMainProcess::OnMsg_6904(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 
 // 0x6317 {BYTE type, DWORD JID, BYTE slot, [16 bytes]}: a punishment was set (type 0) or lifted
 // (type 1); the game server gets 0x3C04, the GlobalManager 0xA317 {1 user found, else 2}.
-void CMainProcess::OnMsg_6317(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_6317(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     BYTE byResult = 2;
     BYTE byType = 0;
@@ -744,7 +744,7 @@ void CMainProcess::OnMsg_6317(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
 
 // 0xA318 {DWORD JID, 272 bytes}: the punishment slots of a user that logs in; the agent server
 // gets 0xA204 {1} (relayed with the context of the request).
-void CMainProcess::OnMsg_A318(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveMsg*)
+void CMainProcess::OnMsg_A318(CMsg* pMsg, DWORD, DWORD_PTR dwContext, CMassiveMsg*)
 {
     DWORD dwJID = 0;
     pMsg->Read(dwJID);
@@ -762,7 +762,7 @@ void CMainProcess::OnMsg_A318(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveMsg*)
 
 // 0x711B {DWORD, DWORD, BYTE, BYTE operation}: a silk history request for the one-by-one
 // processor: 0x791F {1, BYTE 0 or 0xFF (cancel), session, DWORD, DWORD, BYTE, BYTE}.
-void CMainProcess::OnMsg_711B(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_711B(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dw1 = 0;
     DWORD dw2 = 0;
@@ -787,7 +787,7 @@ void CMainProcess::OnMsg_711B(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 }
 
 // 0xB11C {DWORD session, ...}: passed on as 0xB11B.
-void CMainProcess::OnMsg_B11C(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_B11C(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwSession = 0;
     pMsg->Read(dwSession);
@@ -800,7 +800,7 @@ void CMainProcess::OnMsg_B11C(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 // 0xA31A {DWORD request, DWORD session, DWORD, DWORD, ...}: 0xB11B {DWORD, DWORD, ...} to the
 // session, and the silk job completed in the one-by-one processor (0xB91F {request, 0xA0, the
 // two DWORDs}).
-void CMainProcess::OnMsg_A31A(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_A31A(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwRequest = 0;
     DWORD dwSession = 0;
@@ -851,12 +851,12 @@ void RelayToUserGameServer(CMsg* pMsg, WORD wOpcode, const char* pszFunction)
 
 } // namespace
 
-void CMainProcess::OnMsg_3D02(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_3D02(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     RelayToUserGameServer(pMsg, 0x3D02, "CMainProcess::OnSR_RELAY_MSG_SM_TO_GS");
 }
 
-void CMainProcess::OnMsg_3510(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CMainProcess::OnMsg_3510(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     RelayToUserGameServer(pMsg, 0x3510, "CMainProcess::OnSR_RELAY_OPEN_MARKET_SOLD_ITEM_NOTICE");
 }

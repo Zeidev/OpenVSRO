@@ -4,4 +4,11 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\JMX_CommonServers\GatewayServer\ImageTrans\ImageTrans.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\JMX_CommonServers\GatewayServer\ImageTrans\ImageTrans.def" />
+    <None Include="..\JMX_CommonServers\GatewayServer\ImageTrans\ImageTrans.rc" />
+  </ItemGroup>
 </Project>

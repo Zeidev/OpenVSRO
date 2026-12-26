@@ -2,12 +2,15 @@
 
 #include <string.h>
 #include <map>
+#include <string>
 
 #include "BSLib/BSDebug.h"
 #include "BSLib/thread/SynchObject.h"
 #include "BSNet/IBSNet.h"
 #include "Common/Framework/MassiveMsg.h"
+#ifndef OPENVSRO_NO_UI
 #include "ServerFramework/ServerMoniterView.h"
+#endif
 #ifdef JMX_FRAMEWORK_2011
 #include <stdlib.h>
 #include "ServerFramework/ServerConfig.h"
@@ -25,6 +28,10 @@ CounterMap          s_mapCounter;       // 0x53B878
 CCriticalSectionBS  s_csCounter;        // 0x53B884
 HANDLE              s_hUpdateThread;    // 0x4F9CE0
 HANDLE              s_hStopEvent;       // 0x4F9CE4
+// Not in the originals: the counters run without a server window too (the originals test
+// g_pServerFrameWindow in each function), and their names are kept for the console.
+bool                s_bRunning;
+std::map<DWORD, std::string> s_mapCounterName;
 
 // Name of a counter ID without a name of its own (CP949).
 const char s_szUnknownCounter[] = "\xC0\xCC\xB0\xD4\xB9\xB9\xB3\xC4?";
@@ -32,6 +39,21 @@ const char s_szUnknownCounter[] = "\xC0\xCC\xB0\xD4\xB9\xB9\xB3\xC4?";
 #ifdef JMX_FRAMEWORK_2011
 DWORD               s_dwLastMsgDumpTick;    // AgentServer 0x56BAC0
 #endif
+
+// The graph of a new counter in the monitor view, if there is one, and its name for the console;
+// called with s_csCounter held. False when the view refuses the graph.
+bool ShowCounter(DWORD dwID, const char* pszName, MONITOR_COUNTER* pCounter)
+{
+    if (!pszName)
+        return false;
+#ifndef OPENVSRO_NO_UI
+    if (g_pServerFrameWindow && g_pMonitorGraphView
+        && !g_pMonitorGraphView->AddGraph(dwID, pszName, pCounter))
+        return false;
+#endif
+    s_mapCounterName[dwID] = pszName;
+    return true;
+}
 
 } // namespace
 
@@ -68,9 +90,10 @@ static void MonitorGraph_DumpMsgPool(IBSNet* pNet)
 
 void MonitorGraph_StartUpdateThread()
 {
-    if (!g_pServerFrameWindow)
-        return;
+#ifndef OPENVSRO_NO_UI
     g_pMonitorGraphView = ServerFrameWindow_GetMonitorView();
+#endif
+    s_bRunning = true;
 #ifdef JMX_FRAMEWORK_2011
     // AgentServer 0x436130
     MonitorGraph_ReadMsgDumpConfig();
@@ -95,6 +118,15 @@ void MonitorGraph_StopUpdateThreadAndFreeCounters()
     for (CounterMap::iterator it = s_mapCounter.begin(); it != s_mapCounter.end(); ++it)
         delete it->second;
     s_mapCounter.clear();
+    s_mapCounterName.clear();
+    s_bRunning = false;
+}
+
+void MonitorGraph_EnumCounters(PFN_MONITOR_COUNTER_ENUM pfnEnum)
+{
+    CSingleLockBS lock(&s_csCounter, TRUE);
+    for (CounterMap::iterator it = s_mapCounter.begin(); it != s_mapCounter.end(); ++it)
+        pfnEnum(s_mapCounterName[it->first].c_str(), it->second->fValue);
 }
 
 DWORD WINAPI MonitorGraph_UpdateThreadProc(LPVOID)
@@ -125,8 +157,7 @@ void MonitorGraph_AddCounterLocked(DWORD dwID, const char* pszName, MONITOR_COUN
         return;
     }
     pCounter->dwMaxSamples = 100;
-    if (!g_pServerFrameWindow || !g_pMonitorGraphView || !pCounter->pfnUpdate ||
-        !g_pMonitorGraphView->AddGraph(dwID, pszName, pCounter))
+    if (!s_bRunning || !pCounter->pfnUpdate || !ShowCounter(dwID, pszName, pCounter))
     {
         delete pCounter;
         return;
@@ -137,20 +168,24 @@ void MonitorGraph_AddCounterLocked(DWORD dwID, const char* pszName, MONITOR_COUN
 void MonitorGraph_RemoveCounterLocked(DWORD dwID)
 {
     CSingleLockBS lock(&s_csCounter, TRUE);
-    if (!g_pServerFrameWindow || !g_pMonitorGraphView)
+    if (!s_bRunning)
         return;
     CounterMap::iterator it = s_mapCounter.find(dwID);
     if (it != s_mapCounter.end())
     {
         s_mapCounter.erase(it);
-        g_pMonitorGraphView->RemoveGraph(dwID);
+        s_mapCounterName.erase(dwID);
+#ifndef OPENVSRO_NO_UI
+        if (g_pServerFrameWindow && g_pMonitorGraphView)
+            g_pMonitorGraphView->RemoveGraph(dwID);
+#endif
     }
 }
 
 void MonitorGraph_RegisterNetEngineCounter(DWORD dwID)
 {
     CSingleLockBS lock(&s_csCounter, TRUE);
-    if (!g_pServerFrameWindow || !g_pMonitorGraphView)
+    if (!s_bRunning)
         return;
 
     MONITOR_COUNTER* pCounter = new MONITOR_COUNTER;

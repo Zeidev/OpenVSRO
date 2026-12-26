@@ -196,7 +196,7 @@ void CSession::FinishTransfer(int nResult)
         CFileSystem* pFS = CFileSystem::GetInstance();
         pFS->RetainCompletion(pFile);
         CloseTransferFile();
-        if (!PostEvent(SESSION_EVENT_FILE_DONE, m_dwID, (DWORD)(DWORD_PTR)pFile))
+        if (!PostEvent(SESSION_EVENT_FILE_DONE, m_dwID, (DWORD_PTR)pFile))
             pFS->CloseFile(dwHandle, 0);
     }
     else

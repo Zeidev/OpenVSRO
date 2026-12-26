@@ -51,7 +51,7 @@ void BillingMgr_Log(DWORD dwLevel, const char* pszFormat, ...)
 BOOL BillingMgr_LoadComDll(const char* pszDll, const GUID& clsid, const GUID& iid,
                            void** ppObject)
 {
-    HMODULE hModule = LoadLibraryA(pszDll);
+    HMODULE hModule = LoadServerDll(pszDll);
     if (!hModule)
         return FALSE;
     PFN_DLLGETCLASSOBJECT pfnGetClassObject =
@@ -148,7 +148,7 @@ void CBaseBillingMgr::DoWork(ULONG_PTR dwKey, DWORD, LPOVERLAPPED)
     case BILLING_KEY_NET:
         {
             DWORD dwUnit = (dwKey >> 5) & 0x1F;
-            DWORD dwSession = dwKey >> 16;
+            DWORD dwSession = (DWORD)(dwKey >> 16);
             DWORD dwEvent = (dwKey >> 10) & 0x3F;
             switch (dwEvent)
             {
@@ -218,20 +218,20 @@ BOOL CBaseBillingMgr::Initialize(const char* pszAddress, WORD wPort, WORD wPoolS
     m_wPort = wPort;
     if (!CreateEventNotifier())
     {
-        MessageBoxA(NULL, "BillingMgr- Failed to Create Notifier!!", "Critical", MB_ICONHAND);
+        BSMessageBox(NULL, "BillingMgr- Failed to Create Notifier!!", "Critical", MB_ICONHAND);
         BillingMgr_Log(0x2000000, "Failed to Create Notifier!");
         return FALSE;
     }
     if (!InitNetwork(wPoolSize))
     {
-        MessageBoxA(NULL, "BillingMgr- Failed to Initialize Network!!", "Critical",
-                    MB_ICONHAND);
+        BSMessageBox(NULL, "BillingMgr- Failed to Initialize Network!!", "Critical",
+                     MB_ICONHAND);
         BillingMgr_Log(0x2000000, "Failed to Initialize Network!");
         return FALSE;
     }
     if (!InitTimer())
     {
-        MessageBoxA(NULL, "BillingMgr- Failed to Initialize Timer!", "Critical", MB_ICONHAND);
+        BSMessageBox(NULL, "BillingMgr- Failed to Initialize Timer!", "Critical", MB_ICONHAND);
         BillingMgr_Log(0x2000000, "Failed to Initialize Timer!");
         return FALSE;
     }
@@ -255,7 +255,7 @@ BOOL CBaseBillingMgr::CreateEventNotifier()
     m_pEventNotifier = new CThreadExMgr(this, &m_IOCP);
     if (!m_pEventNotifier)
     {
-        MessageBoxA(NULL, "BillingMgr- Failed to create ThreadExMgr!", "Critical", MB_ICONHAND);
+        BSMessageBox(NULL, "BillingMgr- Failed to create ThreadExMgr!", "Critical", MB_ICONHAND);
         BillingMgr_Log(0x2000000, "Failed to create ThreadExMgr!");
         return FALSE;
     }
@@ -279,13 +279,13 @@ void CBaseBillingMgr::DeleteEventNotifier()
     }
 }
 
-BOOL CBaseBillingMgr::InitNetwork(WORD wPoolSize)
+INT_PTR CBaseBillingMgr::InitNetwork(WORD wPoolSize)
 {
     if (!BillingMgr_LoadComDll("AlphegaNet.dll", CLSID_AlphegaNet, IID_IAlphegaNet,
                                (void**)&m_pINet))
     {
-        MessageBoxA(NULL, "BillingMgr- Initializing AlphegaNet.dll Failed!!", "Critical",
-                    MB_ICONHAND);
+        BSMessageBox(NULL, "BillingMgr- Initializing AlphegaNet.dll Failed!!", "Critical",
+                     MB_ICONHAND);
         OutputDebugStringA("BillingMgr- Initializing AlphegaNet.dll Failed!!\n");
         return FALSE;
     }
@@ -298,7 +298,7 @@ BOOL CBaseBillingMgr::InitNetwork(WORD wPoolSize)
     init.by6 = 0;
     if (!m_pINet->Initialize(&init))
     {
-        MessageBoxA(NULL, "AlphegaNet: Cannot Initialize AlphegaNet", "Critical", MB_ICONHAND);
+        BSMessageBox(NULL, "AlphegaNet: Cannot Initialize AlphegaNet", "Critical", MB_ICONHAND);
         BillingMgr_Log(0x2000000, "AlphegaNet: Cannot Initialize AlphegaNet");
         m_pINet->Release();
         m_pINet = NULL;
@@ -321,7 +321,7 @@ BOOL CBaseBillingMgr::InitNetwork(WORD wPoolSize)
     m_dwUnit = m_pINet->CreateUnit(&unit);
     if (m_dwUnit == (DWORD)-1)
     {
-        MessageBoxA(NULL, "AlphegaNet: Failed to create net unit!", "Critical", MB_ICONHAND);
+        BSMessageBox(NULL, "AlphegaNet: Failed to create net unit!", "Critical", MB_ICONHAND);
         BillingMgr_Log(0x2000000, "AlphegaNet: Failed to create net unit!");
         m_pINet->Release();
         m_pINet = NULL;
@@ -346,8 +346,8 @@ BOOL CBaseBillingMgr::InitTimer()
     if (!BillingMgr_LoadComDll("AlphegaTimer.dll", CLSID_AlphegaTimer, IID_IAlphegaTimer,
                                (void**)&m_pITimer))
     {
-        MessageBoxA(NULL, "BillingMgr- Initializing AlphegaTimer.dll Failed!!", "Critical",
-                    MB_ICONHAND);
+        BSMessageBox(NULL, "BillingMgr- Initializing AlphegaTimer.dll Failed!!", "Critical",
+                     MB_ICONHAND);
         OutputDebugStringA("BillingMgr- Initializing AlphegaTimer.dll Failed!!\n");
         return FALSE;
     }
@@ -384,7 +384,7 @@ DWORD CBaseBillingMgr::CreateTimer(DWORD dwInterval)
     DWORD dwIndex = m_pITimer->CreateTimer(&desc);
     if (dwIndex == (DWORD)-1)
     {
-        MessageBoxA(NULL, "BillingMgr- Failed To Create Timer!!!", "Critical", MB_ICONHAND);
+        BSMessageBox(NULL, "BillingMgr- Failed To Create Timer!!!", "Critical", MB_ICONHAND);
         OutputDebugStringA("BillingMgr- Failed To Create Timer!\n");
         m_pITimer->Release();
         m_pITimer = NULL;

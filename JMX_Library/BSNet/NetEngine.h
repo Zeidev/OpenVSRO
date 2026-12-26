@@ -113,7 +113,7 @@ public:
                                           SECURITY_HANDSHAKE_PARAM* pParam);            // 17
     virtual CMsg* __stdcall AllocMsg(BOOL bEncrypted);                                  // 18
     virtual LONG __stdcall ReleaseMsg(CMsg* pMsg);                                      // 19
-    virtual int __stdcall SendMsg(DWORD dwSessionID, CMsg* pMsg);                       // 20
+    virtual int __stdcall SendMsg(DWORD_PTR dwSessionID, CMsg* pMsg);                       // 20
     virtual BOOL __stdcall BeginSessionFileTransfer(DWORD dwSessionID, std::string strPath,
                                                     DWORD dwSize, DWORD dwOffset,
                                                     int nFileType);                     // 21
@@ -145,9 +145,10 @@ public:
 
     // keep-alive list (KeepAlive.cpp), all under m_csKeepAlive
     void AddKeepAliveEntry(const KEEPALIVE_ENTRY* pEntry);
-    // Connects every entry without a session (with the lock held); logs an entry once it
-    // failed more than 15 times in a row.
+    // Connects every entry without a session; logs an entry once it failed more than 15 times in
+    // a row.
     void TryKeepAliveConnect();
+    void StoreKeepAliveResult(const KEEPALIVE_ENTRY* pTried, DWORD dwSessionID);
     // A connected session closed: its entry gets reconnected by the next TryKeepAliveConnect.
     void ClearKeepAliveSession(DWORD dwSessionID);
 

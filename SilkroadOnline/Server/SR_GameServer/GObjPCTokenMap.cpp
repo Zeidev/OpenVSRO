@@ -8,7 +8,7 @@
 #include "SR_GameServer/GObjPC.h"
 #include "SR_ShardManager/PackedDateTime.h"      // PackedDateTime_GetLocal (copy below)
 
-#include <hash_map>
+#include "BSLib/StdextHash.h"
 #include <string>
 #include <vector>
 #include "BSNet/Msg.h"
@@ -317,7 +317,7 @@ void STORAGE_UPDATE::Write(CMsg* pMsg, int nMode)
         break;
 
     case 0x28:
-        *pMsg << m_adwParam[3];
+        pMsg->WriteDword(m_adwParam[3]);
         *pMsg << m_bySrcSlot;
         *pMsg << m_bySlot;
         *pMsg << m_wCount;
@@ -328,7 +328,7 @@ void STORAGE_UPDATE::Write(CMsg* pMsg, int nMode)
         {
             BYTE byValue = (BYTE)m_adwParam[2];
             *pMsg << byValue;
-            *pMsg << m_adwParam[3];
+            pMsg->WriteDword(m_adwParam[3]);
             *pMsg << m_wCount;
         }
         break;

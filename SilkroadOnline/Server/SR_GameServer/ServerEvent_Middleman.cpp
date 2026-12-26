@@ -31,6 +31,7 @@
 #include "SR_GameServer/MainProcess.h"                 // CMainProcess::SendToShardManager
 #include "ServerCommon/RefDataObj.h"                   // RefObjCommon::CodeName128
 #include "SR_GameServer/EventArg.h"                    // CGameWorldMgr::Broadcast
+#include "SR_GameServer/Region.h"
 #include "SR_GameServer/Transaction.h"                 // CLogBuilder::LogServerEvent
 #include <strsafe.h>
 
@@ -362,7 +363,7 @@ void CServerEvent_Middleman::SendServerEventDataForEnterGame(CGObjPC* pPC)
         BSAssertFail();
         return;
     }
-    DWORD dwCount = m_mapEventData.size();
+    DWORD dwCount = (DWORD)m_mapEventData.size();
     BYTE byType = 2;
     BYTE bySubType = 3;
     pMsg->WriteBytes(&byType, 1);
@@ -401,7 +402,7 @@ void CServerEvent_Middleman::SendServerEventRemainRewardTimeForEnterGame(CGObjPC
         BSAssertFail();
         return;
     }
-    DWORD dwCount = m_mapRemainRewardTime.size();
+    DWORD dwCount = (DWORD)m_mapRemainRewardTime.size();
     BYTE byType = 7;
     pMsg->WriteBytes(&byType, 1);
     pMsg->WriteBytes(&dwCount, 4);
@@ -727,7 +728,7 @@ int CServerEvent_Middleman::OnCompletionAndReward(CMsg* pMsg, BYTE byType)
             if (!pWorld || !pWorld->GetWorldMap())
                 break;
             const BYTE* pRegion = GameWorld_FindRegion(pWorld->GetWorldMap(), pSpawn->w18);
-            if (!pRegion || *(const DWORD*)(pRegion + 0x0C) != 1)
+            if (!pRegion || ((const CRegion*)pRegion)->m_dw0C != 1)
                 break;
             const RefObjCommonRow* pRefObj =
                 ServerEvent_GetRefData()->FindRefObj((int)pReward->dw10);
@@ -1113,7 +1114,7 @@ int CServerEvent_Middleman::SpawnMonsters(DWORD dwServerEventID,
     for (BYTE byCount = 0; byCount < pReward->b14; ++byCount)
     {
         const BYTE* pRegion = GameWorld_FindRegion(pMap, pReward->w18);
-        if (!pRegion || !*(const DWORD*)(pRegion + 0x0C))
+        if (!pRegion || !((const CRegion*)pRegion)->m_dw0C)
             return 1;
         GOBJ_PLACE place;
         place.wRegionID = pReward->w18;

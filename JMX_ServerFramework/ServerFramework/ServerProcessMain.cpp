@@ -118,7 +118,7 @@ void CServerProcessMain::InitMsgHandlers()
 #endif
 }
 
-void CServerProcessMain::OnMsg_2001(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_2001(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     std::string strModule;
     BYTE bNotCertified;
@@ -268,12 +268,12 @@ void CServerProcessMain::OnMsg_2001(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     pQuery->SendTo(dwSessionID, FALSE);
 }
 
-void CServerProcessMain::OnMsg_2002(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_2002(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     pMsg->SkipRemaining();
 }
 
-void CServerProcessMain::OnMsg_6003(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_6003(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     CMassiveMsg* pReply = CMassiveMsg::Alloc(MASSIVE_MODE_WRITE);
     pReply->SetOpcode(0xA003);
@@ -281,7 +281,7 @@ void CServerProcessMain::OnMsg_6003(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     pReply->SendTo(pMsg->m_dwSessionID, FALSE);
 }
 
-void CServerProcessMain::OnMsg_A003(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
+void CServerProcessMain::OnMsg_A003(CMsg*, DWORD, DWORD_PTR, CMassiveMsg* pMassive)
 {
     BYTE bResult = 0;
     if (pMassive && pMassive->GetUnreadSize() > 0)
@@ -348,7 +348,7 @@ void CServerProcessMain::OnMsg_A003(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
         CServerApp::PostQuit();
 }
 
-void CServerProcessMain::OnMsg_6004(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_6004(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwFileID;
     DWORD dwOffset;
@@ -370,7 +370,7 @@ void CServerProcessMain::OnMsg_6004(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     }
 }
 
-void CServerProcessMain::OnMsg_A004(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_A004(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     BYTE bResult;
     *pMsg >> bResult;
@@ -388,7 +388,7 @@ void CServerProcessMain::OnMsg_A004(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
         OnFileFailed(pMsg->m_dwSessionID);
 }
 
-void CServerProcessMain::OnMsg_2005(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
+void CServerProcessMain::OnMsg_2005(CMsg*, DWORD, DWORD_PTR, CMassiveMsg* pMassive)
 {
     if (!g_pSelfBody)
         return;
@@ -432,7 +432,7 @@ void CServerProcessMain::OnMsg_2005(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
     }
 }
 
-void CServerProcessMain::OnMsg_6005(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
+void CServerProcessMain::OnMsg_6005(CMsg*, DWORD, DWORD_PTR, CMassiveMsg* pMassive)
 {
     CMassiveMsg* pReply = CMassiveMsg::Alloc(MASSIVE_MODE_WRITE);
     pReply->SetOpcode(SERVER_STATUS_OPCODE);
@@ -508,15 +508,15 @@ void CServerProcessMain::OnMsg_6005(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
     pReply->SendTo(pMassive->m_dw36, FALSE);
 }
 
-void CServerProcessMain::OnMsg_6006(CMsg*, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_6006(CMsg*, DWORD, DWORD_PTR, CMassiveMsg*)
 {
 }
 
-void CServerProcessMain::OnMsg_A006(CMsg*, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_A006(CMsg*, DWORD, DWORD_PTR, CMassiveMsg*)
 {
 }
 
-void CServerProcessMain::OnSessionCreated(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnSessionCreated(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwSessionID;
     DWORD dwRole;
@@ -543,7 +543,7 @@ void CServerProcessMain::OnSessionCreated(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*
         LogPrintf(0, "session created [%d] and set session encoding context", dwSessionID);
 }
 
-void CServerProcessMain::OnSessionLost(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnSessionLost(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwSessionID;
     DWORD dwReason;
@@ -659,7 +659,7 @@ static const char s_szHandshakeLost[] =
     "HandShaking \xc1\xf7\xc8\xc4\xbf\xa1 Session\xc0\xcc \xb2\xf7\xb1\xe4\xb5\xed "
     "\xc7\xcf\xb4\xd9![SessionID: %d]";
 
-void CServerProcessMain::OnSessionHandshaked(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnSessionHandshaked(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwSessionID;
     DWORD dwParam;
@@ -685,7 +685,7 @@ void CServerProcessMain::OnSessionHandshaked(CMsg* pMsg, DWORD, DWORD, CMassiveM
     }
 }
 
-void CServerProcessMain::OnMsg_1004(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_1004(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwSessionID;
     DWORD dwBytes;
@@ -693,16 +693,17 @@ void CServerProcessMain::OnMsg_1004(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     OnFileProgress(dwSessionID, dwBytes);
 }
 
-void CServerProcessMain::OnMsg_1005(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_1005(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwSessionID;
-    DWORD dwFile;
-    *pMsg >> dwSessionID >> dwFile;
-    if (g_FileTransMgr.OnFileDone((IFile*)(DWORD_PTR)dwFile, dwSessionID) >= 0)
+    IFile* pFile;           // the message comes from this process (CSession::PostEvent)
+    *pMsg >> dwSessionID;
+    pMsg->ReadPointer(pFile);
+    if (g_FileTransMgr.OnFileDone(pFile, dwSessionID) >= 0)
         OnFileDone(dwSessionID, 0);
 }
 
-void CServerProcessMain::OnMsg_1006(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_1006(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     DWORD dwSessionID;
     DWORD dwParam;
@@ -711,7 +712,7 @@ void CServerProcessMain::OnMsg_1006(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     OnFileFailed(dwSessionID);
 }
 
-void CServerProcessMain::OnMsg_6300(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_6300(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     CMsg* pReply = g_pBSNet->AllocMsg(FALSE);
     pReply->SetOpcode(0xA300);
@@ -720,7 +721,7 @@ void CServerProcessMain::OnMsg_6300(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassive
     SendRelayReply(pMsg->m_dwSessionID, dwRelayID, pReply);
 }
 
-void CServerProcessMain::OnMsg_6303(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_6303(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     BYTE bResult = 2;
     BYTE byMode;
@@ -756,7 +757,7 @@ static void DispatchReceivedMassive(CServerProcessMain* pProcess, CMassiveMsg* p
     }
 }
 
-void CServerProcessMain::OnMsg_600D(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_600D(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     BYTE bHeader;
     *pMsg >> bHeader;
@@ -788,7 +789,7 @@ void CServerProcessMain::OnMsg_600D(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     }
 }
 
-void CServerProcessMain::OnMsg_2311(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_2311(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     std::string strName;
     WORD wShardID;
@@ -853,7 +854,7 @@ void CServerProcessMain::OnMsg_2311(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 }
 
 #if SERVER_MAIN_PROCESS_631D
-void CServerProcessMain::OnMsg_631D(CMsg*, DWORD, DWORD, CMassiveMsg*)
+void CServerProcessMain::OnMsg_631D(CMsg*, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     g_pServerApp->SetServerState(7);
 }
@@ -907,9 +908,9 @@ void CServerProcessMain::OnFileFailed(DWORD)
 {
 }
 
-int CServerProcessMain::ForwardBodyStateChanged(DWORD dwBody, DWORD dwOldState)
+int CServerProcessMain::ForwardBodyStateChanged(DWORD_PTR dwBody, DWORD_PTR dwOldState)
 {
-    OnServerBodyStateChanged((SERVER_BODY*)(DWORD_PTR)dwBody, (int)dwOldState);
+    OnServerBodyStateChanged((SERVER_BODY*)dwBody, (int)dwOldState);
     return 0;
 }
 

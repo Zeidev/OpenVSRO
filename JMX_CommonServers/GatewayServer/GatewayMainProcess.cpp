@@ -5,6 +5,7 @@
 #include "IBUVProcess.h"
 #include "GatewayServer.h"
 #include "ShardConditionManager.h"
+#include "BSLib/Util/StringUtil.h"
 #include "ServerFramework/CertArch.h"
 #include "ServerFramework/ModuleVersion.h"
 #include "ServerFramework/ServerApp.h"
@@ -40,7 +41,7 @@ void String_ReplaceQuotesWithSpace(std::string* pstr)
     {
         if (*p == '\'' || *p == '"')
             *p = ' ';
-        p = CharNextA(p);
+        p = BSCharNext(p);
     } while (*p);
 }
 
@@ -161,7 +162,7 @@ bool CGatewayMainProcess::IsClientRequestAllowed(WORD wOpcode)
     return wOpcode >= 0x1001 && wOpcode <= 0x1006;
 }
 
-void CGatewayMainProcess::Dispatch(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+void CGatewayMainProcess::Dispatch(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                    CMassiveMsg* pMassive)
 {
     WORD wOpcode = pMassive ? pMassive->m_wOpcode : pMsg->GetOpcode();
@@ -185,7 +186,7 @@ void CGatewayMainProcess::Dispatch(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
     CServerProcessMain::Dispatch(pMsg, dwRelayID, dwContext, pMassive);
 }
 
-void CGatewayMainProcess::OnRelayFailed(WORD wOpcode, DWORD dwContext)
+void CGatewayMainProcess::OnRelayFailed(WORD wOpcode, DWORD_PTR dwContext)
 {
     if (wOpcode > GATEWAY_MSG_AGENT_LOGIN_REQ)
     {
@@ -216,14 +217,14 @@ void CGatewayMainProcess::OnRelayFailed(WORD wOpcode, DWORD dwContext)
     FailLogin((CERTIFY_PARAM*)dwContext, 6);
 }
 
-void CGatewayMainProcess::OnSessionCreated(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+void CGatewayMainProcess::OnSessionCreated(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                            CMassiveMsg* pMassive)
 {
     CServerProcessMain::OnSessionCreated(pMsg, dwRelayID, dwContext, pMassive);
     ++g_dwGatewaySessionCreated;
 }
 
-void CGatewayMainProcess::OnSessionLost(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+void CGatewayMainProcess::OnSessionLost(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                         CMassiveMsg* pMassive)
 {
     CServerProcessMain::OnSessionLost(pMsg, dwRelayID, dwContext, pMassive);
@@ -247,7 +248,7 @@ void CGatewayMainProcess::OnServerBodyStateChanged(SERVER_BODY* pBody, int)
 // 0xA100: {1} the version is current; {2, 4} the gateway is not in service; {2, 1} unknown
 // module or version newer than the latest; {2, 5} too old to be patched; {2, 3} no download
 // server; {2, 2, string address, WORD port, DWORD latest version, patch files} patch needed.
-void CGatewayMainProcess::OnMsg_6100(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_6100(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     std::string strModule;
     std::string strIP;
@@ -362,7 +363,7 @@ void CGatewayMainProcess::OnMsg_6100(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 }
 
 // 0xA101: farms (BYTE 1, BYTE ID, string name)..., BYTE 0, then the shards (ShardList_WriteA101).
-void CGatewayMainProcess::OnMsg_6101(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_6101(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     CMsg* pReply = g_pBSNet->AllocMsg(FALSE);
     pReply->SetOpcode(GATEWAY_MSG_SHARD_LIST_ACK);
@@ -386,7 +387,7 @@ void CGatewayMainProcess::OnMsg_6101(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 
 // 0xA104 (massive): the notices of the requested type; without one the type of the division
 // (1 for division 1, 2 otherwise).
-void CGatewayMainProcess::OnMsg_6104(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_6104(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     BYTE byType;
     if (pMsg->GetUnreadSize() >= 1)
@@ -399,7 +400,7 @@ void CGatewayMainProcess::OnMsg_6104(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
     pReply->SendTo(pMsg->m_dwSessionID, FALSE);
 }
 
-void CGatewayMainProcess::OnMsg_6105(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_6105(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     BYTE byCount;
     *pMsg >> byCount;
@@ -417,7 +418,7 @@ void CGatewayMainProcess::OnMsg_6105(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 }
 
 // 0xA106: BYTE count, then (BYTE farm, DWORD address) per FarmManager.
-void CGatewayMainProcess::OnMsg_6106(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_6106(CMsg* pMsg, DWORD, DWORD_PTR, CMassiveMsg*)
 {
     const size_t nAddresses = g_listFarmManagerAddr.size();
     BYTE byCount = (BYTE)(nAddresses > 255 ? 255 : nAddresses);
@@ -438,7 +439,7 @@ void CGatewayMainProcess::OnMsg_6106(CMsg* pMsg, DWORD, DWORD, CMassiveMsg*)
 // Login results (context: the CERTIFY_PARAM of the login)
 
 // {DWORD, BYTE result}: 1 the account needs a captcha; otherwise BYTE error, mapped to 0xA102.
-void CGatewayMainProcess::OnMsg_A200(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_A200(CMsg* pMsg, DWORD, DWORD_PTR dwContext, CMassiveMsg*)
 {
     DWORD dwValue;
     BYTE byResult;
@@ -449,7 +450,7 @@ void CGatewayMainProcess::OnMsg_A200(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
         return;
     if (byResult == 1)
     {
-        RequestIBUVImage(pParam);
+        RequestIBUVImage(this, pParam);
         return;
     }
 
@@ -504,7 +505,7 @@ void CGatewayMainProcess::OnMsg_A200(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
 // {string ID, BYTE kind, BYTE close, DWORD failures, DWORD maximum}: kind 0 wrong password
 // (0xA102 {2, 1, failures, maximum}), kind 1 wrong captcha (0xA323 {2, failures, maximum} and a
 // new image unless the session is closed).
-void CGatewayMainProcess::OnMsg_A111(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_A111(CMsg* pMsg, DWORD, DWORD_PTR dwContext, CMassiveMsg*)
 {
     CERTIFY_PARAM* pParam = (CERTIFY_PARAM*)dwContext;
     std::string strID;
@@ -552,7 +553,7 @@ void CGatewayMainProcess::OnMsg_A111(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
         }
         else
         {
-            RequestIBUVImage(pParam);
+            RequestIBUVImage(this, pParam);
         }
     }
     else
@@ -563,7 +564,7 @@ void CGatewayMainProcess::OnMsg_A111(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
 
 // {string ID}: the account is valid; the login goes to the AgentServer chosen for it (0x6203
 // relayed), or fails with 0xA102 {2, 6} when there is no route.
-void CGatewayMainProcess::OnMsg_A112(CMsg* pMsg, DWORD, DWORD dwContext, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_A112(CMsg* pMsg, DWORD, DWORD_PTR dwContext, CMassiveMsg*)
 {
     CERTIFY_PARAM* pParam = (CERTIFY_PARAM*)dwContext;
     std::string strID;
@@ -579,7 +580,7 @@ void CGatewayMainProcess::OnMsg_A112(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
     pLogin->WriteBytes(&pParam->b41, 1);
     pLogin->WriteBytes(&pParam->w26C, 2);
     pLogin->WriteBytes(&pParam->dw270, 4);
-    if (RelayMsgToBody_6008(this, pLogin, pParam->pAgentBody->wID, 0, 0, (DWORD)pParam))
+    if (RelayMsgToBody_6008(this, pLogin, pParam->pAgentBody->wID, 0, 0, (DWORD_PTR)pParam))
         return;
 
     CMsg* pReply = g_pBSNet->AllocMsg(TRUE);
@@ -603,7 +604,7 @@ void CGatewayMainProcess::OnMsg_A112(CMsg* pMsg, DWORD, DWORD dwContext, CMassiv
 
 // 0xA306 (massive): BYTE result (2: failed), then the module versions and the patch files of the
 // DivisionManager, each as (record, BYTE more)... after a first BYTE more.
-void CGatewayMainProcess::OnMsg_A306(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
+void CGatewayMainProcess::OnMsg_A306(CMsg*, DWORD, DWORD_PTR, CMassiveMsg* pMassive)
 {
     BYTE b;
     *pMassive >> b;
@@ -637,7 +638,7 @@ void CGatewayMainProcess::OnMsg_A306(CMsg*, DWORD, DWORD, CMassiveMsg* pMassive)
 }
 
 // Relayed: reloads the notices, answers 0xA307.
-void CGatewayMainProcess::OnMsg_6307(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_6307(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     CArticleManager_ReloadFromDB();
     CMsg* pReply = g_pBSNet->AllocMsg(FALSE);
@@ -646,7 +647,7 @@ void CGatewayMainProcess::OnMsg_6307(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiv
 }
 
 // Relayed: the patch files are ready; closed sessions are cleaned up, state 4, 0xA309 {1}.
-void CGatewayMainProcess::OnMsg_6308(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_6308(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     g_pBSNet->CleanupDisconnectedSessions();
     g_pServerApp->SetServerState(4);
@@ -659,7 +660,7 @@ void CGatewayMainProcess::OnMsg_6308(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiv
 }
 
 // Relayed {WORD shard}: reloads the service type of the shard (0: all), answers 0xA312 {1}.
-void CGatewayMainProcess::OnMsg_6312(CMsg* pMsg, DWORD dwRelayID, DWORD, CMassiveMsg*)
+void CGatewayMainProcess::OnMsg_6312(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR, CMassiveMsg*)
 {
     WORD wShardID;
     *pMsg >> wShardID;

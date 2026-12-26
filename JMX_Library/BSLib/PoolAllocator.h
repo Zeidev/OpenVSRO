@@ -66,7 +66,7 @@ public:
 #if _MSC_VER >= 1900
             throw std::bad_alloc();   // build.cmd DIFF=1: no bad_alloc(const char*) any more
 #else
-            throw std::bad_alloc(NULL);
+            throw BS_BAD_ALLOC();
 #endif
         }
         return static_cast<pointer>(CPoolAlloc<true>::Allocate(n * sizeof(T)));

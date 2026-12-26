@@ -1,5 +1,7 @@
 #include "KeepAlive.h"
 
+#include <vector>
+
 #include "BSNet/NetEngine.h"
 #include "BSNet/SockSystem.h"
 
@@ -11,40 +13,56 @@ void CNetEngine::AddKeepAliveEntry(const KEEPALIVE_ENTRY* pEntry)
 }
 
 // KeepAlive_TryConnect (0x481a30).
+// Not as in the original, which held m_csKeepAlive for the whole walk (NET-012): the blocking
+// connect stalled every close of a connected session, and ConnectSockAddr locks the session table
+// while CSessionTable::Close locks the two in the other order, so a link that closed at the wrong
+// moment stopped the engine for good.
 void CNetEngine::TryKeepAliveConnect()
 {
-    KeepAliveList pending;
+    typedef std::vector<KEEPALIVE_ENTRY> KeepAliveVector;
+    KeepAliveVector vecConnect;
     {
         CSingleLockBS lock(&m_csKeepAlive, TRUE);
-        for (KeepAliveList::iterator it = m_listKeepAlive.begin(); it != m_listKeepAlive.end(); )
+        for (KeepAliveList::iterator it = m_listKeepAlive.begin(); it != m_listKeepAlive.end();
+             ++it)
         {
-            KeepAliveList::iterator current = it++;
-            if (!current->dwSessionID)
-                pending.splice(pending.end(), m_listKeepAlive, current);
+            if (!it->dwSessionID)
+                vecConnect.push_back(*it);
         }
     }
-    while (!pending.empty())
+
+    for (KeepAliveVector::iterator itTry = vecConnect.begin(); itTry != vecConnect.end(); ++itTry)
     {
-        KEEPALIVE_ENTRY& e = pending.front();
-        CSockStream* pSock = m_ConnectPool.Alloc();
-        const sockaddr* pBindAddr = e.Bind.sin_addr.s_addr ? (const sockaddr*)&e.Bind : NULL;
-        if (pSock && pSock->Connect(pBindAddr, (const sockaddr*)&e.To))
+        const KEEPALIVE_ENTRY& e = *itTry;
+        DWORD dwSessionID = ConnectSockAddr((const sockaddr*)&e.To,
+                                            e.Bind.sin_addr.s_addr ? (const sockaddr*)&e.Bind
+                                                                   : NULL,
+                                            e.dwTaskID, 0);
+        StoreKeepAliveResult(&e, dwSessionID);
+
+        // A session that closed before its number was stored did not clear the entry.
+        if (dwSessionID && !m_SessionTable.FindSession(dwSessionID))
+            ClearKeepAliveSession(dwSessionID);
+    }
+}
+
+// The result of one connect goes to the first open entry of the same target.
+void CNetEngine::StoreKeepAliveResult(const KEEPALIVE_ENTRY* pTried, DWORD dwSessionID)
+{
+    CSingleLockBS lock(&m_csKeepAlive, TRUE);
+    for (KeepAliveList::iterator it = m_listKeepAlive.begin(); it != m_listKeepAlive.end(); ++it)
+    {
+        KEEPALIVE_ENTRY& e = *it;
+        if (e.dwSessionID || !e.IsSameTarget(*pTried))
+            continue;
+
+        if (dwSessionID)
         {
-            // Publish the entry before a concurrent close can clear its new session ID.
-            // Close also takes the session table lock before the keep-alive lock.
-            CSingleLockBS tableLock(&m_SessionTable.m_cs, TRUE);
-            DWORD dwTask = e.dwTaskID ? e.dwTaskID : m_Config.aSocket[SOCK_ROLE_CONNECTED].dwSessionParam;
-            e.dwSessionID = m_SessionTable.CreateNewSession(pSock, dwTask);
-            if (e.dwSessionID)
-            {
-                e.nFailCount = 0;
-                CSingleLockBS lock(&m_csKeepAlive, TRUE);
-                m_listKeepAlive.splice(m_listKeepAlive.end(), pending, pending.begin());
-                continue;
-            }
+            e.dwSessionID = dwSessionID;
+            e.nFailCount = 0;
+            return;
         }
-        if (pSock)
-            pSock->ReleaseToConnectPool(this);
+
         if (++e.nFailCount < 0)
             e.nFailCount = 0;
         if (e.nFailCount > 15)
@@ -57,8 +75,7 @@ void CNetEngine::TryKeepAliveConnect()
                          pTo[0], pTo[1], pTo[2], pTo[3], htons(e.To.sin_port),
                          pBind[0], pBind[1], pBind[2], pBind[3]);
         }
-        CSingleLockBS lock(&m_csKeepAlive, TRUE);
-        m_listKeepAlive.splice(m_listKeepAlive.end(), pending, pending.begin());
+        return;
     }
 }
 

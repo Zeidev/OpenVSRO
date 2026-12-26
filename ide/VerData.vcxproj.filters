@@ -4,4 +4,14 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\Plugins\ModulePatch\VerData\VerData.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\JMX_CommonServers\Tools\ServiceManager\Plugins\ModulePatch\VerData\VerDataTables.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\JMX_CommonServers\Tools\ServiceManager\Plugins\ModulePatch\VerData\VerData.def" />
+    <None Include="..\JMX_CommonServers\Tools\ServiceManager\Plugins\ModulePatch\VerData\VerData.rc" />
+  </ItemGroup>
 </Project>

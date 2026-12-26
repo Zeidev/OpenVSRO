@@ -19,7 +19,6 @@
 #include "ServerFramework/ServerBody.h"
 #include "ServerFramework/ServerConfig.h"
 #include "ServerFramework/ServerDataExtern.h"
-#include "ServerFramework/ServerFrameWindow.h"
 #include "ServerFramework/ServerProcess.h"
 #include "ServerFramework/Trigger.h"
 
@@ -178,10 +177,10 @@ bool CGlobalManager::RegisterMainProcessTask()
         && g_pBSNet->StartProactorWorkers(GM_TASK_SLAVE, 1, -1, 0, 0, NULL) != FALSE;
 }
 
-int CGlobalManager::OnSecurityDescriptionRow(DWORD dwQuery, DWORD)
+int CGlobalManager::OnSecurityDescriptionRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
-    DWORD dwTable = pQuery->m_dwParam;
+    DWORD_PTR dwTable = pQuery->m_dwParam;
     if (!pQuery->m_bRowFetched)
     {
         switch (dwTable)
@@ -380,8 +379,7 @@ bool CGlobalManager::OnLocalDataInitialized()
         LogPrintf(0x2000000, "User Validation History Mgr Initialize Failed!!!");
         return false;
     }
-    if (g_pServerFrameWindow)
-        g_pServerFrameWindow->m_dwDumpFlags |= SERVER_DUMP_MSG_USAGE;
+    g_dwServerDumpFlags |= SERVER_DUMP_MSG_USAGE;
     SetServerState(4);
     g_setNotifyBody.erase(g_pSelfBody->wParentID);
     MonitorGraph_AddCounterLocked(GM_COUNTER_CONTENT_USER, "ContentUser", NewCounter(0));

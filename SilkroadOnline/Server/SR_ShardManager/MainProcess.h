@@ -64,7 +64,7 @@ class AQ_Base;
 class CMainProcess;
 
 #define SHARD_MSG_HANDLER(name) \
-    void name(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext, \
+    void name(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext, \
               ServerFramework::CMassiveMsg* pMassive)
 
 // The main process of SR_ShardManager (task SHARD_TASK_MAIN, 0x423E4 bytes, g_pMainProcess
@@ -84,14 +84,14 @@ public:
     virtual ~CMainProcess();                                                    // 1
 
     // vf03 (0x40d7c0): the message loop with the scheduler tick after every pass.
-    virtual DWORD Run(volatile LONG* pbStop, int nIndex);                      // 3
+    virtual DWORD Run(volatile LONG* pbStop, INT_PTR nIndex);                      // 3
     // vf06 (0x40d190): the framework handlers and the table g_aMainProcessHandler.
     virtual void InitMsgHandlers();                                             // 6
     // vf09 (0x40dda0): an unknown packet of a server is skipped; one of a user disconnects it.
-    virtual void OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    virtual void OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                 ServerFramework::CMassiveMsg* pMassive);        // 9
     // vf17 (0x40f670): a relay started here failed.
-    virtual void OnRelayFailed(WORD wOpcode, DWORD dwContext);                  // 17
+    virtual void OnRelayFailed(WORD wOpcode, DWORD_PTR dwContext);                  // 17
     // vf42 (0x40df00): CClientManager::OnServerDisconnected.
     virtual void OnCordClosed(SERVER_CORD* pCord, SERVER_BODY* pPeer);         // 42
     // vf43 (0x4123d0, SM_main2)
@@ -293,15 +293,15 @@ public:
     DWORD SendSuspectedUserCommand(std::vector<DWORD>* pvecJID, DWORD dwCommand);
 };
 
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_pMainTask) == 0x400CC);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_StringCheck) == 0x400D0);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClientManager) == 0x421B8);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClimateManager) == 0x422F8);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_pOverlapProcessTask) == 0x42308);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_ShardInfo) == 0x42310);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_dwLoopTick) == 0x423BC);
-C_ASSERT(FIELD_OFFSET(CMainProcess, m_Timers) == 0x423C4);
-C_ASSERT(sizeof(CMainProcess) == 0x423E4);
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_pMainTask) == BS_LAYOUT(0x400CC, 0x400C8));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_StringCheck) == BS_LAYOUT(0x400D0, 0x400CC));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClientManager) == BS_LAYOUT(0x421B8, 0x421B4));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_ClimateManager) == BS_LAYOUT(0x422F8, 0x422F4));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_pOverlapProcessTask) == BS_LAYOUT(0x42308, 0x42304));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_ShardInfo) == BS_LAYOUT(0x42310, 0x4230C));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_dwLoopTick) == BS_LAYOUT(0x423BC, 0x423B8));
+C_ASSERT(FIELD_OFFSET(CMainProcess, m_Timers) == BS_LAYOUT(0x423C4, 0x423C0));
+C_ASSERT(sizeof(CMainProcess) == BS_LAYOUT(0x423E4, 0x423E0));
 
 // 0x8A88F8
 #define g_pMainProcess (CSingletonT<CMainProcess>::ms_pInstance)

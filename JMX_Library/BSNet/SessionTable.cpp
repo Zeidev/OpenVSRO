@@ -53,7 +53,7 @@ void CSessionTable::CloseAll()
 }
 
 // CNetEngine::FindSession (0x4800c0).
-CSession* CSessionTable::FindSession(DWORD dwID)
+CSession* CSessionTable::FindSession(DWORD_PTR dwID)
 {
     CSingleLockBS lock(&m_cs, TRUE);
     return dwID < m_vecSessions.size() ? m_vecSessions[dwID] : NULL;

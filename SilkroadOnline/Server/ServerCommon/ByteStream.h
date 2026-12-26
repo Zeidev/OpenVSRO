@@ -5,6 +5,7 @@
 #include <string>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/WireCheck.h"
 
 // The bounded byte stream the instance records are written to / read from (the ByteStream_*
 // functions of the analysis). Reject incomplete fields before touching the buffer.
@@ -29,6 +30,7 @@ public:
     template <class T>
     CByteStream& Write(T value)
     {
+        BS_WIRE_TYPE(T);
         RequireWrite((int)sizeof(T));
         *(T*)(m_pBuffer + m_nWritePos) = value;
         m_nWritePos += sizeof(T);
@@ -43,6 +45,14 @@ public:
         m_nWritePos += wSize;
         return *this;
     }
+
+#ifdef OPENVSRO_WIRE_CHECK
+    template <class T> CByteStream& WriteBytes(const T* pData, WORD wSize)
+    {
+        BS_WIRE_TYPE(T);
+        return WriteBytes((const void*)pData, wSize);
+    }
+#endif
 
     // 0x445ea0: WORD length (lstrlenA), then the characters.
     CByteStream& WriteString(const char* psz)
@@ -61,6 +71,7 @@ public:
     template <class T>
     CByteStream& Read(T& value)
     {
+        BS_WIRE_TYPE(T);
         RequireRead((int)sizeof(T));
         value = *(T*)(m_pBuffer + m_nReadPos);
         m_nReadPos += sizeof(T);

@@ -143,18 +143,18 @@ public:
     // OnMsg_B91F 0x41cdd0, vf09 0x41cd60.
     COneByOneProcessor();
     virtual ~COneByOneProcessor();                                      // 1 (0x41cb40)
-    virtual DWORD Run(volatile LONG* pbStop, int nIndex);               // 3
+    virtual DWORD Run(volatile LONG* pbStop, INT_PTR nIndex);               // 3
     virtual void InitMsgHandlers();                                     // 6
     // vf09 (0x41cd60): logs the opcode.
-    virtual void OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    virtual void OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                 ServerFramework::CMassiveMsg* pMassive);        // 9
 
     // 0x41cdd0: DWORD 1 -> OnCashResult_B91F.
-    void OnMsg_B91F(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    void OnMsg_B91F(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                     ServerFramework::CMassiveMsg* pMassive);
 
     // 0x41cd90: DWORD 1 -> OnCashRequest.
-    void OnMsg_791F(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    void OnMsg_791F(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                     ServerFramework::CMassiveMsg* pMassive);
     // 0x41ce10: {BYTE operation, request}: 0 registers, 0xFF cancels.
     void OnCashRequest(CMsg* pMsg);
@@ -196,7 +196,7 @@ public:
     static void __stdcall PostMsg(CMsg* pMsg);              // 0x413E90
 };
 
-C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_bBusy) == 0x400BC);
+C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_bBusy) == BS_LAYOUT(0x400BC, 0x400B8));
 C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_aStart) == 0x400C0);
 C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_aComplete) == 0x400D0);
 C_ASSERT(FIELD_OFFSET(COneByOneProcessor, m_mapJob) == 0x400E0);

@@ -583,7 +583,7 @@ void CContentUserManager::RemoveAll()
 // Stage rows so an unsuccessful refresh preserves the active admission limits.
 typedef std::vector<FRANCHISE_IP_ROW> FranchiseIPRows;
 
-int CContentUserManager::OnFranchiseIPRow(DWORD dwQuery, DWORD)
+int CContentUserManager::OnFranchiseIPRow(DWORD_PTR dwQuery, DWORD_PTR)
 {
     CDBQuery* pQuery = (CDBQuery*)dwQuery;
     FRANCHISE_IP_ROW* pRow = (FRANCHISE_IP_ROW*)pQuery->m_pBuffer;

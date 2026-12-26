@@ -25,7 +25,7 @@ public:
     }
 
     // sub_88A730: the weapon of the equipped weapon type.
-    static int GiveWeapon(IGObj* pPlayer)
+    static INT_PTR GiveWeapon(IGObj* pPlayer)
     {
         return QTutorial2_GiveEuWeapon(pPlayer);
     }

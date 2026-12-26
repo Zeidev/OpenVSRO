@@ -5,6 +5,7 @@
 #include <string>
 
 #include "BSLib/BSDebug.h"
+#include "BSLib/WireCheck.h"
 
 // Network message. One object is both the overlapped I/O request and the packet buffer.
 //
@@ -110,6 +111,38 @@ public:
     // Raw writes throw int 0. Reads use the framework-specific MSG_READ_FAILED.
     void WriteBytes(const void* pSrc, WORD wLen);
     void ReadBytes(void* pDst, WORD wLen);
+#ifdef OPENVSRO_WIRE_CHECK
+    BS_WIRE_RAW_OVERLOADS(void, WriteBytes, ReadBytes, WORD)
+#endif
+
+    // A pointer in a message between two tasks of the same process (overlapped jobs, the image
+    // requests of the gateway): 4 bytes in the x86 build as in the original, 8 in the x64 build.
+    // Never for a message that leaves the process.
+    template <typename T> void WritePointer(T* p)
+    {
+        WriteBytes((const void*)&p, sizeof(p));
+    }
+
+    template <typename T> void ReadPointer(T*& p)
+    {
+        ReadBytes((void*)&p, sizeof(p));
+    }
+
+    // A DWORD of a packet in a pointer-sized variable (the parameters of jobs and events hold
+    // an ID or a pointer): 4 bytes in every build.
+    void WriteDword(DWORD_PTR dwValue)
+    {
+        DWORD dw = (DWORD)dwValue;
+        WriteBytes((const void*)&dw, 4);
+    }
+
+    CMsg& ReadDword(DWORD_PTR& dwValue)
+    {
+        DWORD dw = 0;
+        Read(dw);
+        dwValue = dw;
+        return *this;
+    }
 
     // CMsg::CopyPayloadFrom (SR_ShardManager 0x41b5a0, not linked by the earlier modules):
     // appends the unread part of pSrc (nMode 1) or its whole payload (other values) and marks
@@ -119,6 +152,7 @@ public:
     // Use the framework read exception so the dispatch loop can reject a short message.
     template <typename T> CMsg& Read(T& v)
     {
+        BS_WIRE_TYPE(T);
         if (m_bReadForward)
         {
             if (m_wReadPos + sizeof(T) > m_wWritePos)
@@ -137,6 +171,7 @@ public:
     // GlobalManager 0x40e2a0, inlined in application code).
     template <typename T> T ReadForwardOnly()
     {
+        BS_WIRE_TYPE(T);
         if (m_wReadPos + sizeof(T) > m_wWritePos)
             MSG_READ_FAILED();
         T v = *(T*)(m_pData + m_wReadPos);
@@ -147,6 +182,7 @@ public:
     // Reads from the end of the payload and shrinks the size field.
     template <typename T> void PopBack(T& v)
     {
+        BS_WIRE_TYPE(T);
         if (m_wWritePos - MSG_HEADER_SIZE < (int)sizeof(T))
             MSG_READ_FAILED();
         m_wWritePos -= sizeof(T);
@@ -156,7 +192,8 @@ public:
 
     template <typename T> CMsg& Write(const T& v)
     {
-        WriteBytes(&v, sizeof(T));
+        BS_WIRE_TYPE(T);
+        WriteBytes((const void*)&v, sizeof(T));
         return *this;
     }
 

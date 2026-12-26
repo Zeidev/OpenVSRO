@@ -41,7 +41,7 @@ BOOL Winsock_LoadAcceptExFuncs()
 
     GUID guidAcceptEx = WSAID_ACCEPTEX;
     if (WSAIoctl(s, SIO_GET_EXTENSION_FUNCTION_POINTER, &guidAcceptEx, sizeof(GUID),
-                 &g_pfnAcceptEx, 4, &cbBytes, NULL, NULL) == SOCKET_ERROR)
+                 &g_pfnAcceptEx, sizeof(g_pfnAcceptEx), &cbBytes, NULL, NULL) == SOCKET_ERROR)
     {
         hModule = LoadLibraryA("mswsock.dll");
         if (!hModule)
@@ -54,7 +54,8 @@ BOOL Winsock_LoadAcceptExFuncs()
     {
         GUID guidSockaddrs = WSAID_GETACCEPTEXSOCKADDRS;
         if (WSAIoctl(s, SIO_GET_EXTENSION_FUNCTION_POINTER, &guidSockaddrs, sizeof(GUID),
-                     &g_pfnGetAcceptExSockaddrs, 4, &cbBytes, NULL, NULL) == SOCKET_ERROR)
+                     &g_pfnGetAcceptExSockaddrs, sizeof(g_pfnGetAcceptExSockaddrs), &cbBytes, NULL,
+                     NULL) == SOCKET_ERROR)
         {
             if (!hModule)
                 hModule = LoadLibraryA("mswsock.dll");
@@ -70,7 +71,8 @@ BOOL Winsock_LoadAcceptExFuncs()
     {
         GUID guidTransmitFile = WSAID_TRANSMITFILE;
         if (WSAIoctl(s, SIO_GET_EXTENSION_FUNCTION_POINTER, &guidTransmitFile, sizeof(GUID),
-                     &g_pfnTransmitFile, 4, &cbBytes, NULL, NULL) == SOCKET_ERROR)
+                     &g_pfnTransmitFile, sizeof(g_pfnTransmitFile), &cbBytes, NULL,
+                     NULL) == SOCKET_ERROR)
         {
             if (!hModule)
                 hModule = LoadLibraryA("mswsock.dll");

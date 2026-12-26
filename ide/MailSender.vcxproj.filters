@@ -4,4 +4,11 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
   </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\JMX_CommonServers\Tools\ServiceManager\Plugins\SR_UserPunishment\MailSender\MailSender.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\JMX_CommonServers\Tools\ServiceManager\Plugins\SR_UserPunishment\MailSender\MailSender.def" />
+    <None Include="..\JMX_CommonServers\Tools\ServiceManager\Plugins\SR_UserPunishment\MailSender\MailSender.rc" />
+  </ItemGroup>
 </Project>

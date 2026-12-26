@@ -1,48 +1,50 @@
 @echo off
-rem Builds targets of targets.py (the build description) with Ninja and the repository's own
-rem toolchain.
+rem Builds targets of targets.py (the build description) with Ninja and one of the toolchains of
+rem toolchain\env.cmd: Visual Studio 2026 (MSVC v145) by default, or the VC++ 2005 SP1 of the
+rem original binaries.
 rem
-rem   build.cmd                 the libraries ("all")
-rem   build.cmd gameserver      SR_GameServer.exe
-rem   build.cmd servers         every server exe
-rem   build.cmd FAST=1 client   sro_client.exe without /GL and /LTCG, into build\fast
-rem   build.cmd clean client    a clean sro_client.exe
+rem   build.cmd                       the libraries ("all")
+rem   build.cmd gameserver            SR_GameServer.exe
+rem   build.cmd servers               every server exe
+rem   build.cmd client                sro_client.exe (needs DXSDK_LIB, docs\INSTALL.md)
+rem   build.cmd FAST=1 client         the same without /GL /LTCG, below build\fast
+rem   build.cmd TOOLSET=vc80 servers  with VC++ 2005 SP1, below build\vc80
+rem   build.cmd ARCH=x64 servers gameserver gfxfilemanager      64-bit servers, below build\x64
+rem   build.cmd NO_UI=1 servers gameserver    servers without any window code, below build\noui
+rem   build.cmd tests                 the tests (tests\*.cpp), run with it
+rem   build.cmd clean                 deletes the output folder of the configuration
 rem
-rem NAME=VALUE arguments are options of targets.py (FAST, OUT, DXSDK_LIB, CLIENT_RES,
-rem LAUNCHER_RES, CLIENT_UI_LANGUAGE, CLIENT_DEFAULT_LANGUAGE, SECURITY_CONSTANTS, DB_FETCH_SINGLE_ROW,
-rem OPENVSRO_RELEASE, CRASH_REPORT_URL, AGENT_XTRAP_DETECTION_OFF), the others are targets. tools\gen_ninja.py writes
-rem build\build.ninja (FAST=1: build\fast\build.ninja) from targets.py when it is missing or the
-rem options changed, and runs toolchain\ninja\ninja.exe on it; the build file writes itself again
-rem when targets.py changes. "clean" deletes the configuration's output folder.
+rem Options are NAME=VALUE arguments (targets.py OPTIONS). tools\gen_ninja.py writes
+rem <output folder>\build.ninja from targets.py when it is missing or the options changed, and
+rem runs toolchain\ninja\ninja.exe on it; the build file writes itself again when targets.py
+rem changes.
 rem
-rem Needs toolchain\msvc8sp1 and toolchain\ninja (tools\setup.ps1 fetches both), Python on PATH
-rem and, for the client, DXSDK_LIB - toolchain\local.cmd sets that, and tools\setup.ps1 writes it.
+rem Needs the toolchain, toolchain\ninja (tools\setup.ps1 fetches it), Python on PATH and, for the
+rem client, DXSDK_LIB - toolchain\local.cmd sets that, and tools\setup.ps1 writes it.
 rem
-rem setlocal restores the current directory as well, so no pushd/popd is needed: cmd keeps
-rem reading this file from the directory it was started in.
+rem setlocal restores the current directory and the environment as well, so no pushd/popd is
+rem needed: cmd keeps reading this file from the directory it was started in.
 setlocal
 cd /d "%~dp0"
-rem DIFF=1 builds with the VC++ 14.43 toolchain of the 2026 sro_client.exe instead
-rem (toolchain\msvc143, toolchain\fetch_msvc143.py), into build\diff.
-echo.%*| findstr /i /r /c:"\<DIFF=" >nul && goto vc143
-if not exist "toolchain\msvc8sp1\VC\bin\cl.exe" (
-    echo [build.cmd] The VC++ 2005 SP1 toolchain is missing.
-    echo [build.cmd] Run: powershell -ExecutionPolicy Bypass -File tools\setup.ps1
+rem The toolchain is chosen before Python runs: TOOLSET= and ARCH= are read here too. cmd splits
+rem arguments at "=", so the value is the next argument (gen_ninja.py parses all of them from %*).
+set "ALL_ARGS=%*"
+:args
+if "%~1"=="" goto toolchain
+if /i "%~1"=="TOOLSET" set "TOOLSET=%~2"
+if /i "%~1"=="ARCH" set "ARCH=%~2"
+shift
+goto args
+:toolchain
+call "%~dp0toolchain\env.cmd" "%TOOLSET%" "%ARCH%" || (
+    echo [build.cmd] The toolchain is not ready ^(docs\INSTALL.md^).
     exit /b 1
 )
-call "toolchain\env.cmd"
-goto python
-:vc143
-if not exist "toolchain\msvc143\VC\Tools\MSVC\14.43.34808\bin\Hostx64\x86\cl.exe" (
-    echo [build.cmd] The VC++ 14.43 toolchain is missing. Run: python -I toolchain\fetch_msvc143.py
-    exit /b 1
-)
-call "toolchain\env143.cmd"
-:python
+rem vcvarsall.bat may change the directory (VSCMD_START_DIR).
+cd /d "%~dp0"
 where python >nul 2>nul || (
     echo [build.cmd] Python is not on PATH as "python" ^(docs\INSTALL.md^).
     exit /b 1
 )
-rem cmd splits arguments at "=", so gen_ninja.py parses them from %*.
-python -I tools\gen_ninja.py --build %*
+python -I tools\gen_ninja.py --build %ALL_ARGS%
 exit /b %ERRORLEVEL%

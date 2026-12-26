@@ -59,9 +59,9 @@ public:
     // DB row triggers of OnLocalDataInitialized, provided by the certification part:
     // _ModuleVersion / _ModuleVersionFile rows (0x404da0), _PrivilegedIP rows (0x404eb0) and
     // the second address set (0x404ef0, not used by the queries).
-    int OnModuleVersionRow(DWORD dwQuery, DWORD dwUnused);
-    int OnPrivilegedIPRow(DWORD dwQuery, DWORD dwUnused);
-    int OnPrivilegedIPRow2(DWORD dwQuery, DWORD dwUnused);
+    int OnModuleVersionRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
+    int OnPrivilegedIPRow(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
+    int OnPrivilegedIPRow2(DWORD_PTR dwQuery, DWORD_PTR dwUnused);
 
 public:
     // Server.cfg "LastFullVersion_<module>": the oldest client version that may still be
@@ -103,10 +103,10 @@ struct CERTIFIER_PROCESS_POOL
     CCriticalSectionBS          csStat;         // +1C
 };
 
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, mapTask) == 0x8);
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, dwElapsedSum) == 0x14);
-C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, csStat) == 0x1C);
-C_ASSERT(sizeof(CERTIFIER_PROCESS_POOL) == 0x58);
+C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, mapTask) == BS_LAYOUT(0x8, 0xC));
+C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, dwElapsedSum) == BS_LAYOUT(0x14, 0x18));
+C_ASSERT(FIELD_OFFSET(CERTIFIER_PROCESS_POOL, csStat) == BS_LAYOUT(0x1C, 0x20));
+C_ASSERT(sizeof(CERTIFIER_PROCESS_POOL) == BS_LAYOUT(0x58, 0x5C));
 
 extern CERTIFIER_PROCESS_POOL g_CertifierProcessPool;
 
@@ -121,7 +121,7 @@ struct DOWNLOAD_SERVER_LIST
     ServerBodyList::iterator    itNext;         // +C
 };
 
-C_ASSERT(sizeof(DOWNLOAD_SERVER_LIST) == 0x14);
+C_ASSERT(sizeof(DOWNLOAD_SERVER_LIST) == BS_LAYOUT(0x14, 0x18));
 
 extern DOWNLOAD_SERVER_LIST g_DownloadServerList;
 

@@ -25,7 +25,7 @@ void CMsgPool::DumpEntries(int nThreshold)
     CountMap mapCount;
     FILE* pFile = NULL;
     DWORD nLines = 0;
-    PFN_DUMP pfnDump = (PFN_DUMP)(DWORD_PTR)m_dw4;
+    PFN_DUMP pfnDump = (PFN_DUMP)m_dw4;
     if (!pfnDump)
         return;
 
@@ -152,7 +152,7 @@ void CMsgPool::DumpEntries()
 {
     typedef std::map<DWORD, DWORD> CountMap;
     CountMap mapCount;
-    PFN_DUMP pfnDump = (PFN_DUMP)(DWORD_PTR)m_dw4;
+    PFN_DUMP pfnDump = (PFN_DUMP)m_dw4;
     if (!pfnDump)
         return;
 

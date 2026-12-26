@@ -203,7 +203,7 @@ WORD CGObjPC::PickItemIntoInventory(CGItem* pItem, STORAGE_UPDATE* pUpdate)
     if (pItem->PickUp(bySlot, (CGObjChar*)this) == 1)
     {
         // CGItem +0x14C, the owner (slot 321)
-        if ((DWORD)pItem->m_pOwner)
+        if ((DWORD_PTR)pItem->m_pOwner)
             BSAssertFail();
         pUpdate->m_adwParam[0] = 1;
         GetSingleton_CGame()->RemoveObject(GObj_Cast(pItem));
@@ -238,7 +238,7 @@ WORD CGObjPC::DropInventoryItem(STORAGE_UPDATE* pUpdate)
     if (!pObj->CanDrop())
         return 0x1838;
 
-    pUpdate->m_adwParam[1] = (DWORD)pItem;
+    pUpdate->m_adwParam[1] = (DWORD_PTR)pItem;
     pUpdate->m_adwParam[2] = pObj->m_dwGameID;
     pUpdate->m_adwParam[3] = pObj->GetRefObjID();
     pInventory->PopItem(pUpdate->m_bySrcSlot);
@@ -300,7 +300,7 @@ void CParamElementCategory::Init(int nKind)
     m_fValue = 0.0f;
 }
 
-void CParamElementCategory::Set(DWORD dwKey, float fValue)
+void CParamElementCategory::Set(DWORD_PTR dwKey, float fValue)
 {
     ParamElementMap::iterator it = m_mapElement.find(dwKey);
     if (it == m_mapElement.end())
@@ -318,7 +318,7 @@ void CParamElementCategory::Set(DWORD dwKey, float fValue)
     }
 }
 
-BYTE CParamElementCategory::Remove(DWORD dwKey)
+BYTE CParamElementCategory::Remove(DWORD_PTR dwKey)
 {
     ParamElementMap::iterator it = m_mapElement.find(dwKey);
     if (it == m_mapElement.end())
@@ -358,7 +358,7 @@ float CParamElementCategory::Calc()
     return m_fValue;
 }
 
-float CParamElementCategory::Get(DWORD dwKey)
+float CParamElementCategory::Get(DWORD_PTR dwKey)
 {
     ParamElementMap::iterator it = m_mapElement.find(dwKey);
     if (it == m_mapElement.end())
@@ -431,7 +431,7 @@ void CParam::Reset()
     m_mapLink.clear();
 }
 
-void CParam::SetModifier(int nKind, DWORD dwKey, float fValue)
+void CParam::SetModifier(int nKind, DWORD_PTR dwKey, float fValue)
 {
     if (m_fNeutral == fValue)
         return;
@@ -464,11 +464,11 @@ void CParam::UpdateLinks()
     for (ParamLinkMap::iterator it = m_mapLink.begin(); it != m_mapLink.end(); ++it)
     {
         float fValue = GetValue();
-        it->second.pTarget->SetModifier(it->second.nKind, (DWORD)this, fValue);
+        it->second.pTarget->SetModifier(it->second.nKind, (DWORD_PTR)this, fValue);
     }
 }
 
-BYTE CParam::Remove(DWORD dwKey)
+BYTE CParam::Remove(DWORD_PTR dwKey)
 {
     BYTE bRemoved = 0;
     for (int i = 0; i < PARAM_CATEGORY_COUNT; ++i)
@@ -551,7 +551,7 @@ void CParam::Calc()
     }
 }
 
-float CParam::GetBaseModifier(DWORD dwKey)
+float CParam::GetBaseModifier(DWORD_PTR dwKey)
 {
     if (!m_apCategory[PARAM_CATEGORY_BASE])
         return 0.0f;

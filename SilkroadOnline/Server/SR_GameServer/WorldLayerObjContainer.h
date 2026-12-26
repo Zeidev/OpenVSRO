@@ -197,9 +197,9 @@ public:
 
 C_ASSERT(sizeof(WorldMapMap) == 0xC);
 
-C_ASSERT(sizeof(RegionMap::iterator) == 8);
+C_ASSERT(sizeof(RegionMap::iterator) == BS_LAYOUT(8, 12));
 
-C_ASSERT(sizeof(CMap) == 0x28);
+C_ASSERT(sizeof(CMap) == BS_LAYOUT(0x28, 0x2C));
 
 // ---------------------------------------------------------------------------------------------
 // The data 0xCD7DF0 (dynamic initializer sub_5301F0, exit sub_530020): entries by region ID,
@@ -377,7 +377,7 @@ public:
 
     // sub_5375D0 (block in ebx; CRgnObject::vf08): the linked blocks of regions of type 2 or
     // more into *pOut (after the navigation data's slot 7 for the block).
-    DWORD CollectObjectRegionBlocks(MsgBlockVector* pOut);
+    DWORD_PTR CollectObjectRegionBlocks(MsgBlockVector* pOut);
 };
 
 C_ASSERT(sizeof(CMsgBlockObject) == 0x58);

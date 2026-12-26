@@ -82,7 +82,7 @@ BOOL EDA_SpawnGObj::Write(CMsg* pMsg)
     // Not in the original (fix): all four bytes, as Read takes them; the original writes one.
     pMsg->WriteBytes(&m_dw270, 4);
     pMsg->WriteBytes(&m_by274, 1);
-    pMsg->WriteBytes(&m_dw278, 4);
+    pMsg->WriteDword(m_dw278);
     return TRUE;
 }
 
@@ -136,7 +136,7 @@ BOOL EDA_SpawnGObj::Read(CMsg* pMsg)
     *pMsg >> m_w26E;
     *pMsg >> m_dw270;
     *pMsg >> m_by274;
-    *pMsg >> m_dw278;
+    pMsg->ReadDword(m_dw278);
     return TRUE;
 }
 

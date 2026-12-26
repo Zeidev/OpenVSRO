@@ -610,7 +610,7 @@ int LuaStartDayLimit(lua_State* L)
 int LuaGetStep(lua_State* L)
 {
     sQuestScriptBlock& block = Block();
-    const BYTE* pData = (const BYTE*)(DWORD_PTR)block.m_pPlayer->GetQuestData(block.m_dwQuestID);
+    const BYTE* pData = (const BYTE*)block.m_pPlayer->GetQuestData(block.m_dwQuestID);
     g_QuestScriptState.PushNumber((double)*pData);
     return 1;
 }
@@ -953,7 +953,7 @@ int LuaSendQuestEventMessage(lua_State* L)
 {
     IGObj* pPlayer = Block().m_pPlayer;
     const char* pszText = ArgStr(1);
-    pPlayer->SendQuestEventMessage((DWORD)(DWORD_PTR)pszText, 1, 0);
+    pPlayer->SendQuestEventMessage((DWORD_PTR)pszText, 1, 0);
     return 0;
 }
 
@@ -968,7 +968,7 @@ int LuaQuestShowMenu(lua_State* L)
     const char* pszAnswer = ArgStr(4);
     ArgNum(5);
     QuestScript::GetMenuContext(pPlayer)->m_dwPage = (DWORD)nPage;
-    pPlayer->ShowMenu(dwQuestID, 4, (DWORD)(DWORD_PTR)pszText, (DWORD)(DWORD_PTR)&pszAnswer, 1,
+    pPlayer->ShowMenu(dwQuestID, 4, (DWORD_PTR)pszText, (DWORD_PTR)&pszAnswer, 1,
                       g_pQuestScriptData->m_Block.m_adwNPCHandler[0], 0, 0);
     return 0;
 }
@@ -993,7 +993,7 @@ int LuaQuestShowMenuCommon(lua_State* L)
         nCount = 5;
     for (int i = 0; i < nCount; ++i)
         apszAnswer[i] = pQuest->m_apszAnswer[i + nFirst];
-    pPlayer->ShowMenu(dwQuestID, 4, (DWORD)(DWORD_PTR)pszText, (DWORD)(DWORD_PTR)apszAnswer,
+    pPlayer->ShowMenu(dwQuestID, 4, (DWORD_PTR)pszText, (DWORD_PTR)apszAnswer,
                       (DWORD)nCount, g_pQuestScriptData->m_Block.m_adwNPCHandler[(int)dHandler], 0,
                       0);
     return 0;
@@ -1008,7 +1008,7 @@ int LuaQuestShowRewardWindow(lua_State* L)
     const char* pszText = ArgStr(3);
     int nHandler = ArgInt(4);
     QuestScript::GetMenuContext(pPlayer)->m_dwPage = (DWORD)nPage;
-    pPlayer->ShowRewardWindow(dwQuestID, 4, (DWORD)(DWORD_PTR)pszText,
+    pPlayer->ShowRewardWindow(dwQuestID, 4, (DWORD_PTR)pszText,
                               g_pQuestScriptData->m_Block.m_adwNPCHandler[nHandler]);
     return 0;
 }
@@ -1057,7 +1057,7 @@ int LuaCheckEntranceCondition(lua_State* L)
         g_QuestScriptState.PushNumber(0.0);
         return 1;
     }
-    DWORD dwState = (DWORD)pQuest->CallSlot93((DWORD)(DWORD_PTR)pPlayer);
+    DWORD dwState = (DWORD)pQuest->CallSlot93((DWORD_PTR)pPlayer);
     g_QuestScriptState.PushNumber((double)dwState);
     return 1;
 }
@@ -1112,7 +1112,7 @@ int LuaQuestSetDeleteHandler(lua_State* L)
     const char* pszKind = ArgStr(2);
     IGObj* pPlayer = Block().m_pPlayer;
     sBasicQuestHandlers* pHandlers =
-        (sBasicQuestHandlers*)(DWORD_PTR)pPlayer->GetVolatileQuestData(dwQuestID);
+        (sBasicQuestHandlers*)pPlayer->GetVolatileQuestData(dwQuestID);
     if (IsKey("UNIQUE_DEAD", pszKind))
         pPlayer->UnregisterEventHandler(pHandlers->m_dw54);
     return 0;
@@ -1128,10 +1128,10 @@ int LuaQuestSetStartHandler(lua_State* L)
     double dValue = ArgNum(4);
     IGObj* pPlayer = Block().m_pPlayer;
     sBasicQuestHandlers* pHandlers =
-        (sBasicQuestHandlers*)(DWORD_PTR)pPlayer->GetVolatileQuestData(dwQuestID);
+        (sBasicQuestHandlers*)pPlayer->GetVolatileQuestData(dwQuestID);
     if (IsKey("UNIQUE_DEAD", pszKind))
     {
-        pHandlers->m_dw54 = (DWORD)(DWORD_PTR)pPlayer->RegisterEventHandler(
+        pHandlers->m_dw54 = (DWORD_PTR)pPlayer->RegisterEventHandler(
             (DWORD)nEvent, dwQuestID, (DWORD)(__int64)dValue);
     }
     return 0;
@@ -1245,7 +1245,7 @@ int LuabSetPayQuest(lua_State* L)
     {
         pData->m_byPayStep = 1;
         pPlayer->SaveQuestNow(dwQuestID);
-        if (pQuest->CallSlot65((DWORD)(DWORD_PTR)pObject, pPlayer))
+        if (pQuest->CallSlot65((DWORD_PTR)pObject, pPlayer))
             nResult = 1;
     }
     g_QuestScriptState.PushNumber((double)nResult);
@@ -1262,7 +1262,7 @@ int LuaGObjAppearedInSight(lua_State* L)
     CBasicQuest* pQuest = FindQuestByID((DWORD)(__int64)dID);
     if (!pQuest)
         return 0;
-    pQuest->CallSlot70((DWORD)(DWORD_PTR)pObject, (DWORD)(DWORD_PTR)pPlayer);
+    pQuest->CallSlot70((DWORD_PTR)pObject, (DWORD_PTR)pPlayer);
     return 0;
 }
 
@@ -1312,7 +1312,7 @@ int LuaCheckQuestAchieveCondition(lua_State* L)
         g_QuestScriptState.PushNumber(0.0);
         return 1;
     }
-    int nResult = pQuest->CallSlot59((DWORD)(DWORD_PTR)pPlayer);
+    int nResult = pQuest->CallSlot59((DWORD_PTR)pPlayer);
     g_QuestScriptState.PushNumber((double)nResult);
     return 1;
 }
@@ -1340,10 +1340,10 @@ int LuaSetAbortQuest(lua_State* L)
     pData->m_w0C = (WORD)nW0C;
     pData->m_bStarted = (BYTE)nStarted;
     pPlayer->SaveQuestNow(dwQuestID);
-    pQuest->CallSlot63((DWORD)(DWORD_PTR)pPlayer);
+    pQuest->CallSlot63((DWORD_PTR)pPlayer);
     if (pQuest->Get300())
     {
-        pQuest->CallSlot70(0, (DWORD)(DWORD_PTR)pPlayer);
+        pQuest->CallSlot70(0, (DWORD_PTR)pPlayer);
         sQuestCondition* pCond = pQuest->Get308();
         if (pCond->m_nRepeatMax > 0 && pCond->m_nRepeatLeft < pCond->m_nRepeatMax)
             ++pCond->m_nRepeatLeft;
@@ -1385,7 +1385,7 @@ int LuaInQuireSameItem(lua_State* L)
     const char* pszCodeName = ArgStr(2);
     int n3 = ArgInt(3);
     double d4 = ArgNum(4);
-    int nResult = pPlayer->InquireSameItem((DWORD)n1, (DWORD)(DWORD_PTR)pszCodeName, (DWORD)n3,
+    int nResult = pPlayer->InquireSameItem((DWORD)n1, (DWORD_PTR)pszCodeName, (DWORD)n3,
                                            (DWORD)(int)d4, 1);
     g_QuestScriptState.PushNumber((double)nResult);
     return 1;
@@ -1545,15 +1545,16 @@ int LuaMobSpawn(lua_State* L)
     DWORD dwAngle = (WORD)(int)fAngle;
     GOBJ_POSITION pos;
     const DWORD* pdwWorld = (const DWORD*)pPlayer->GetWorldID(&pos);
-    IGObj* pMob = (IGObj*)(DWORD_PTR)g_pEventGameServer->SpawnMonster(
-        pdwWorld, 1, *(const DWORD*)(pRefObj + 0x08), dwAI, place, dwAngle, fRadius, NULL, byKind);
+    IGObj* pMob = (IGObj*)g_pEventGameServer->SpawnMonster(
+        pdwWorld, 1, (DWORD)((const RefObjCommon*)pRefObj)->ID, dwAI, place, dwAngle, fRadius, NULL,
+            byKind);
     int nResult = 0;
     if (pMob)
     {
         COnDead* pDead = new COnDead;
         pMob->GetEventHandlers()->AddHandler(0, 2, pDead, NULL);
         pMob->SetChangeObjActiveState();
-        *(DWORD*)pValue = (DWORD)(DWORD_PTR)pMob;
+        *(DWORD_PTR*)pValue = (DWORD_PTR)pMob;
         pPlayer->SetWorldLayerData(pszName, pValue);
         nResult = 1;
     }
@@ -1594,14 +1595,14 @@ sQuestReward::sQuestReward()
 // vf01 (0x869640). The text buffer is 260 bytes; StringCchPrintfA gets 0x100.
 int COnDead::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObject = 0;
-    DWORD dwPlayer = 0;
-    pArg->Read(&dwObject, 4);
-    pArg->Read(&dwPlayer, 4);
+    DWORD_PTR dwObject = 0;
+    DWORD_PTR dwPlayer = 0;
+    pArg->Read(&dwObject, sizeof(dwObject));
+    pArg->Read(&dwPlayer, sizeof(dwPlayer));
     char szText[260];
     StringCchPrintfA(szText, 0x100, "HandlerOnDead_%s()", g_pEventGameServer->GetQuestName(346));
-    Block().m_pPlayer = (IGObj*)(DWORD_PTR)dwPlayer;
-    Block().m_pObject = (IGObj*)(DWORD_PTR)dwObject;
+    Block().m_pPlayer = (IGObj*)dwPlayer;
+    Block().m_pObject = (IGObj*)dwObject;
     FindQuestByID(346);
     if (!g_QuestScriptState.DoString(szText))
         BSAssertFail();
@@ -1612,13 +1613,13 @@ int COnDead::Handle(CGameEventArg* pArg)
 // binary (0 here). The text buffer is 260 bytes; StringCchPrintfA gets 0x100.
 int COnUpdate::Handle(CGameEventArg* pArg)
 {
-    DWORD dwPlayer = 0;
-    pArg->Read(&dwPlayer, 4);
+    DWORD_PTR dwPlayer = 0;
+    pArg->Read(&dwPlayer, sizeof(dwPlayer));
     if (!dwPlayer)
         return 2;
     char szText[260];
     StringCchPrintfA(szText, 0x100, "HandlerOnUpdate_%s()", g_pEventGameServer->GetQuestName(346));
-    Block().m_pPlayer = (IGObj*)(DWORD_PTR)dwPlayer;
+    Block().m_pPlayer = (IGObj*)dwPlayer;
     FindQuestByID(346);
     if (!g_QuestScriptState.DoString(szText))
         BSAssertFail();
@@ -1629,12 +1630,12 @@ int COnUpdate::Handle(CGameEventArg* pArg)
 // binary); its low DWORD is compared.
 int COnLeaveWorld::Handle(CGameEventArg* pArg)
 {
-    DWORD dwPlayer = 0;
-    pArg->Read(&dwPlayer, 4);
-    IGObj* pPlayer = (IGObj*)(DWORD_PTR)dwPlayer;
+    DWORD_PTR dwPlayer = 0;
+    pArg->Read(&dwPlayer, sizeof(dwPlayer));
+    IGObj* pPlayer = (IGObj*)dwPlayer;
     if (*(const DWORD*)pPlayer->GetWorldLayerData("QNO_CH_HWAN_1_1_Step") <= 4)
     {
-        sBasicQuestData* pData = (sBasicQuestData*)(DWORD_PTR)pPlayer->GetQuestData(346);
+        sBasicQuestData* pData = (sBasicQuestData*)pPlayer->GetQuestData(346);
         if (pData)
         {
             pData->m_bStarted = 0;
@@ -1650,9 +1651,9 @@ int COnLeaveWorld::Handle(CGameEventArg* pArg)
 // buffer is 256 bytes; StringCchPrintfA gets 0x100.
 int COnEnterWorld::Handle(CGameEventArg* pArg)
 {
-    DWORD dwPlayer = 0;
-    pArg->Read(&dwPlayer, 4);
-    IGObj* pPlayer = (IGObj*)(DWORD_PTR)dwPlayer;
+    DWORD_PTR dwPlayer = 0;
+    pArg->Read(&dwPlayer, sizeof(dwPlayer));
+    IGObj* pPlayer = (IGObj*)dwPlayer;
     GOBJ_POSITION pos;
     pPlayer->GetWorldID(&pos);
     const char* pszName = g_pEventGameServer->GetQuestName(346);
@@ -1661,7 +1662,7 @@ int COnEnterWorld::Handle(CGameEventArg* pArg)
     StringCchPrintfA(szText, 0x100, "HandlerOnEnterWorld_%s(%d)", pszName, wWorld);
     Block().m_pPlayer = pPlayer;
     pPlayer->GetWorldLayerEventHandlers();
-    Block().m_dwHandlers = (DWORD)(DWORD_PTR)m_pHandlers;
+    Block().m_dwHandlers = (DWORD_PTR)m_pHandlers;
     g_QuestScriptState.DoString(szText);
     Unlink();
     return 0;
@@ -1678,14 +1679,14 @@ int COnInstanceInvitaionAnswered::Handle(CGameEventArg* /*pArg*/)
 // 0x100. The binary reads the world ID into the object's local (its value is already copied).
 int COnSetupQuest::Handle(CGameEventArg* pArg)
 {
-    DWORD dwObject = 0;
+    DWORD_PTR dwObject = 0;
     DWORD dwQuestID = 0;
-    pArg->Read(&dwObject, 4);
+    pArg->Read(&dwObject, sizeof(dwObject));
     pArg->Read(&dwQuestID, 4);
     if (dwQuestID != 346)
         return 2;
     const char* pszName = g_pEventGameServer->GetQuestName(346);
-    IGObj* pObject = (IGObj*)(DWORD_PTR)dwObject;
+    IGObj* pObject = (IGObj*)dwObject;
     GOBJ_POSITION pos;
     WORD wWorld = pObject->GetWorldID(&pos)->wGameWorldID;
     char szText[260];
@@ -1724,7 +1725,7 @@ int LuaForceComplete(lua_State* L)
         IGObj* pUser = (IGObj*)it->second;
         if (!pUser)
             continue;
-        sBasicQuestData* pData = (sBasicQuestData*)(DWORD_PTR)pUser->GetQuestData(dwQuestID);
+        sBasicQuestData* pData = (sBasicQuestData*)pUser->GetQuestData(dwQuestID);
         if (!pData)
             continue;
         pData->m_byRewardKey = 1;
@@ -1788,7 +1789,7 @@ int LuaQuestChk(lua_State* L)
     }
     if (bAllDead == 1)
     {
-        IGObj* pBoss = (IGObj*)(DWORD_PTR)*(DWORD*)pPlayer->GetWorldLayerData(pszBoss);
+        IGObj* pBoss = (IGObj*)*(DWORD_PTR*)pPlayer->GetWorldLayerData(pszBoss);
         if (pBoss && pBoss->GetLifeState() != 3 &&
             *(DWORD*)pPlayer->GetWorldLayerData(pszState) < 3)
         {
@@ -1799,7 +1800,7 @@ int LuaQuestChk(lua_State* L)
             __int64* pState = pPlayer->GetWorldLayerData(pszState);
             *(DWORD*)pState = 4;
             pPlayer->SetWorldLayerData(pszState, pState);
-            pPlayer->SendQuestEventMessage((DWORD)(DWORD_PTR)pszText, 1, 0);
+            pPlayer->SendQuestEventMessage((DWORD_PTR)pszText, 1, 0);
         }
     }
     g_QuestScriptState.PushNumber((double)byResult);
@@ -1814,7 +1815,7 @@ int LuaSetUpdateQuestTimeLimit(lua_State* L)
     int nStep = ArgInt(1);
     IGObj* pPlayer = Block().m_pPlayer;
     DWORD dwQuestID = g_pQuestScriptData->m_dw758;
-    sBasicQuestData* pData = (sBasicQuestData*)(DWORD_PTR)pPlayer->GetQuestData(dwQuestID);
+    sBasicQuestData* pData = (sBasicQuestData*)pPlayer->GetQuestData(dwQuestID);
     if (!pData)
         return 0;
     CBasicQuest* pQuest = FindQuestByID(dwQuestID);
@@ -1836,7 +1837,7 @@ int LuaLocalTimer(lua_State* L)
 {
     DWORD dwQuestID = g_pQuestScriptData->m_dw758;
     IGObj* pPlayer = Block().m_pPlayer;
-    sBasicQuestData* pData = (sBasicQuestData*)(DWORD_PTR)pPlayer->GetQuestData(dwQuestID);
+    sBasicQuestData* pData = (sBasicQuestData*)pPlayer->GetQuestData(dwQuestID);
     CBasicQuest* pQuest = FindQuestByID(dwQuestID);
     if (!pQuest)
         return 0;
@@ -1866,7 +1867,7 @@ int LuaSetPayStep(lua_State* L)
     int nQuestID = ArgInt(1);
     int nStep = ArgInt(2);
     IGObj* pPlayer = Block().m_pPlayer;
-    ((sBasicQuestData*)(DWORD_PTR)pPlayer->GetQuestData((DWORD)nQuestID))->m_byPayStep = (BYTE)nStep;
+    ((sBasicQuestData*)pPlayer->GetQuestData((DWORD)nQuestID))->m_byPayStep = (BYTE)nStep;
     return 0;
 }
 
@@ -1899,7 +1900,7 @@ int LuaDelItemEXT(lua_State* L)
     double dArg6 = ArgNum(5);
     DWORD dwResult = 0;
     // The BYTE goes in a DWORD whose upper bytes are a stack value in the original.
-    pPlayer->DelItem_EXT((DWORD)nArg1, bySlot, (DWORD)nCount, (DWORD)(DWORD_PTR)&dwResult,
+    pPlayer->DelItem_EXT((DWORD)nArg1, bySlot, (DWORD)nCount, (DWORD_PTR)&dwResult,
                          (DWORD)nArg5, (DWORD)(int)dArg6);
     return 0;
 }

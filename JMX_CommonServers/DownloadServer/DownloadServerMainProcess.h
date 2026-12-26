@@ -32,13 +32,13 @@ public:
     // introduction and the keep-alive; every other handler (patch relay, acks, certification,
     // status) is cord-only. Overrides the framework dispatch (vtable slot 8). Overriding an
     // existing virtual does not change the layout.
-    virtual void Dispatch(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    virtual void Dispatch(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                           ServerFramework::CMassiveMsg* pMassive);              // 8
     // The opcodes a non-cord (client) session may send to the download server.
     static bool IsClientRequestAllowed(WORD wOpcode);
     // OnSessionCreated_EnforceUserLimit (0x4014b0): with a USER_LIMIT, an accepted session
     // that makes the accepted client count exceed it is closed instead of being set up.
-    virtual void OnSessionCreated(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    virtual void OnSessionCreated(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                   ServerFramework::CMassiveMsg* pMassive);       // 30
     // OnGlobalManagerCord_Send6306 (0x4015d0): the cord to the GlobalManager is up: the patch
     // file data is dropped and 0x6306 asks the GlobalManager for it again.
@@ -48,13 +48,13 @@ public:
     virtual void OnFileFailed(DWORD dwSessionID);                              // 48
 
     // 0xA306 (0x401640): the module version data of the DivisionManager, as in GatewayServer.
-    virtual void OnMsg_A306(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    virtual void OnMsg_A306(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                             ServerFramework::CMassiveMsg* pMassive);             // 49
     // OnMsg_6305_impl_StartPatchRelay (0x401820)
-    virtual void OnMsg_6305(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    virtual void OnMsg_6305(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                             ServerFramework::CMassiveMsg* pMassive);             // 50
     // OnMsg_6308_impl (0x401a70)
-    virtual void OnMsg_6308(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    virtual void OnMsg_6308(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                             ServerFramework::CMassiveMsg* pMassive);             // 51
 
 public:

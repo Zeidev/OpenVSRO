@@ -61,7 +61,7 @@ static void BroadcastWeather(CClimateManager* pMgr, bool bForce)
         }
         CMainProcess::BroadcastToGameServers(pMsg, NULL);
     }
-}
+}
 void CMainProcess::TickClimate()
 {
     BroadcastWeather(&m_ClimateManager, false);

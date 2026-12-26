@@ -64,11 +64,11 @@ public:
     virtual ~CShardMaintainer();                                        // 1 (0x430e80, 0x430e10)
 
     // 0x430fa0: handles the queue and drives the schedule until the stop flag is set.
-    virtual DWORD Run(volatile LONG* pbStop, int nIndex);               // 3
+    virtual DWORD Run(volatile LONG* pbStop, INT_PTR nIndex);               // 3
     // 0x430f50: the framework handlers and 0x380E.
     virtual void InitMsgHandlers();                                     // 6
     // 0x430f70: logs "CShardMaintainer::Unhandled Msg: 0x%x" with the opcode.
-    virtual void OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    virtual void OnUnhandledMsg(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                                 ServerFramework::CMassiveMsg* pMassive);  // 9
 
     // 0x4310d0 (from CShardManager::vf11): loads _DeletedChar, deletes what is due and starts
@@ -91,7 +91,7 @@ public:
     int DeleteCharPermanently(int* pnErrorCode, DeletedChar* pEntry);
 
     // 0x431bf0: subtype 2 revive, 4 temporarily deleted.
-    void OnMsg_380E(CMsg* pMsg, DWORD dwRelayID, DWORD dwContext,
+    void OnMsg_380E(CMsg* pMsg, DWORD dwRelayID, DWORD_PTR dwContext,
                     ServerFramework::CMassiveMsg* pMassive);
     // 0x431c30: _ReviveChar and 0x380E {WORD 3, JID, CharID, BYTE 1 | BYTE 2 WORD code}.
     void OnReviveChar(CMsg* pMsg);
@@ -123,12 +123,12 @@ public:
                                                    const CDateTime& dtDeleted);
 };
 
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_EntryPool) == 0x400BC);
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_dtNow) == 0x40118);
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_aBucket) == 0x40140);
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_listDelete) == 0x40164);
-C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_Schedule) == 0x40170);
-C_ASSERT(sizeof(CShardMaintainer) == 0x40184);
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_EntryPool) == BS_LAYOUT(0x400BC, 0x400B8));
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_dtNow) == BS_LAYOUT(0x40118, 0x40114));
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_aBucket) == BS_LAYOUT(0x40140, 0x4013C));
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_listDelete) == BS_LAYOUT(0x40164, 0x40160));
+C_ASSERT(FIELD_OFFSET(CShardMaintainer, m_Schedule) == BS_LAYOUT(0x40170, 0x4016C));
+C_ASSERT(sizeof(CShardMaintainer) == BS_LAYOUT(0x40184, 0x40180));
 
 // 0x8A8914
 #define g_pShardMaintainer (CSingletonT<CShardMaintainer>::ms_pInstance)

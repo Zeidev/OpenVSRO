@@ -200,6 +200,9 @@ int CUdpPingServer::OnRecv()
 // ---------------------------------------------------------------------------------------------
 // CUdpPingClient
 
+// The client sends its results to a window; no server uses it.
+#ifndef OPENVSRO_NO_UI
+
 CUdpPingClient::CUdpPingClient()
     : CUdpPingBase(1)
 {
@@ -364,3 +367,5 @@ int CUdpPingClient::OnRecv()
         }
     }
 }
+
+#endif // OPENVSRO_NO_UI

@@ -1,22 +1,27 @@
 #include "SR_GameServer/GameServer.h"
 
 #include <signal.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#ifndef OPENVSRO_NO_UI
 #include <shellapi.h>
+#endif
 #include <tlhelp32.h>
 
 #include "BSNet/IBSNet.h"
 #include "ServerFramework/LogQueue.h"
 #include "ServerFramework/ServerBody.h"
 #include "ServerFramework/ServerDataExtern.h"
-#include "ServerFramework/ServerFrameWindow.h"
 #include "ServerFramework/ServerProcess.h"
 #include "ServerCommon/ShardDB.h"
 #include "SR_GameServer/GameServerExtern.h"
 #include "SR_GameServer/MainProcess.h"
 #include "SR_GameServer/QuestManager.h"
+#ifndef OPENVSRO_NO_UI
+#include "ServerFramework/ServerFrameWindow.h"
 #include "SR_GameServer/DisplayWindow.h"
+#endif
 
 using namespace ServerFramework;
 
@@ -33,7 +38,15 @@ HANDLE g_hGameServerWatchdogThread;
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR lpCmdLine, int)
 {
     g_pServerApp = &g_GameServer;
-    return ServerFramework::CServerApp::Startup(hInstance, lpCmdLine);
+    int nResult = ServerFramework::CServerApp::Startup(hInstance, lpCmdLine);
+    // Not in the original, which returns here: the server is down and everything is saved, and the
+    // process ends without the destructors of the static objects. Their order is the linker's, and
+    // the triggers of a world layer that was still open went back to pools that were gone (a crash
+    // at every stop). The CRT runs no _onexit function either, so LogOnExit is left for what it
+    // is there for: an exit() in the running server.
+    fflush(NULL);
+    _exit(nResult);
+    return nResult;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -125,8 +138,20 @@ DWORD WINAPI CGameServer::EndlessLoopCheckerThread(LPVOID)
                 {
                     LogFile_AppendTimestampedLine(s_pszLoopLog,
                         "[Shutdown] endless loop or serious lag detected");
+#ifndef OPENVSRO_NO_UI
                     ShellExecuteA(NULL, "open", "userdump\\userdump.exe", "SR_GameServer.exe",
                                   NULL, SW_SHOW);
+#else
+                    char szUserDump[] = "userdump\\userdump.exe SR_GameServer.exe";
+                    STARTUPINFOA si = { sizeof(si) };
+                    PROCESS_INFORMATION pi;
+                    if (CreateProcessA(NULL, szUserDump, NULL, NULL, FALSE, 0, NULL, NULL, &si,
+                                       &pi))
+                    {
+                        CloseHandle(pi.hThread);
+                        CloseHandle(pi.hProcess);
+                    }
+#endif
                     do
                     {
                         Sleep(1000);
@@ -186,11 +211,14 @@ void __cdecl CGameServer::OnAbort(int)
 // ---------------------------------------------------------------------------------------------
 // CGameServer
 
+// Window mode only.
 bool CGameServer::OnWindowCreated()
 {
+#ifndef OPENVSRO_NO_UI
     CServerChildWindowBase* pView = DisplayWindow_New();
     static_cast<CDisplayWindow*>(pView)->Create(g_pServerFrameWindow->m_hInstance, g_pServerFrameWindow->GetHWnd());
     g_pServerFrameWindow->AddChildView(pView);
+#endif
     return true;
 }
 
