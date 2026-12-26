@@ -1286,7 +1286,7 @@ void CNIFOption::SaveOptions()
     // Not in the original (fix): 0x5F7CE0 writes and closes the registry key even when RegCreateKeyExA fails.
     HKEY hKey = NULL;
     DWORD dwDisposition = 0;
-    if ( RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_Game.m_settings.strRegistryKey.c_str(), 0, "", 0, KEY_ALL_ACCESS, NULL,
+    if ( RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_Game.m_settings.strRegistryKey.c_str(), 0, const_cast<char*>(""), 0, KEY_ALL_ACCESS, NULL,
                          &hKey, &dwDisposition) == ERROR_SUCCESS && hKey )
     {
         RegSetValueExA(hKey, "Option", 0, REG_BINARY, reinterpret_cast<const BYTE*>(&record), sizeof(record));

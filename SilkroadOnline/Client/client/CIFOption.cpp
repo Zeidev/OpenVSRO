@@ -279,7 +279,7 @@ void CIFOption::SaveOptions()
     memcpy(record.abOption, g_Game.m_abSilkCfgOption, sizeof(record.abOption));
     HKEY hKey;
     DWORD dwDisposition;
-    RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_Game.m_settings.strRegistryKey.c_str(), 0, "", 0, KEY_ALL_ACCESS, NULL,
+    RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_Game.m_settings.strRegistryKey.c_str(), 0, const_cast<char*>(""), 0, KEY_ALL_ACCESS, NULL,
                     &hKey, &dwDisposition);
     RegSetValueExA(hKey, "Option", 0, REG_BINARY, reinterpret_cast<const BYTE*>(&record), sizeof(record));
     RegCloseKey(hKey);

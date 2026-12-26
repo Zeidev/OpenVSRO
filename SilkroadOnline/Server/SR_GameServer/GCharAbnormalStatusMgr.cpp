@@ -367,7 +367,12 @@ void CGCharAbnormalStatusMgr::CureStatus(const DWORD* pdwCostByIndex,
     if (pdwMaxCount)
     {
         if (vecStatus.begin() != vecStatus.end())
-            std::random_shuffle(vecStatus.begin(), vecStatus.end());
+        {
+            // std::random_shuffle of the original's library (C++17 removed it): the same swaps
+            // from the same rand() sequence; fewer than 0x7FFF entries need one call each.
+            for (size_t n = 1; n < vecStatus.size(); ++n)
+                std::swap(vecStatus[n], vecStatus[(rand() & 0x7FFF) % (n + 1)]);
+        }
         if (dwCount > *pdwMaxCount)
             dwCount = *pdwMaxCount;
     }

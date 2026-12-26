@@ -183,7 +183,7 @@ def describe(b, o):
             b.pch = ('BSLib\\Pch.h', 'JMX_Library\\BSLib\\Pch.cpp')
         # x64 has no x87 code generation: it always computes in SSE2.
         CFLAGS += [] if x64 else ['/arch:IA32']
-        CFLAGS += ['/Zc:implicitNoexcept-', '/D_ITERATOR_DEBUG_LEVEL=1', '/D_CRT_SECURE_NO_WARNINGS',
+        CFLAGS += ['/std:c++20', '/Zc:implicitNoexcept-', '/D_ITERATOR_DEBUG_LEVEL=1', '/D_CRT_SECURE_NO_WARNINGS',
                    '/D_CRT_NONSTDC_NO_WARNINGS', '/D_WINSOCK_DEPRECATED_NO_WARNINGS',
                    '/I' + b.stl]
     CFLAGS += ['/FIBSLib\\Toolset.h', '/IJMX_Library', '/IJMX_ServerFramework',

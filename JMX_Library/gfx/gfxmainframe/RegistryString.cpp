@@ -6,7 +6,7 @@ int WriteRegistryDword(HKEY hRoot, const char* pszKey, const char* pszValue, DWO
 {
     HKEY hKey;
     DWORD dwDisposition;
-    if ( RegCreateKeyExA(hRoot, pszKey, 0, "", 0, KEY_ALL_ACCESS, NULL, &hKey, &dwDisposition) != ERROR_SUCCESS )
+    if ( RegCreateKeyExA(hRoot, pszKey, 0, const_cast<char*>(""), 0, KEY_ALL_ACCESS, NULL, &hKey, &dwDisposition) != ERROR_SUCCESS )
         return 0;
     RegSetValueExA(hKey, pszValue, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&dwValue), sizeof(dwValue));
     RegCloseKey(hKey);
@@ -39,7 +39,7 @@ int WriteRegistryString(HKEY hRoot, const char* pszKey, const char* pszValue, co
 {
     HKEY hKey;
     DWORD dwDisposition;
-    if ( RegCreateKeyExA(hRoot, pszKey, 0, "", 0, KEY_ALL_ACCESS, NULL, &hKey, &dwDisposition) != ERROR_SUCCESS )
+    if ( RegCreateKeyExA(hRoot, pszKey, 0, const_cast<char*>(""), 0, KEY_ALL_ACCESS, NULL, &hKey, &dwDisposition) != ERROR_SUCCESS )
         return 0;
     // The size excludes the terminator, as in the original.
     RegSetValueExA(hKey, pszValue, 0, REG_SZ, pData, (DWORD)strlen(reinterpret_cast<const char*>(pData)));

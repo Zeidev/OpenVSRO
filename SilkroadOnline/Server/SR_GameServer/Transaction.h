@@ -180,26 +180,21 @@ C_ASSERT(sizeof(trs_wait_response) == 0x54);
 // failure handlers sub_5CC8D0 / sub_5E0FA0, job in a register): the requester (+2C, a JID) gets
 // the error under the answer opcode when he is still online. One function per opcode in the
 // binary.
+// (The player is complete only after this header, so the send is in Transaction.cpp.)
+void WaitResponse_SendErrorTo(DWORD dwJID, WORD wOpcode, WORD wError);
+
 template <WORD wOpcode>
 void WaitResponse_SendError(trs_wait_response* pJob, WORD wError)
 {
-    CGObjPC* pPC = CGame::FindPCByJID(pJob->m_dwRequester);
-    if (pPC)
-        pPC->SendError(wOpcode, wError);
+    WaitResponse_SendErrorTo(pJob->m_dwRequester, wOpcode, wError);
 }
 
 // The same with the opcode chosen by the second parameter (+38): wOpcode1 when it is 1.
 template <WORD wOpcode1, WORD wOpcodeOther>
 void WaitResponse_SendErrorByParam2(trs_wait_response* pJob, WORD wError)
 {
-    CGObjPC* pPC = CGame::FindPCByJID(pJob->m_dwRequester);
-    if (pPC)
-    {
-        WORD wOpcode = wOpcode1;
-        if (pJob->m_dwParam2 != 1)
-            wOpcode = wOpcodeOther;
-        pPC->SendError(wOpcode, wError);
-    }
+    WaitResponse_SendErrorTo(pJob->m_dwRequester,
+                             pJob->m_dwParam2 != 1 ? wOpcodeOther : wOpcode1, wError);
 }
 
 // ---------------------------------------------------------------------------------------------

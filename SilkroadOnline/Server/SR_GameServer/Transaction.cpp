@@ -3164,3 +3164,11 @@ void trs_sm_gameworldjob::Dump()
 {
     DumpQueryType("trs_sm_gameworldjob [querytype: %d]", m_byQueryType);
 }
+
+// The send of the WaitResponse_SendError templates (Transaction.h).
+void WaitResponse_SendErrorTo(DWORD dwJID, WORD wOpcode, WORD wError)
+{
+    CGObjPC* pPC = CGame::FindPCByJID(dwJID);
+    if (pPC)
+        pPC->SendError(wOpcode, wError);
+}
