@@ -25,6 +25,9 @@ How it is written: describe() gets the builder b (tools\gen_ninja.py) and the op
   itself); without folders the object folder mirrors the source folder below obj. Calling it
   with source files returns their objects (and adds one compile per object); a source folder the
   compiler has no entry for is an error.
+  pch=False compiles without the precompiled header (MFC sources: afxwin.h must come before
+  windows.h), pch=(header, source) with another one than BSLib\Pch.h; a function gets the
+  source path and returns one of these.
 - b.lib(path, objects), b.link(path, flags, inputs, ...), b.command(...) add the other steps;
   the inputs of a link are written in their order, which is the link order.
 - b.alias(name, targets) names targets ("gateway" = bin\GatewayServer.exe); "all" is the default.
@@ -54,6 +57,9 @@ OPTIONS = {
     # (SR_GameServer: about 13 minutes of link). Everything goes to build\fast. For runtime
     # debugging, not for binary comparison.
     'FAST': None,
+    # The precompiled header of the v145 builds (JMX_Library\BSLib\Pch.h: Windows SDK, C++ library
+    # and, for the client, Direct3D). PCH=0 compiles without it, which shows a missing #include.
+    'PCH': '1',
     # Not for the originals: the servers without any window code (docs\LINUX.md). They always
     # run in console mode (Server.cfg ServerUI, ServerFramework\ServerConsole.h), as console
     # programs, and import no USER32, GDI32, SHELL32 or COMCTL32. Only the servers and
@@ -173,6 +179,8 @@ def describe(b, o):
         # /Zc:implicitNoexcept-: a destructor may throw, as in C++98 (a failed check in one would
         # end the process otherwise: destructors are noexcept since C++11).
         b.stl = out + '\\stl'
+        if o.PCH not in (None, '', '0'):
+            b.pch = ('BSLib\\Pch.h', 'JMX_Library\\BSLib\\Pch.cpp')
         # x64 has no x87 code generation: it always computes in SSE2.
         CFLAGS += [] if x64 else ['/arch:IA32']
         CFLAGS += ['/Zc:implicitNoexcept-', '/D_ITERATOR_DEBUG_LEVEL=1', '/D_CRT_SECURE_NO_WARNINGS',
@@ -508,7 +516,8 @@ def describe(b, o):
     # members of the shared ServerCommon headers (the game server's are under SR_GAMESERVER).
     cc = b.compiler(CFLAGS + SHARD_DEFS + ['/DSR_SHARDMANAGER', '/ISilkroadOnline\\Server'], OBJ, {
         'SilkroadOnline\\Server\\ServerCommon': 'ServerCommon',
-        'SilkroadOnline\\Server\\SR_ShardManager': 'SR_ShardManager'})
+        'SilkroadOnline\\Server\\SR_ShardManager': 'SR_ShardManager'},
+        pch=('SR_ShardManager\\Pch.h', 'SilkroadOnline\\Server\\SR_ShardManager\\Pch.cpp'))
     shard = {name: cc(lst) for name, lst in SHARD_PARTS}
     SHARD_SYSLIBS = server_syslibs(['kernel32.lib', 'user32.lib', 'wininet.lib', 'iphlpapi.lib', 'ws2_32.lib',
                                     'gdi32.lib', 'advapi32.lib', 'ole32.lib', 'odbc32.lib', 'comctl32.lib'])
@@ -540,7 +549,10 @@ def describe(b, o):
     GS_DEFS = ['/DJMX_FRAMEWORK_2011', '/DJMX_FRAMEWORK_2011_01', '/DJMX_FRAMEWORK_2011_08',
                '/DSR_GAMESERVER', r'/DSERVER_MODULE_NAME=\"SR_GameServer\"',
                r'/DSERVER_CONFIG_MODULE_NAME=\"SR_GameServer\"']
-    cc_gs = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], OBJ + '\\gs')
+    # The game's sources have a PCH with the game's headers, the shared libraries the plain one.
+    GS_PCH = ('SR_GameServer\\Pch.h', 'SilkroadOnline\\Server\\SR_GameServer\\Pch.cpp')
+    cc_gs = b.compiler(CFLAGS + GS_DEFS + ['/ISilkroadOnline\\Server'], OBJ + '\\gs',
+                       pch=lambda src: GS_PCH if src.startswith('SilkroadOnline\\') else True)
     lua = b.compiler(CFLAGS + GS_DEFS, OBJ + '\\gs')
     # The DLLs of the original's import table: ADVAPI32 GDI32 iphlpapi KERNEL32 ODBC32 ole32
     # SHELL32 (ShellExecuteA of the endless loop checker) USER32 WININET WS2_32. Unlike
@@ -645,11 +657,11 @@ def describe(b, o):
         'JMX_Library\\BSLib': 'BSLib', 'JMX_Library\\BSLib\\thread': 'BSLib',
         'JMX_Library\\BSLib\\file': 'BSLib', 'JMX_Library\\BSLib\\Util': 'BSLib',
         'JMX_Library\\BSLib\\NewSchedule': 'BSLib', 'JMX_Library\\BSLib\\DB': 'BSLib',
-        'JMX_Library\\BSNet': 'BSNet', 'JMX_Library\\BSNet\\security': 'BSNet'})
+        'JMX_Library\\BSNet': 'BSNet', 'JMX_Library\\BSNet\\security': 'BSNet'}, pch=False)
     LN_LIBS = [LN_LIBDIR + '\\BSNet.lib', LN_LIBDIR + '\\BSLib.lib']
     b.lib(LN_LIBS[1], lnlib(BSLIB + ['JMX_Library\\BSLib\\PoolSpinLock.cpp']))
     b.lib(LN_LIBS[0], lnlib(BSNET))
-    ln = b.compiler(LN_CFLAGS + LN_DEFS, LN_OBJ)
+    ln = b.compiler(LN_CFLAGS + LN_DEFS, LN_OBJ, pch=False)
     # zlib 1.1.4 (the official library sources in ThirdParty; the launcher's "inflate 1.1.4"
     # string): the file transfer manager uncompresses the received patch files with
     # uncompress(). The client links the same objects.
@@ -676,7 +688,7 @@ def describe(b, o):
     # (the current MFC needs Windows XP headers, afxv_w32.h)
     REPLACER_CFLAGS = CFLAGS if vc80 else [f.replace('=0x0500', '=0x0501') for f in CFLAGS]
     rc = b.compiler(REPLACER_CFLAGS, OBJ, {'SilkroadOnline\\Client\\Replacer': 'Replacer',
-                                  'JMX_Library\\BSNet\\security': 'Replacer\\BSNet'})
+                                  'JMX_Library\\BSNet\\security': 'Replacer\\BSNet'}, pch=False)
     REPLACER_RES = OBJ + '\\Replacer\\Replacer.res'
     b.command(REPLACER_RES, ['SilkroadOnline\\Client\\Replacer\\Replacer.rc',
                               'SilkroadOnline\\Client\\Replacer\\resource.h',

@@ -2,6 +2,7 @@
 # (upstream DIFF=1), never committed
 toolchain/msvc143/
 toolchain/msvc145/
+toolchain/d3dx/
 toolchain/ninja/
 toolchain/msvc8sp1/
 toolchain/_dl/

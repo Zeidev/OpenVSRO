@@ -13,6 +13,8 @@ targets.py describes the build (see its header); this script only turns it into 
   includes and rebuilds it when one changes. The source path stays relative to the repository
   root (cl puts it into __FILE__, the assert texts);
 - the command line belongs to every edge, so a changed flag or define rebuilds what it changes;
+- with the Visual Studio 2026 toolset every set of compiler flags gets a precompiled header with
+  the system headers (BSLib\Pch.h; Builder.finish_pch);
 - a lib / link with a long command line gets a response file; the manifest step (mt) runs in
   the link edge, after the link;
 - with the Visual Studio 2026 toolset the checked C++ library headers (tools\gen_stl.py) are
@@ -21,6 +23,7 @@ targets.py describes the build (see its header); this script only turns it into 
   itself again (with the same options) when targets.py or this script changes.
 Ninja creates the folder of every output, so no folder appears in targets.py.
 """
+import hashlib
 import importlib.util
 import json
 import os
@@ -32,6 +35,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGETS = 'targets.py'
 NINJA = os.path.join('toolchain', 'ninja', 'ninja.exe')
+PCH_MIN_SOURCES = 6   # fewer C++ sources than this do not pay for a precompiled header
 RSP_OVER = 7000   # command lines longer than this get a response file (cmd.exe takes 8191)
 
 
@@ -83,6 +87,8 @@ class Builder:
         self.order = []      # outputs in the order they were added
         self.aliases = {}    # name -> [targets]
         self.compiles = []   # (source, object, command without /showIncludes)
+        self.pch = None      # (header, source) of the precompiled header, None: no PCH
+        self.pch_sets = {}   # the flags of a compiler -> its C++ objects (finish_pch)
 
     def _add(self, output, edge):
         key = output.lower()
@@ -95,7 +101,7 @@ class Builder:
         self.order.append(output)
         return True
 
-    def compiler(self, flags, obj, folders=None):
+    def compiler(self, flags, obj, folders=None, pch=True):
         flags = list(flags)
 
         def compile_(sources):
@@ -115,9 +121,45 @@ class Builder:
                 if self._add(out, {'kind': 'cc', 'out': out, 'ins': [src],
                                    'cmd': cmd + ' /showIncludes ' + src}):
                     self.compiles.append((src, out, cmd + ' ' + src))
+                    use = pch(src) if callable(pch) else pch
+                    if use and self.pch and name.lower().endswith('.cpp'):
+                        key = (tuple(flags),) + (self.pch if use is True else use)
+                        self.pch_sets.setdefault(key, []).append(out)
                 objs.append(out)
             return objs
         return compile_
+
+    def finish_pch(self):
+        """One precompiled header for every set of compiler flags that enough C++ sources use (a
+        PCH is only valid for the flags and defines it was made with). The object cl writes along
+        with it holds the debug information of its types (/Z7), so it goes into every library
+        and link that has one of those sources."""
+        owner = {}      # object -> the object of its PCH
+        sets = [(k, o) for k, o in self.pch_sets.items() if len(o) >= PCH_MIN_SOURCES]
+        for (flags, header, source), objs in sets:
+            tag = hashlib.sha256(' '.join(flags + (header,)).encode('latin-1')).hexdigest()[:12]
+            folder = self.out + '\\pch\\' + tag
+            pch, pobj = folder + '\\Pch.pch', folder + '\\Pch_%s.obj' % tag
+            use = ' /FI%s /Yu%s /Fp%s' % (header, header, pch)
+            self._add(pobj, {'kind': 'cc', 'out': pobj, 'ins': [source], 'also': [pch],
+                             'cmd': ' '.join(['cl'] + list(flags)) + ' /FI%s /Yc%s /Fp%s /Fo%s /Fd%s\\'
+                                    ' /showIncludes %s' % (header, header, pch, pobj, folder, source)})
+            for out in objs:
+                edge = self.edges[out.lower()]
+                edge['cmd'] = edge['cmd'].replace(' /showIncludes ', use + ' /showIncludes ', 1)
+                edge['needs'] = [pch]
+                owner[out.lower()] = pobj
+        for edge in self.edges.values():
+            if edge.get('tool') not in ('lib', 'link'):
+                continue
+            extra = sorted({owner[i.lower()] for i in edge['ins'] if i.lower() in owner})
+            if extra:
+                edge['ins'] = edge['ins'] + extra
+                if edge['rsp'] is not None:
+                    edge['rsp'] += ' ' + ' '.join(extra)
+                else:       # the tool's own command is the first part ending the line or before &&
+                    line = edge['line']
+                    edge['cmd'] = edge['cmd'].replace(line, line + ' ' + ' '.join(extra), 1)
 
     def _tool(self, output, tool, args, ins, post=(), fail_msg=None, desc=None):
         seen = set()
@@ -128,7 +170,7 @@ class Builder:
             seen.add(i.lower())
         line = ' '.join(args)
         rsp = None
-        if len(line) > RSP_OVER:
+        if len(line) > RSP_OVER - 400:      # (finish_pch adds a few objects)
             rsp, line = line, '@%s.rsp' % output
         parts = ([('echo %s && exit 1' % fail_msg)] if fail_msg else []) + \
                 ['%s %s' % (tool, line)] + list(post)
@@ -136,7 +178,7 @@ class Builder:
         if len(parts) > 1:
             cmd = 'cmd /c ' + cmd
         self._add(output, {'kind': 'run', 'out': output, 'ins': ins, 'cmd': cmd, 'rsp': rsp,
-                           'desc': desc or tool.upper()})
+                           'desc': desc or tool.upper(), 'tool': tool, 'line': line})
 
     def lib(self, path, objs):
         self._tool(path, 'lib', ['/nologo', '/out:' + path] + objs, objs)
@@ -163,6 +205,7 @@ def describe(macros):
     mod.describe(b, opts)
     if not b.out or not b.toolchain:
         fail('targets.py sets no b.out / b.toolchain')
+    b.finish_pch()
     for name, targets in b.aliases.items():
         for t in targets:
             if t not in b.aliases and t.lower() not in b.edges:
@@ -208,7 +251,7 @@ def drop_old_objects(b, manifest):
     if not any(os.path.isdir(os.path.join(ROOT, b.out, sub)) for sub in ('obj', 'lib', 'bin')):
         return
     print('gen_ninja: %s was built with another compiler: building it again' % b.out)
-    for sub in ('obj', 'lib'):
+    for sub in ('obj', 'lib', 'pch'):
         shutil.rmtree(os.path.join(ROOT, b.out, sub), ignore_errors=True)
     for folder, _, names in os.walk(os.path.join(ROOT, b.out, 'bin')):
         for name in names:
@@ -250,7 +293,11 @@ def generate(macros):
         ins = ' '.join(ninja_path(b.edges[i.lower()]['out'] if i.lower() in b.edges else i)
                        for i in e['ins'])
         if e['kind'] == 'cc':
-            nj += ['build %s: cc %s' % (ninja_path(out), ins), '  cmd = ' + ninja_value(e['cmd'])]
+            also = ''.join(' ' + ninja_path(a) for a in e.get('also', ()))
+            needs = ''.join(' ' + ninja_path(n) for n in e.get('needs', ()))
+            nj += ['build %s%s: cc %s%s' % (ninja_path(out), also and ' |' + also, ins,
+                                            needs and ' |' + needs),
+                   '  cmd = ' + ninja_value(e['cmd'])]
             continue
         rule = 'run_rsp' if e['rsp'] is not None else 'run'
         nj += ['build %s: %s %s' % (ninja_path(out), rule, ins),
