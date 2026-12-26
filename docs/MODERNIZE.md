@@ -279,8 +279,8 @@ answers for all items and monsters.
 
 - **Packets between the servers** were not recorded. Their types have the same sizes
   (`check_packets.py`) and servers of different builds work together.
-- **Image code, XTrap and billing on x64.** There is no 64-bit `ImageTrans.dll`, `XTrap4Server.dll`
-  or billing DLL. Refusing the 32-bit ones was tested, working ones could not be.
+- **Image code, XTrap and billing on x64.** There is no 64-bit `XTrap4Server.dll` or billing
+  DLL. `ImageTrans.dll` builds for x64 from the source here, its images were not looked at there. Refusing the 32-bit ones was tested, working ones could not be.
 - **Certification server.** The Rust server in this repository was not built here (no Rust
   toolchain on the machine).
 - **Linux.** Nothing was compiled or run there. [LINUX.md](LINUX.md) lists what is missing.

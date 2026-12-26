@@ -4,9 +4,9 @@
 #
 #   vc80-x86       VC++ 2005 SP1, the compiler of the original binaries
 #   v145-x86       Visual Studio 2026, the default
-#   v145-x64       64-bit servers and GFXFileManager.dll
+#   v145-x64       64-bit servers, client and GFXFileManager.dll
 #   v145-*-noui    the servers without any window code
-#   packets        the packet types of an x86 and an x64 build have the same sizes
+#   packets        the packet types of an x86 and an x64 build have the same sizes and fields
 #   math           the game math of the three compilers against each other (tests/GameMath.cpp)
 #
 # Starting the servers needs databases and the game data, which are not in the repository:
@@ -95,7 +95,7 @@ jobs:
           - config: v145-x64
             options: ARCH=x64
             out: build/x64
-            targets: servers gameserver gfxfilemanager client
+            targets: servers gameserver gfxfilemanager client smc_all
             tests: tests gamemath
           - config: v145-x86-noui
             options: NO_UI=1

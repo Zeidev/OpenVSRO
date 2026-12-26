@@ -1,7 +1,7 @@
 # Builds the server executables (the certification / billing server CertificationServer.exe
 # included, built with the servers through build.cmd), the launcher, the client and
 # GFXFileManager.dll on every push to master (and on demand) with Visual Studio 2026 (MSVC v145,
-# x86; the windows-2025 runner image's Visual Studio, found by toolchain/env.cmd) through build.cmd
+# x86 and x64; the windows-2025 runner image's Visual Studio, found by toolchain/env.cmd) through build.cmd
 # (targets.py through Ninja, toolchain/fetch_ninja.ps1), uploads them as workflow artifacts and
 # publishes them as a release (vX.Y.Z, the patch number of the highest existing version + 1; one
 # asset per file, no PDBs) when every build succeeded.
@@ -173,7 +173,59 @@ jobs:
               build/bin/SMPlugins/ServerControl.dll
               build/bin/SMPlugins/UserControl.dll
               build/bin/SMPlugins/UserStatistics.dll
-    name: build (${{ matrix.target }})
+          # 64-bit (docs/MODERNIZE.md); the launcher and Replacer.exe are 32-bit only
+          - target: servers
+            group: Servers-x64
+            arch: x64
+            files: |
+              build/x64/bin/GatewayServer.exe
+              build/x64/bin/DownloadServer.exe
+              build/x64/bin/MachineManager.exe
+              build/x64/bin/CertificationServer.exe
+              build/x64/bin/ServerFrameworkRes.dll
+              build/x64/bin/FarmManager.exe
+              build/x64/bin/AgentServer.exe
+              build/x64/bin/GlobalManager.exe
+              build/x64/bin/SR_ShardManager.exe
+              build/x64/bin/ImageTrans.dll
+          - target: gameserver
+            group: GameServer-x64
+            arch: x64
+            files: build/x64/bin/SR_GameServer.exe
+          - target: gfxfilemanager
+            group: Client-x64
+            arch: x64
+            files: build/x64/bin/GFXFileManager.dll
+          - target: client
+            group: Client-x64
+            arch: x64
+            d3dx: true
+            files: build/x64/bin/sro_client.exe
+          - target: smc_all
+            group: SMC-x64
+            arch: x64
+            files: |
+              build/x64/bin/smc.exe
+              build/x64/bin/CommonGuiControl.dll
+              build/x64/bin/VerData.dll
+              build/x64/bin/MailSender.dll
+              build/x64/bin/SMPlugins/CAS.dll
+              build/x64/bin/SMPlugins/ConcurrentUserLog.dll
+              build/x64/bin/SMPlugins/IPBlock.dll
+              build/x64/bin/SMPlugins/ModulePatch.dll
+              build/x64/bin/SMPlugins/Notice.dll
+              build/x64/bin/SMPlugins/SR_Notice.dll
+              build/x64/bin/SMPlugins/SR_Scheduler.dll
+              build/x64/bin/SMPlugins/SR_Statistics.dll
+              build/x64/bin/SMPlugins/SR_UserData.dll
+              build/x64/bin/SMPlugins/SR_UserEdit.dll
+              build/x64/bin/SMPlugins/SR_UserLog.dll
+              build/x64/bin/SMPlugins/SR_UserPunishment.dll
+              build/x64/bin/SMPlugins/Security.dll
+              build/x64/bin/SMPlugins/ServerControl.dll
+              build/x64/bin/SMPlugins/UserControl.dll
+              build/x64/bin/SMPlugins/UserStatistics.dll
+    name: build (${{ matrix.target }}, ${{ matrix.arch || 'x86' }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
@@ -187,6 +239,9 @@ jobs:
           path: dxsdk
           key: ${{ env.DXSDK_CACHE }}
           fail-on-cache-miss: true
+      - name: Fetch D3DX for the 64-bit client (pinned)
+        if: matrix.d3dx
+        run: python -I toolchain\fetch_d3dx.py
       # The crash intake's minidump URL, compiled in as the default of every program
       # (targets.py CRASH_REPORT_URL, read by build.cmd from the environment): trimmed of stray
       # line breaks / spaces, masked, passed on through GITHUB_ENV; never echoed.
@@ -206,7 +261,7 @@ jobs:
         shell: cmd
         run: |
           if "${{ matrix.dxsdk }}"=="true" set "DXSDK_LIB=%GITHUB_WORKSPACE%\dxsdk"
-          build.cmd OPENVSRO_RELEASE=openvsro@${{ needs.version.outputs.tag }} ${{ matrix.target }}
+          build.cmd ARCH=${{ matrix.arch || 'x86' }} OPENVSRO_RELEASE=openvsro@${{ needs.version.outputs.tag }} ${{ matrix.target }}
       # Each exe / DLL with its PDB (next to it in build/bin) to the crash intake's symbol
       # endpoint. The PDBs are not part of the artifact or the release. Skipped without the
       # secrets (forks); a failed upload does not stop the release.
@@ -294,6 +349,12 @@ jobs:
             echo "One zip per part: Servers (CertificationServer.exe included), GameServer, Client"
             echo "(sro_client.exe, Silkroad.exe, Replacer.exe, GFXFileManager.dll) and SMC (smc.exe,"
             echo "CommonGuiControl.dll, VerData.dll, MailSender.dll, SMPlugins\\; start with \`smc.exe 1\`, see docs/INSTALL.md)."
+            echo
+            echo "The zips with \`-x64\` hold the 64-bit builds. 32-bit and 64-bit programs work together, but"
+            echo "a program and its DLLs must be of the same kind. The 64-bit client needs D3DX9_43.dll"
+            echo "(64-bit), which the DirectX End-User Runtimes of June 2010 install. The launcher and"
+            echo "Replacer.exe are 32-bit only. There is no 64-bit XTrap4Server.dll or billing DLL: with"
+            echo "those DLLs use the 32-bit AgentServer and GlobalManager. See docs/MODERNIZE.md."
             echo
             echo "No key is compiled in. Before starting the servers, put the keys of your setup into"
             echo "Server.cfg: \`SilkDataHashKey\` in the \`SR_GameServer\` block and \`CertifyUserKey\` in the"
