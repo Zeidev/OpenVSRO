@@ -107,7 +107,7 @@ class Types:
         if kind == 0x1001:                      # LF_MODIFIER
             return self.leaves(struct.unpack_from('<I', d, pos + 4)[0], base, depth)
         if kind == 0x1002:                      # LF_POINTER
-            size = struct.unpack_from('<I', d, pos + 8)[0] >> 13 & 0x3f
+            size = struct.unpack_from('<I', d, pos + 8)[0] >> 13 & 0x3f or 4   # VC++ 2005 writes 0
             return [(base, 'pointer', size)], size
         if kind == 0x1507:                      # LF_ENUM
             return self.leaves(struct.unpack_from('<I', d, pos + 8)[0], base, depth)

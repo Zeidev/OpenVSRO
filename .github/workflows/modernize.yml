@@ -95,7 +95,7 @@ jobs:
           - config: v145-x64
             options: ARCH=x64
             out: build/x64
-            targets: servers gameserver gfxfilemanager
+            targets: servers gameserver gfxfilemanager client
             tests: tests gamemath
           - config: v145-x86-noui
             options: NO_UI=1
@@ -124,6 +124,9 @@ jobs:
           path: dxsdk
           key: ${{ env.DXSDK_CACHE }}
           fail-on-cache-miss: true
+      - name: Fetch D3DX for the 64-bit client (pinned)
+        if: matrix.config == 'v145-x64'
+        run: python -I toolchain\fetch_d3dx.py
       - name: Build
         shell: cmd
         run: |
@@ -177,9 +180,10 @@ jobs:
           path: toolchain/ninja
           key: ninja-${{ hashFiles('toolchain/fetch_ninja.ps1') }}
           fail-on-cache-miss: true
-      - name: Packet types of x86 and x64
+      - name: Packet types and structures of x86 and x64
         shell: cmd
         run: |
           call build.cmd WIRE_CHECK=1 servers gameserver || exit /b 1
           call build.cmd WIRE_CHECK=1 ARCH=x64 servers gameserver || exit /b 1
-          python -I tools\check_packets.py
+          python -I tools\check_packets.py || exit /b 1
+          python -I tools\check_layouts.py

@@ -170,6 +170,7 @@
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\Party.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\PCClientConfig.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\PCData.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\Pch.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\Positioner.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\PotionRecovery.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_GameServer\PublicInstance.cpp" />
@@ -391,6 +392,7 @@
     <ClInclude Include="..\SilkroadOnline\Server\SR_GameServer\ParamKeeper.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_GameServer\Party.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_GameServer\PCClientConfig.h" />
+    <ClInclude Include="..\SilkroadOnline\Server\SR_GameServer\Pch.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_GameServer\Positioner.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_GameServer\PotionRecovery.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_GameServer\PublicInstance.h" />

@@ -129,6 +129,7 @@
     <ClCompile Include="..\SilkroadOnline\Server\SR_ShardManager\OverlappedJobMgr.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_ShardManager\PackedDateTime.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_ShardManager\PartyManager.cpp" />
+    <ClCompile Include="..\SilkroadOnline\Server\SR_ShardManager\Pch.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_ShardManager\ServerEvent.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_ShardManager\ServerEventMgr.cpp" />
     <ClCompile Include="..\SilkroadOnline\Server\SR_ShardManager\ServerEventProcessing.cpp" />
@@ -183,6 +184,7 @@
     <ClInclude Include="..\SilkroadOnline\Server\SR_ShardManager\OverlappedJobMgr.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_ShardManager\PackedDateTime.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_ShardManager\PartyManager.h" />
+    <ClInclude Include="..\SilkroadOnline\Server\SR_ShardManager\Pch.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_ShardManager\ServerEvent.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_ShardManager\ServerEventMgr.h" />
     <ClInclude Include="..\SilkroadOnline\Server\SR_ShardManager\ShardData.h" />

@@ -88,6 +88,7 @@
   <ItemGroup>
     <None Include="..\JMX_CommonServers\Tools\ServiceManager\CommonGuiControl\CommonGuiControl.def" />
     <None Include="..\JMX_CommonServers\Tools\ServiceManager\CommonGuiControl\CommonGuiControl.rc" />
+    <None Include="..\JMX_CommonServers\Tools\ServiceManager\CommonGuiControl\CommonGuiControl.x64.def" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

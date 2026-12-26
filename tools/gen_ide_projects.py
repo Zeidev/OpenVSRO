@@ -454,6 +454,7 @@ def props():
     out.append('    <OpenVsroDefines>%s</OpenVsroDefines>' % DEFINES)
     out.append('    <OpenVsroIncludes>%s</OpenVsroIncludes>' % ';'.join(INCLUDES))
     out.append('    <NMakeForcedIncludes>$(RepoRoot)JMX_Library\\BSLib\\Toolset.h</NMakeForcedIncludes>')
+    out.append('    <AdditionalOptions>/std:c++20 /permissive-</AdditionalOptions>')
     out.append('  </PropertyGroup>')
     out.append('</Project>')
     write(os.path.join(ROOT, 'ide', 'OpenVSRO.props'), '\n'.join(out) + '\n')
