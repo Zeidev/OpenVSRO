@@ -25,13 +25,15 @@ made the same summon work, which confirmed the cause.
   when only the reserve is left; an object of a player (pet, horse, mercenary) is refused only
   when the pool is empty. A refusal is logged once a minute at most.
 - `CGameWorld::SpawnObject` asks it before the object is made, so a refused spawn makes nothing.
-- `CGItemCOSSummoner::UseSummonOrScroll` asks it before the summon: a full pool answers 0x1811
-  (summon failed) and the player stays connected.
+- `CGItemCOSSummoner::UseSummonOrScroll` asks it before the summon: a full pool answers 0x18A4
+  (the pet cannot be summoned now, the same code the function uses for the other summon refusals)
+  and the player stays connected. 0x1811 was the first answer here, but `SendUseItemError`
+  (GObjPC_MsgHandler.cpp) treats it as USE_ITEM_ERR_DELETE and disconnects the player.
 
 ## Preserved behavior and limits
 
 Without the new keys the pool keeps its original size and the nests fill it as in the original;
-the only difference is that a summon into a full pool is refused (0x1811) instead of
+the only difference is that a summon into a full pool is refused (0x18A4) instead of
 disconnecting the player. With `AITacticsReserve` set, the nests stop that many entries short of
 the pool, so a nest may hold slightly fewer monsters on a shard that is at the limit. A larger pool costs memory (500000 took the game server to about 1.6 GB on the test farm).
 

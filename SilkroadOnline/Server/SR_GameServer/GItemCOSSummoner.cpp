@@ -359,7 +359,7 @@ void CGItemCOSSummoner::UseSummonOrScroll(CMsg* pMsg, WORD* pwResult, DWORD nArg
     // of the database answer disconnected the player. Refused here, before the COS is made.
     if (!GetSingleton_CGameAI()->CanAllocTactics(TRUE))
     {
-        *pwResult = 0x1811;                                         // COS_ERROR_SUMMON_FAILED
+        *pwResult = 0x18A4;                                         // the pet cannot be summoned now
         return;
     }
 
