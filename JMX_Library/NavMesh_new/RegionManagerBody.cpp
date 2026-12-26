@@ -252,7 +252,7 @@ BOOL CRegionManagerBody::ReleaseRegion(WORD wRegionID, bool bVisit)
 
 void* CRegionManagerBody::GetDungeonInfo(WORD wDungeonID)
 {
-    return (BYTE*)CMapLoader::GetInstance()->GetDungeonInfo(wDungeonID) + 4;
+    return &CMapLoader::GetInstance()->GetDungeonInfo(wDungeonID)->m_sDofName;     // +4 on x86
 }
 
 CRTNavMesh* CRegionManagerBody::GetRegionMesh(WORD wRegionID)

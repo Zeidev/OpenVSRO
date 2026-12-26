@@ -263,7 +263,7 @@ LRESULT CSecurityDescriptionWindow::OnDescriptionMenu()
     {
     case SD_MENU_ADD_DESC:
     {
-        CWin32PropertyDialog dlg((UINT)(UINT_PTR)m_hInstance, IDD_ADD_SECURITY_DESCRIPTION, this);
+        CWin32PropertyDialog dlg((UINT_PTR)m_hInstance, IDD_ADD_SECURITY_DESCRIPTION, this);
         if (dlg.DoModal() != IDOK)
             break;
         // The name must not be taken (case-insensitive).
@@ -344,7 +344,7 @@ LRESULT CSecurityDescriptionWindow::OnDescriptionMenu()
     case SD_MENU_EDIT_DESC:
     {
         // Only the description can change; the name is shown disabled.
-        CWin32PropertyDialog dlg((UINT)(UINT_PTR)m_hInstance, IDD_ADD_SECURITY_DESCRIPTION, this);
+        CWin32PropertyDialog dlg((UINT_PTR)m_hInstance, IDD_ADD_SECURITY_DESCRIPTION, this);
         dlg.QueueControlText(IDC_NAME, pDesc->szName, TRUE);
         dlg.QueueControlText(IDC_DESCRIPTION, pDesc->szDesc, FALSE);
         if (dlg.DoModal() != IDOK)

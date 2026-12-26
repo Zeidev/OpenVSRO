@@ -44,7 +44,7 @@ int ItemHistory_InsertColumns(HWND hList, bool bSerialDialog)
 
 CItemSerialHistoryDlg::CItemSerialHistoryDlg(HINSTANCE hInstance, CWindowBase* pParent,
                                            const std::vector<ItemHistoryRow>& rows)
-    : CWin32Dialog((UINT)(UINT_PTR)hInstance, 104, pParent), m_Rows(rows), m_nColumns(0)
+    : CWin32Dialog((UINT_PTR)hInstance, 104, pParent), m_Rows(rows), m_nColumns(0)
 {
 }
 

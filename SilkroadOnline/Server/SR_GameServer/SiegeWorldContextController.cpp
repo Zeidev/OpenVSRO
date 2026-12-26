@@ -50,7 +50,7 @@ int CSiegeWorldContextController::IsFreeForJobMode(CGObjChar* pChar)
 // CSiegeWorldContextController::vf08 (0x605580): slot 404.
 int CSiegeWorldContextController::Slot08(CGObjChar* pChar, INT_PTR nValue)
 {
-    return static_cast<CGObjPC*>(pChar)->vf404((DWORD)nValue);
+    return static_cast<CGObjPC*>(pChar)->vf404((DWORD_PTR)nValue);
 }
 
 // CSiegeWorldContextController::vf09 (0x6055A0): slot 307.

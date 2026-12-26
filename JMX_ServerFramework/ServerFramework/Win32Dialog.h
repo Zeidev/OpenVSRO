@@ -15,7 +15,7 @@ class CWin32Dialog : public CWindowBase
 {
 public:
     CWin32Dialog();
-    CWin32Dialog(UINT nTemplateID, DWORD dwParam, CWindowBase* pParent);
+    CWin32Dialog(UINT_PTR nTemplateID, DWORD dwParam, CWindowBase* pParent);
     virtual ~CWin32Dialog();
 
     virtual LRESULT OnInitDialog(WPARAM wParam, LPARAM lParam);            // 2  font of 11
@@ -72,7 +72,7 @@ C_ASSERT(sizeof(PROPERTY_DIALOG_TEXT) == 0x24);
 class CWin32PropertyDialog : public CWin32Dialog
 {
 public:
-    CWin32PropertyDialog(UINT nTemplateID, DWORD dwParam, CWindowBase* pParent);
+    CWin32PropertyDialog(UINT_PTR nTemplateID, DWORD dwParam, CWindowBase* pParent);
     virtual ~CWin32PropertyDialog();
 
     // 2: applies, frees and drops the queued texts.

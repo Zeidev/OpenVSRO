@@ -22,14 +22,14 @@ CMemPoolManager::~CMemPoolManager()
 
 void* CMemPoolManager::Alloc(size_t nSize)
 {
-    size_t nItemSize = nSize + 4;
+    size_t nItemSize = nSize + sizeof(CAllocPool*);
     CAllocPool* pPool;
     std::map<size_t, CAllocPool*>::iterator it = m_mapPool.find(nItemSize);
     if (it == m_mapPool.end())
     {
         // "CMEMPMGR"
         pPool = new CAllocPool(0x434D454D504D4752ui64, nItemSize, -1, m_nFlag, FALSE);
-        pPool->m_nObjOffset = 4;
+        pPool->m_nObjOffset = sizeof(CAllocPool*);
         pPool->m_nObjSize2 = nSize;
         m_mapPool[nItemSize] = pPool;
     }
@@ -37,15 +37,15 @@ void* CMemPoolManager::Alloc(size_t nSize)
     {
         pPool = it->second;
     }
-    DWORD* p = static_cast<DWORD*>(pPool->Alloc());
-    *p = (DWORD)pPool;
+    CAllocPool** p = static_cast<CAllocPool**>(pPool->Alloc());
+    *p = pPool;
     return p + 1;
 }
 
 BOOL CMemPoolManager::Free(void* p)
 {
-    DWORD* pObj = static_cast<DWORD*>(p) - 1;
-    CAllocPool* pPool = (CAllocPool*)*pObj;
+    CAllocPool** pObj = static_cast<CAllocPool**>(p) - 1;
+    CAllocPool* pPool = *pObj;
     if (!pPool)
     {
         if (!BSAssertDialog(905, s_szIMemoryFileMgr, "MemCacheConfer(%X)", p))

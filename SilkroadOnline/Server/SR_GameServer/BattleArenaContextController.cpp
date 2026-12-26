@@ -38,7 +38,7 @@ int CBattleArenaContextController::IsFreeForJobMode(CGObjChar* pChar)
 // CBattleArenaContextController::vf08
 int CBattleArenaContextController::Slot08(CGObjChar* pChar, INT_PTR nValue)
 {
-    return static_cast<CGObjPC*>(pChar)->vf410((DWORD)nValue);
+    return static_cast<CGObjPC*>(pChar)->vf410((DWORD_PTR)nValue);
 }
 
 // sub_604E00 (slot 3): slot 356 of the object.
@@ -76,7 +76,7 @@ int CWorldContextController::ForwardIsFreeForJobMode(CGObjChar* pChar)
 // sub_604E50 (slot 8): slot 403.
 int CWorldContextController::ForwardSlot08(CGObjChar* pChar, INT_PTR nValue)
 {
-    return static_cast<CGObjPC*>(pChar)->vf403((DWORD)nValue);
+    return static_cast<CGObjPC*>(pChar)->vf403((DWORD_PTR)nValue);
 }
 
 // sub_604FF0 (slot 9): slot 306.

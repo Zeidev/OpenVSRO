@@ -774,6 +774,11 @@ void Skill::sSkillPreEngageData::Clear()
     fX = 0.0f;
     fY = 0.0f;
     fZ = 0.0f;
+#ifdef _WIN64
+    // The union is wider with a 64-bit pointer: the floats do not cover all of it.
+    pTrigger = NULL;
+    dwMschValue = 0;
+#endif
 }
 
 // Skill::sSkillPreEngageData::vf00 (0x5AA0F0)

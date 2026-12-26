@@ -14,7 +14,7 @@ using namespace ServerFramework;
 // 0x10003DE0
 CUserPropertyDlg::CUserPropertyDlg(CWindowBase* pParent, HINSTANCE hInstance, BYTE byMode,
                                    SEC_SMC_USER* pUser)
-    : CWin32Dialog((UINT)(UINT_PTR)hInstance, IDD_USER_PROPERTY, pParent)
+    : CWin32Dialog((UINT_PTR)hInstance, IDD_USER_PROPERTY, pParent)
 {
     memset(&m_NewUser, 0, sizeof(m_NewUser));
     if (pUser)

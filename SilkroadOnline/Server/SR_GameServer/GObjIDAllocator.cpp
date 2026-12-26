@@ -188,7 +188,7 @@ CGItem* CGObjFactory::CreateItem(void* pSource, DWORD dwPosition, INT_PTR nZero,
     if (!pObj)
         return NULL;
     DWORD dwGameID = m_IDAllocator.Alloc();
-    if (!pObj->Initialize(dwPosition, dwGameID, pRecord, (DWORD)nZero, (DWORD)nZero2))
+    if (!pObj->Initialize(dwPosition, dwGameID, pRecord, (DWORD_PTR)nZero, (DWORD_PTR)nZero2))
     {
         pObj->m_pRecord = NULL;
         pObj->FreeToPool(&pObj);

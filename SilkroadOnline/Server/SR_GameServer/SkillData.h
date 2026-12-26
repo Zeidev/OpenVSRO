@@ -386,6 +386,11 @@ struct sSkillPreEngageData
         fX = 0.0f;
         fY = 0.0f;
         fZ = 0.0f;
+#ifdef _WIN64
+        // The union is wider with a 64-bit pointer: the floats do not cover all of it.
+        pTrigger = NULL;
+        dwMschValue = 0;
+#endif
     }
     virtual void Release();                     // 0 (sTargetHitResult.cpp)
     // sub_5AA0B0: a block from the pool, the in-use byte set.

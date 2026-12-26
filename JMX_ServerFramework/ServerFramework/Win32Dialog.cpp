@@ -20,9 +20,9 @@ CWin32Dialog::CWin32Dialog()
     m_hParent = NULL;
 }
 
-CWin32Dialog::CWin32Dialog(UINT nTemplateID, DWORD dwParam, CWindowBase* pParent)
+CWin32Dialog::CWin32Dialog(UINT_PTR nTemplateID, DWORD dwParam, CWindowBase* pParent)
 {
-    m_hInstance = (HINSTANCE)(UINT_PTR)nTemplateID;
+    m_hInstance = (HINSTANCE)nTemplateID;
     m_dwParam = dwParam;
     m_pParent = pParent;
     m_bDialog = 1;
@@ -215,7 +215,7 @@ BOOL CALLBACK CWin32Dialog_EnumChildProc_SetFont(HWND hWnd, LPARAM lParam)
 // ---------------------------------------------------------------------------------------------
 // CWin32PropertyDialog
 
-CWin32PropertyDialog::CWin32PropertyDialog(UINT nTemplateID, DWORD dwParam,
+CWin32PropertyDialog::CWin32PropertyDialog(UINT_PTR nTemplateID, DWORD dwParam,
                                            CWindowBase* pParent)
     : CWin32Dialog(nTemplateID, dwParam, pParent)
 {
