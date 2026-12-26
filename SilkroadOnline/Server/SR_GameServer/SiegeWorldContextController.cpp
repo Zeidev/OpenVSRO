@@ -21,7 +21,7 @@ int CSiegeWorldContextController::IsEnemy(CGObjChar* pChar, DWORD_PTR dwArg)
 }
 
 // CSiegeWorldContextController::vf04 (0x605520): slot 402.
-int CSiegeWorldContextController::Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2)
+int CSiegeWorldContextController::Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return static_cast<CGObjPC*>(pChar)->vf402(dwArg1, dwArg2);
 }

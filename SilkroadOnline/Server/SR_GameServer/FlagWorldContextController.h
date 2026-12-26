@@ -23,7 +23,7 @@ public:
         return ForwardIsEnemy(pChar, dwArg);
     }
     // CFlagWorldContextController::vf04 (0x605250): slot 407 of the object.
-    virtual int Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2);       // 4
+    virtual int Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2);       // 4
     // CFlagWorldContextController::vf05 (0x605270): a player (slot 7 is 1) checks with slot
     // 406, any other object with slot 394 (CheckAttackableDefault); the three values as they
     // are.

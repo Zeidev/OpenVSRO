@@ -180,6 +180,9 @@ def describe(b, o):
                    '/I' + b.stl]
     CFLAGS += ['/FIBSLib\\Toolset.h', '/IJMX_Library', '/IJMX_ServerFramework',
                '/IJMX_CommonServers', '/I.']
+    if fast:
+        # Names the build in the footer of the server window (ServerFrameWindow.cpp).
+        CFLAGS.append('/DOPENVSRO_FAST_BUILD')
     if noui:
         CFLAGS.append('/DOPENVSRO_NO_UI')
     if wire:

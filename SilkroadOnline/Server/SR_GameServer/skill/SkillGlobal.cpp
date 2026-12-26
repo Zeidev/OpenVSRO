@@ -862,7 +862,7 @@ BOOL Kind3_HasRequiredItems(CGObjChar* pChar, const RefSkill* pSkill)
     pChar->GetSlot7TypeID(&wSlot7);
     pChar->GetWeaponTypeID(&wWeapon);
     BOOL bMatched = FALSE;
-    const DWORD* const* ppReqi = (const DWORD* const*)((const BYTE*)pSkill + SKILLPTR_reqi);
+    const DWORD* const* ppReqi = pSkill->ParamSlotsAt(SKILLPTR_reqi);
     for (int i = 0; i < 5; ++i)
     {
         const DWORD* pReq = ppReqi[i];
@@ -2806,7 +2806,9 @@ SKILL_ACTION_HANDLER g_apfnSkillActionHandler[7] =
 void RefSkill::ParseParams()
 {
     // The parameter pointers and the four links (0x37C bytes from +0x230).
-    memset(SkillRow(this)->m_apParamValue, 0, SKILLDATA_PTR_SIZE);
+    // On x64 the pointers are 8 bytes, so the size is that of the members, not 0x37C.
+    memset(SkillRow(this)->m_apParamValue, 0,
+           (BYTE*)(&SkillRow(this)->m_pChainedFrom + 1) - (BYTE*)SkillRow(this)->m_apParamValue);
     DWORD nCount = 1;
     const DWORD* pPos = (const DWORD*)&SkillRow(this)->Param[1];
     g_nSkillParamCount = 1;

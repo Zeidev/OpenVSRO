@@ -10,5 +10,6 @@
   <ItemGroup>
     <None Include="..\JMX_CommonServers\GatewayServer\ImageTrans\ImageTrans.def" />
     <None Include="..\JMX_CommonServers\GatewayServer\ImageTrans\ImageTrans.rc" />
+    <None Include="..\JMX_CommonServers\GatewayServer\ImageTrans\ImageTrans.x64.def" />
   </ItemGroup>
 </Project>

@@ -252,7 +252,7 @@ BOOL HasEquippedRequiredItems(CGObjChar* pChar, const RefSkill* pSkill)
     WORD wWeapon;
     pChar->GetSlot7TypeID(&wSlot7);
     pChar->GetWeaponTypeID(&wWeapon);
-    const DWORD* const* ppReqi = (const DWORD* const*)((const BYTE*)pSkill + SKILLPTR_reqi);
+    const DWORD* const* ppReqi = pSkill->ParamSlotsAt(SKILLPTR_reqi);
     int i = 0;
     for (; i < 5; ++i)
     {
@@ -1006,7 +1006,7 @@ BOOL HasRequiredItems(CGObjChar* pChar, const RefSkill* pSkill)
     pChar->GetSlot7TypeID(&wSlot7);
     pChar->GetWeaponTypeID(&wWeapon);
     int nMatchCount = 0;
-    const DWORD* const* ppReqi = (const DWORD* const*)((const BYTE*)pSkill + SKILLPTR_reqi);
+    const DWORD* const* ppReqi = pSkill->ParamSlotsAt(SKILLPTR_reqi);
     int i = 0;
     for (; i < 5; ++i)
     {
@@ -2938,7 +2938,7 @@ WORD Skill_CheckWeapon(CGObjChar* pChar, const RefSkill* pSkill)
     WORD wErrorA = 0;
     WORD wErrorB = 0;
     WORD wWeapon = 0;
-    const DWORD* const* ppReqi = (const DWORD* const*)((const BYTE*)pSkill + SKILLPTR_reqi);
+    const DWORD* const* ppReqi = pSkill->ParamSlotsAt(SKILLPTR_reqi);
     if (ppReqi[0])
     {
         WORD wSlot7;
@@ -5418,7 +5418,7 @@ INT_PTR CGCharSkillBlock::RemoveSkillParams(const RefSkill* pSkill)
 {
     if (!pSkill)
         return 0;
-    const DWORD* const* ppParam = (const DWORD* const*)((const BYTE*)pSkill + SKILLPTR_setv);
+    const DWORD* const* ppParam = pSkill->ParamSlotsAt(SKILLPTR_setv);
     if (!ppParam[0])
         return (INT_PTR)pSkill;
     INT_PTR nResult = 0;
@@ -6476,7 +6476,7 @@ void CGCharSkillBlock::AddSkillParams(const RefSkill* pSkill)
 {
     if (!pSkill)
         return;
-    const DWORD* const* ppParam = (const DWORD* const*)((const BYTE*)pSkill + SKILLPTR_setv);
+    const DWORD* const* ppParam = pSkill->ParamSlotsAt(SKILLPTR_setv);
     if (!ppParam[0])
         return;
     for (int i = 0; i < 5; ++i)

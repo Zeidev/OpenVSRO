@@ -29,10 +29,16 @@ and remove files itself).
 Inside a project the folders mirror the source tree below the project's root; a project with
 several roots gets one top folder per root.
 
-Two configurations, both the same build:
+Two configurations on two platforms, all the same build:
 
-    Release   build.cmd <target>           /O2 /GL + /LTCG, output in build\bin  (what ships)
-    Debug     build.cmd FAST=1 <target>    no /GL, no /LTCG, output in build\fast\bin
+    Release|Win32   build.cmd <target>                 /O2 /GL + /LTCG, output in build\bin  (what ships)
+    Debug|Win32     build.cmd FAST=1 <target>          no /GL, no /LTCG, output in build\fast\bin
+    Release|x64     build.cmd ARCH=x64 <target>        as Release, 64-bit, output in build\x64\bin
+    Debug|x64       build.cmd FAST=1 ARCH=x64 <target> as Debug, 64-bit, output in build\x64\fast\bin
+
+The x64 platform is the ARCH=x64 option of targets.py. A project whose target a platform does
+not define (the launcher on x64, for example) is there for
+navigation only on that platform and is not built there.
 
 FAST=1 is the FAST option of targets.py: the code
 generation runs in the parallel compile instead of the single threaded LTCG link, which turns
@@ -153,11 +159,14 @@ PROJECTS = [
      for name, target in SMC_PLUGINS]
 
 
-def build_description():
-    """The FAST configuration of targets.py (tools\\gen_ninja.py reads it)."""
+def build_description(platform):
+    """The FAST configuration of targets.py for a platform (tools\\gen_ninja.py reads it)."""
     sys.path.insert(0, os.path.join(ROOT, 'tools'))
     import gen_ninja
-    b, _ = gen_ninja.describe([('FAST', '1'), ('DXSDK_LIB', '')])
+    macros = [('FAST', '1'), ('DXSDK_LIB', '')]
+    if platform == 'x64':
+        macros.append(('ARCH', 'x64'))
+    b, _ = gen_ninja.describe(macros)
     return b
 
 
@@ -204,8 +213,28 @@ def project_settings(b, target, roots, flags_from):
     return output, defines, includes
 
 
-# The two configurations: name, the macro build.cmd gets before the target, the build folder.
-CONFIGS = [('Release', '', 'build'), ('Debug', 'FAST=1 ', 'build\\fast')]
+# The configurations: name, platform, the macros build.cmd gets before the target, the build folder.
+CONFIGS = [('Release', 'Win32', '', 'build'),
+           ('Debug', 'Win32', 'FAST=1 ', 'build\\fast'),
+           ('Release', 'x64', 'ARCH=x64 ', 'build\\x64'),
+           ('Debug', 'x64', 'FAST=1 ARCH=x64 ', 'build\\x64\\fast')]
+PLATFORMS = ['Win32', 'x64']
+# The define of a FAST build (targets.py; the build type in the server window's footer).
+FAST_DEFINE = 'OPENVSRO_FAST_BUILD'
+# What the compiler defines itself for x64, for IntelliSense.
+X64_DEFINES = ['_WIN64', '_M_X64', '_M_AMD64']
+
+
+def int_dir(platform):
+    """The IDE's own (unused) intermediate folder; Win32 keeps its old place."""
+    if platform == 'Win32':
+        return '$(RepoRoot)build\\obj\\ide\\$(ProjectName)\\$(Configuration)\\'
+    return '$(RepoRoot)build\\obj\\ide\\$(ProjectName)\\%s\\$(Configuration)\\' % platform
+
+
+def built_on(descriptions, target):
+    """The platforms whose build description defines the target."""
+    return [p for p in PLATFORMS if target and target in descriptions[p].aliases]
 
 VCXPROJ_TYPE = '{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}'
 FOLDER_TYPE = '{2150E333-8FDC-42A3-9474-1A3956D46DE8}'
@@ -283,9 +312,9 @@ def project_header(out, name, comment):
                'xmlns="http://schemas.microsoft.com/developer/msbuild/2003">')
     out.append('  <ItemGroup Label="ProjectConfigurations">')
     for cfg in CONFIGS:
-        out.append('    <ProjectConfiguration Include="%s|Win32">' % cfg[0])
+        out.append('    <ProjectConfiguration Include="%s|%s">' % (cfg[0], cfg[1]))
         out.append('      <Configuration>%s</Configuration>' % cfg[0])
-        out.append('      <Platform>Win32</Platform>')
+        out.append('      <Platform>%s</Platform>' % cfg[1])
         out.append('    </ProjectConfiguration>')
     out.append('  </ItemGroup>')
     out.append('  <PropertyGroup Label="Globals">')
@@ -318,11 +347,17 @@ def project_items(out, found):
     out.append('</Project>')
 
 
-def vcxproj(b, folder, name, target, roots, exclude, flags_from):
+def vcxproj(descriptions, folder, name, target, roots, exclude, flags_from):
     found = items(roots, exclude)
-    output, defines, includes = project_settings(b, target, roots, flags_from)
-    inc = ';'.join(['$(OpenVsroIncludes)'] + includes)
-    defs = ';'.join(['$(OpenVsroDefines)'] + defines + ['$(NMakePreprocessorDefinitions)'])
+    platforms = built_on(descriptions, target)
+    # The settings of each platform; a platform that does not build the project takes those
+    # of the one that does (navigation only).
+    settings = {}
+    for platform in PLATFORMS:
+        source = platform if (platform in platforms or not platforms) else platforms[0]
+        settings[platform] = project_settings(descriptions[source],
+                                              target if platforms else None, roots,
+                                              flags_from)
 
     out = []
     if target:
@@ -338,13 +373,23 @@ def vcxproj(b, folder, name, target, roots, exclude, flags_from):
     comment.append('     Written by tools\\gen_ide_projects.py; run it again after adding or removing files. -->')
     project_header(out, name, comment)
 
-    for cfg, macro, build in CONFIGS:
-        cond = "'$(Configuration)|$(Platform)'=='%s|Win32'" % cfg
-        exe = '$(RepoRoot)%s\\bin\\%s' % (build, output) if output else ''
+    for cfg, platform, macro, build in CONFIGS:
+        output, defines, includes = settings[platform]
+        # The descriptions are the FAST ones, so their compiles carry FAST_DEFINE in every
+        # configuration; it belongs only to the FAST ones (added back below).
+        defines = [d for d in defines if d != FAST_DEFINE]
+        inc = ';'.join(['$(OpenVsroIncludes)'] + includes)
+        extra = ([FAST_DEFINE] if 'FAST=1' in macro else []) + (
+            X64_DEFINES if platform == 'x64' else [])
+        defs = ';'.join(['$(OpenVsroDefines)'] + extra + defines +
+                        ['$(NMakePreprocessorDefinitions)'])
+        built = platform in platforms
+        cond = "'$(Configuration)|$(Platform)'=='%s|%s'" % (cfg, platform)
+        exe = '$(RepoRoot)%s\\bin\\%s' % (build, output) if output and built else ''
         out.append('  <PropertyGroup Condition="%s">' % cond)
         out.append('    <OutDir>$(RepoRoot)%s\\bin\\</OutDir>' % build)
-        out.append('    <IntDir>$(RepoRoot)build\\obj\\ide\\$(ProjectName)\\$(Configuration)\\</IntDir>')
-        if target:
+        out.append('    <IntDir>%s</IntDir>' % int_dir(platform))
+        if built:
             out.append('    <NMakeBuildCommandLine>$(OpenVsroBuild) %s%s</NMakeBuildCommandLine>'
                        % (macro, target))
             out.append('    <NMakeReBuildCommandLine>$(OpenVsroBuild) %sclean %s</NMakeReBuildCommandLine>'
@@ -414,9 +459,9 @@ def props():
     write(os.path.join(ROOT, 'ide', 'OpenVSRO.props'), '\n'.join(out) + '\n')
 
 
-def solution():
-    # (solution folder, name, built by the solution build)
-    projects = [(p[0], p[1], p[2] is not None) for p in PROJECTS]
+def solution(descriptions):
+    # (solution folder, name, the platforms whose solution build builds it)
+    projects = [(p[0], p[1], built_on(descriptions, p[2])) for p in PROJECTS]
     out = []
     out.append('')
     out.append('Microsoft Visual Studio Solution File, Format Version 12.00')
@@ -429,17 +474,24 @@ def solution():
     # The built projects depend on each other in a chain, so the IDE runs one build at a time:
     # several builds at once would compile the shared libraries (BSLib, BSNet, ServerFramework)
     # into the same object files together (and share Ninja's log). The build itself compiles in
-    # parallel.
-    previous = None
+    # parallel. One chain per platform, so a project that one platform does not build (and the
+    # IDE skips there) never breaks the other platform's chain.
+    previous = dict.fromkeys(PLATFORMS)
     for _, name, built in projects:
         out.append('Project("%s") = "%s", "ide\\%s.vcxproj", "%s"'
                    % (VCXPROJ_TYPE, name, name, guid(name)))
-        if built and previous:
-            out.append('\tProjectSection(ProjectDependencies) = postProject')
-            out.append('\t\t%s = %s' % (guid(previous), guid(previous)))
-            out.append('\tEndProjectSection')
+        deps = []
         if built:
-            previous = name
+            for platform in PLATFORMS:
+                if previous[platform] and previous[platform] not in deps:
+                    deps.append(previous[platform])
+        if deps:
+            out.append('\tProjectSection(ProjectDependencies) = postProject')
+            for dep in deps:
+                out.append('\t\t%s = %s' % (guid(dep), guid(dep)))
+            out.append('\tEndProjectSection')
+        for platform in built:
+            previous[platform] = name
         out.append('EndProject')
     out.append('Project("%s") = "Solution Items", "Solution Items", "%s"'
                % (FOLDER_TYPE, guid('Solution Items')))
@@ -452,14 +504,16 @@ def solution():
     out.append('Global')
     out.append('\tGlobalSection(SolutionConfigurationPlatforms) = preSolution')
     for cfg in CONFIGS:
-        out.append('\t\t%s|Win32 = %s|Win32' % (cfg[0], cfg[0]))
+        out.append('\t\t%s|%s = %s|%s' % (cfg[0], cfg[1], cfg[0], cfg[1]))
     out.append('\tEndGlobalSection')
     out.append('\tGlobalSection(ProjectConfigurationPlatforms) = postSolution')
     for _, name, built in projects:
         for cfg in CONFIGS:
-            out.append('\t\t%s.%s|Win32.ActiveCfg = %s|Win32' % (guid(name), cfg[0], cfg[0]))
-            if built:
-                out.append('\t\t%s.%s|Win32.Build.0 = %s|Win32' % (guid(name), cfg[0], cfg[0]))
+            out.append('\t\t%s.%s|%s.ActiveCfg = %s|%s'
+                       % (guid(name), cfg[0], cfg[1], cfg[0], cfg[1]))
+            if cfg[1] in built:
+                out.append('\t\t%s.%s|%s.Build.0 = %s|%s'
+                           % (guid(name), cfg[0], cfg[1], cfg[0], cfg[1]))
     out.append('\tEndGlobalSection')
     out.append('\tGlobalSection(SolutionProperties) = preSolution')
     out.append('\t\tHideSolutionNode = FALSE')
@@ -486,13 +540,13 @@ def main():
     props()
     total = 0
     names = []
-    b = build_description()
+    descriptions = {p: build_description(p) for p in PLATFORMS}
     for project in PROJECTS:
-        found = vcxproj(b, *project)
+        found = vcxproj(descriptions, *project)
         filters(project[1], found)
         total += len(found)
         names.append(project[1])
-    solution()
+    solution(descriptions)
     # Project files of earlier layouts.
     for f in os.listdir(IDE):
         base = f.split('.vcxproj')[0]

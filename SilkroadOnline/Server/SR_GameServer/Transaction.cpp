@@ -1090,7 +1090,8 @@ void CLogBuilder::LogStorageUpdate(STORAGE_UPDATE* pUpdate)
     log.m_abyStorageOpFromTo[3] = pUpdate->m_bySlot;
     log.m_dw64 = (int)(short)pUpdate->m_wCount;
     log.m_n68 = pUpdate->m_List.anValue[0];
-    log.m_n70 = *(const __int64*)&pUpdate->m_adwParam[4];
+    log.m_n70 = (__int64)(((unsigned __int64)(DWORD)pUpdate->m_adwParam[5] << 32) |
+                          (DWORD)pUpdate->m_adwParam[4]);    // the 64-bit value of [4] / [5]
     // +18 carries the update to FillItemLog, which replaces it for case 32 and (not in the original)
     // for case 42.
     log.m_dwData = (DWORD_PTR)pUpdate;

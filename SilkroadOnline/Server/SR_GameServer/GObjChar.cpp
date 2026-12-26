@@ -14,6 +14,7 @@
 #include "BSNet/NetEngineLog.h"
 #include "ServerFramework/ServerDataExtern.h"
 #include "ServerFramework/ServerProcess.h"
+#include "ServerFramework/CrashDump.h"      // CrashDump_TopLevelExceptionFilter (Update's filter)
 #include "SR_GameServer/CmdSrcNet.h"
 #include "SR_GameServer/GameEventArg.h"
 #include "SR_GameServer/BattleArena.h"            // CBattleArenaManager::GetNPCFlags
@@ -225,37 +226,77 @@ void CGObjChar::Release()
         ReleaseBindingOptionOP(i);
 }
 
+void CGObjChar::UpdateBody(float fElapsed)
+{
+    if ((GetMotionState() == 8 || GetMotionState() == 16) && IsMoving())
+    {
+        m_SkillBlock.UpdateCast();
+        return;
+    }
+
+    // A moving character stops while its cast (+0x18 -> +8, BYTE +0x65) is of kind 2.
+    Skill::sSkillActor* pCasting = m_SkillBlock.m_pCasting;
+    if (IsMoving() && pCasting && pCasting->pData)
+    {
+        const RefSkill* pSkill = pCasting->pData->pSkill;
+        if (pSkill && pSkill->Basic_Activity == 2)
+            StopMove(GetMoveAngle(), 1);
+    }
+    if (IsPC() && m_pLifeState[4] != 1)
+    {
+        WORD wError;
+        m_AutoCommandActor.Update(&wError);
+        m_AutoNavigator.Update();
+    }
+    CGObjMobile::Update(fElapsed);
+    m_Scheduler.Tick(fElapsed);
+    if (m_wDirty)
+    {
+        SendVitalChange();
+        m_wDirty = 0;
+    }
+}
+
+namespace
+{
+
+// Not in the original: the catch of CGObjChar::Update swallows every exception (/EHa: access
+// violations too) and leaves no trace of where it happened. The filter runs first: it logs the
+// code and the address (also as an offset in the exe), writes one dump for the first exception
+// of the run, and lets the catch handle it as before.
+LONG s_nUpdateExceptions = 0;
+
+int Update_ExceptionFilter(EXCEPTION_POINTERS* pInfo)
+{
+    const EXCEPTION_RECORD* pRecord = pInfo->ExceptionRecord;
+    ULONG_PTR uAddress = (ULONG_PTR)pRecord->ExceptionAddress;
+    ULONG_PTR uBase = (ULONG_PTR)GetModuleHandleA(NULL);
+    LogPrintf(0x2000001, "[CGObjChar::Update] exception 0x%08X at 0x%IX (exe+0x%IX)",
+              pRecord->ExceptionCode, uAddress, uAddress - uBase);
+    if (InterlockedIncrement(&s_nUpdateExceptions) == 1)
+        CrashDump_TopLevelExceptionFilter(pInfo);
+    return EXCEPTION_CONTINUE_SEARCH;
+}
+
+// No C++ objects here, so __try is allowed next to the caller's try.
+void Update_Guarded(CGObjChar* pChar, float fElapsed)
+{
+    __try
+    {
+        pChar->UpdateBody(fElapsed);
+    }
+    __except (Update_ExceptionFilter(GetExceptionInformation()))
+    {
+    }
+}
+
+}   // namespace
+
 void CGObjChar::Update(float fElapsed)
 {
     try
     {
-        if ((GetMotionState() == 8 || GetMotionState() == 16) && IsMoving())
-        {
-            m_SkillBlock.UpdateCast();
-            return;
-        }
-
-        // A moving character stops while its cast (+0x18 -> +8, BYTE +0x65) is of kind 2.
-        Skill::sSkillActor* pCasting = m_SkillBlock.m_pCasting;
-        if (IsMoving() && pCasting && pCasting->pData)
-        {
-            const RefSkill* pSkill = pCasting->pData->pSkill;
-            if (pSkill && pSkill->Basic_Activity == 2)
-                StopMove(GetMoveAngle(), 1);
-        }
-        if (IsPC() && m_pLifeState[4] != 1)
-        {
-            WORD wError;
-            m_AutoCommandActor.Update(&wError);
-            m_AutoNavigator.Update();
-        }
-        CGObjMobile::Update(fElapsed);
-        m_Scheduler.Tick(fElapsed);
-        if (m_wDirty)
-        {
-            SendVitalChange();
-            m_wDirty = 0;
-        }
+        Update_Guarded(this, fElapsed);
     }
     catch (...)
     {

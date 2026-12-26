@@ -40,6 +40,14 @@ public:
     // 0x464c80: find the splitter within four pixels. Capture only on button down.
     SPLIT_PANE* HitTestSplitterAndCapture(int y);
     HCURSOR GetSplitterCursor() const;
+    // Not in the original: the client area the panes share, i.e. the client rectangle without
+    // the footer line at the bottom (s_nFooterHeight; 0 without a footer).
+    void GetPaneArea(RECT* pRect);
+
+    // Not in the original: the build information footer of the server window (one per process;
+    // statics, so the original object layout is kept). WM_SIZE resizes it.
+    static HWND             s_hFooter;
+    static int              s_nFooterHeight;
 
 public:
     std::list<SPLIT_PANE>   m_listPane;     // +112

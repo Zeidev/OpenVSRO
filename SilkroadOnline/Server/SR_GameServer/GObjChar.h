@@ -185,6 +185,9 @@ public:
     virtual BOOL SetBodyMode(BYTE byArg1, BYTE byArg2, float fArg3, DWORD dwArg4); // 198
     // CGObjChar::vf211 (0x4A88F0)
     virtual void Update(float fElapsed);                    // 211
+    // The body of Update inside its try (not in the original: split so that a filter can
+    // record the exceptions the catch swallows; GObjChar.cpp).
+    void UpdateBody(float fElapsed);
     // CGObjChar::vf212 (0x4A6F40)
     virtual BOOL Initialize(DWORD dwWorldLayer, DWORD dwGameID, CInstanceObj* pRecord,
                             DWORD_PTR dwArg4, DWORD_PTR dwArg5);    // 212

@@ -23,7 +23,7 @@ public:
         return ForwardIsEnemy(pChar, dwArg);
     }
     // CBattleArenaContextController::vf04 (0x604F50): slot 411 of the object.
-    virtual int Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2);       // 4
+    virtual int Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2);       // 4
     // CBattleArenaContextController::vf05 (0x604F70): slot 396 (CheckAttackableInBattleArena).
     virtual int CheckAttackable(CGObjChar* pChar, INT_PTR nArg1, int nArg2, INT_PTR nArg3); // 5
     // CBattleArenaContextController::vf06 (0x604F90): slot 413 (the two values as they are).

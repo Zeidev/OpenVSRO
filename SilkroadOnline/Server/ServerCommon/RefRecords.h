@@ -135,6 +135,13 @@ struct RefSkill : RefSkillRow
         return m_apParamValue[(nOffset - PARAM_VALUE_FIRST) / 4];
     }
 
+    // The slots from the place nOffset on (the five 'reqi' / 'setv' slots); the original adds
+    // the byte offset to the skill, which is wrong on x64.
+    const DWORD* const* ParamSlotsAt(int nOffset) const
+    {
+        return &m_apParamValue[(nOffset - PARAM_VALUE_FIRST) / 4];
+    }
+
     // Former free functions (R4b, RefSkill placeholders): the address of each body,
     // "rewrite helper" where the original has no function of its own.
     DWORD GetDurationSec() const;                           // rewrite helper

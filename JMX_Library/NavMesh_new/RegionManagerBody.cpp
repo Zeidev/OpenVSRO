@@ -264,7 +264,11 @@ void* CRegionManagerBody::GetRegionNav(WORD wRegionID)
 {
     CRTNavMesh* pMesh = GetRegionMesh(wRegionID);
     if (pMesh)
-        return pMesh + 1;
+    {
+        // The IDungeon part of a CRTNavMeshDungeon, right after its CRTNavMesh part: +0x14 on
+        // x86 as in the original; on x64 the bases are wider, so the offset comes from the cast.
+        return static_cast<IDungeon*>(static_cast<CRTNavMeshDungeon*>(pMesh));
+    }
     return NULL;
 }
 

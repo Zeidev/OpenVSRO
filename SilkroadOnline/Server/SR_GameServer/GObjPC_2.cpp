@@ -1359,7 +1359,7 @@ int CGObjPC::vf401(DWORD_PTR dwArg1, DWORD_PTR dwArg2)
     return 1;
 }
 
-int CGObjPC::vf402(DWORD dwArg1, DWORD dwArg2)
+int CGObjPC::vf402(DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return CGObjPC::vf401(dwArg1, dwArg2);
 }
@@ -2043,7 +2043,7 @@ int CGObjPC::vf406(DWORD_PTR dwArg1, DWORD dwArg2, DWORD_PTR dwArg3)
 }
 
 // CGObjPC::vf407 (0x52BD70): not enemies in the flag world, then slot 401.
-int CGObjPC::vf407(DWORD_PTR dwArg1, DWORD dwArg2)
+int CGObjPC::vf407(DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     CGObjChar* pTarget = (CGObjChar*)dwArg1;
     if (!pTarget)

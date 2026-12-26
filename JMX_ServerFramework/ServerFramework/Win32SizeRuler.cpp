@@ -8,6 +8,9 @@
 namespace ServerFramework
 {
 
+HWND CWin32SizeRuler::s_hFooter = NULL;
+int CWin32SizeRuler::s_nFooterHeight = 0;
+
 CWin32SizeRuler::CWin32SizeRuler()
 {
     m_pDragPane = NULL;
@@ -20,6 +23,14 @@ CWin32SizeRuler::~CWin32SizeRuler()
 HCURSOR CWin32SizeRuler::GetSplitterCursor() const
 {
     return m_hCursor;
+}
+
+void CWin32SizeRuler::GetPaneArea(RECT* pRect)
+{
+    GetClientRect(pRect);
+    pRect->bottom -= s_nFooterHeight;
+    if (pRect->bottom < pRect->top)
+        pRect->bottom = pRect->top;
 }
 
 bool CWin32SizeRuler::Create(DWORD dwExStyle, LPCSTR pszClassName, LPCSTR pszWindowName,
@@ -53,7 +64,7 @@ void CWin32SizeRuler::AddSplitPane(HWND hTop, HWND hBottom, float fRatio)
 SPLIT_PANE* CWin32SizeRuler::HitTestSplitterAndCapture(int y)
 {
     RECT rc;
-    GetClientRect(&rc);
+    GetPaneArea(&rc);
     for (std::list<SPLIT_PANE>::iterator it = m_listPane.begin(); it != m_listPane.end(); ++it)
     {
         int nSplitY = (int)((double)(rc.bottom - rc.top) * it->fRatio - 2.0);
@@ -95,7 +106,7 @@ LRESULT CWin32SizeRuler::OnPaint(WPARAM /*wParam*/, LPARAM /*lParam*/)
     PAINTSTRUCT ps;
     HDC hDC = BeginPaint(m_hWnd, &ps);
     RECT rc;
-    GetClientRect(&rc);
+    GetPaneArea(&rc);
     for (std::list<SPLIT_PANE>::iterator it = m_listPane.begin(); it != m_listPane.end(); ++it)
     {
         SPLIT_PANE* pPane = &*it;
@@ -112,8 +123,13 @@ LRESULT CWin32SizeRuler::OnPaint(WPARAM /*wParam*/, LPARAM /*lParam*/)
 
 LRESULT CWin32SizeRuler::OnSize(WPARAM /*wParam*/, LPARAM lParam)
 {
+    if (s_hFooter)
+        SendMessageA(s_hFooter, WM_SIZE, 0, 0);
+    int nHeight = (int)HIWORD(lParam) - s_nFooterHeight;
+    if (nHeight < 0)
+        nHeight = 0;
     if (m_listPane.size())
-        LayoutPanes(LOWORD(lParam), HIWORD(lParam));
+        LayoutPanes(LOWORD(lParam), nHeight);
     return 0;
 }
 
@@ -159,7 +175,7 @@ LRESULT CWin32SizeRuler::OnMouseMove(WPARAM wParam, LPARAM lParam)
     }
 
     RECT rc;
-    GetClientRect(&rc);
+    GetPaneArea(&rc);
     int nHeight = rc.bottom - rc.top;
     int nWidth = rc.right - rc.left;
     if (nHeight < 70 || nWidth <= 0)

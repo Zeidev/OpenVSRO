@@ -7703,7 +7703,7 @@ void CGObjPC::OnDayChanged()
 }
 
 // CGObjPC::vf414 (0x4EB670): controller slot 4.
-int CGObjPC::vf414(DWORD dwArg1, DWORD dwArg2)
+int CGObjPC::vf414(DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     void* pController = m_WorldContext.m_pController;
     if (!pController)

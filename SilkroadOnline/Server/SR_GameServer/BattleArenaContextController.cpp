@@ -10,7 +10,7 @@
 // (chunk 66). Each is __stdcall with the controller unused and only calls the object's slot.
 
 // CBattleArenaContextController::vf04
-int CBattleArenaContextController::Slot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2)
+int CBattleArenaContextController::Slot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return static_cast<CGObjPC*>(pChar)->vf411(dwArg1, dwArg2);
 }
@@ -48,7 +48,7 @@ int CWorldContextController::ForwardIsEnemy(CGObjChar* pChar, DWORD_PTR dwArg)
 }
 
 // sub_605100 (slot 4): slot 401.
-int CWorldContextController::ForwardSlot04(CGObjChar* pChar, DWORD dwArg1, DWORD dwArg2)
+int CWorldContextController::ForwardSlot04(CGObjChar* pChar, DWORD_PTR dwArg1, DWORD_PTR dwArg2)
 {
     return static_cast<CGObjPC*>(pChar)->vf401(dwArg1, dwArg2);
 }
