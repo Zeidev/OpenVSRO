@@ -48,9 +48,9 @@ void* CIFLattice::GetClassMetadataAddress()
 }
 
 // slot 1 (0x816410): the dword at record+0x0C (0xEECB40).
-int CIFLattice::GetClassMetadataValue()
+INT_PTR CIFLattice::GetClassMetadataValue()
 {
-    return (int)g_CIFLatticeRuntimeClass.pParent;
+    return (INT_PTR)g_CIFLatticeRuntimeClass.pParent;
 }
 
 // slot 49 (0x8164B0)

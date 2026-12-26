@@ -22,7 +22,7 @@ public:
     // slot 0 (0x47F6C0): the CNIFSlot runtime-class record (0x115E030).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x47F6D0): the record's +0x0C dword (0x115E03C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x47F7C0 (scalar deleting 0x47F790 frees through MemCacheFree).
     virtual ~CNIFSlot();
     // slot 29 (0x47F7E0): left button released over the slot: report command 0. Handled (1).

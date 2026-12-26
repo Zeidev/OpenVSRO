@@ -37,7 +37,7 @@ public:
     // slot 0 (0x6D9E10): the CIFQuickPartyWnd runtime-class record (0xEEAE30).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6D9E30): the record's +0x0C dword (0xEEAE3C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6D9D50 (scalar deleting 0x6D9E70 frees through MemCacheFree): the lock
     // button is scheduled for deletion.
     virtual ~CIFQuickPartyWnd();

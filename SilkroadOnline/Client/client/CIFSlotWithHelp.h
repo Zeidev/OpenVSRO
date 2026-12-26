@@ -114,7 +114,7 @@ public:
     // slot 0 (0x66B430): the CIFSlotWithHelp runtime-class record (0xEE9B18).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x66B450): the record's +0x0C dword (0xEE9B24, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x66ABC0 (scalar deleting 0x673E60 frees through MemCacheFree).
     virtual ~CIFSlotWithHelp();
     // slot 5 (0x66BCF0): the flash / sparkle counters, the item time and reuse-delay timers.

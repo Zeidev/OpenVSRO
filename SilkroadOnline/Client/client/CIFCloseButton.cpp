@@ -52,9 +52,9 @@ void* CIFCloseButton::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6570A0): the dword at record+0x0C (0xEE9874).
-int CIFCloseButton::GetClassMetadataValue()
+INT_PTR CIFCloseButton::GetClassMetadataValue()
 {
-    return (int)g_CIFCloseButtonRuntimeClass.pParent;
+    return (INT_PTR)g_CIFCloseButtonRuntimeClass.pParent;
 }
 
 // slot 10 (0x657140)

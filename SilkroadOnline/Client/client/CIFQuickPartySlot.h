@@ -56,7 +56,7 @@ public:
     // slot 0 (0x6D8260): the CIFQuickPartySlot runtime-class record (0xEEAE10).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6D8280): the record's +0x0C dword (0xEEAE1C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6D8300 (scalar deleting 0x6D8870 frees through MemCacheFree): the
     // face render buffer is deleted and the face frame picture released.
     virtual ~CIFQuickPartySlot();

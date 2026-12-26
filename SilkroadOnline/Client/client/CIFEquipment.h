@@ -66,7 +66,7 @@ public:
     // slot 0 (0x6AB5B0): the CIFEquipment runtime-class record (0xEEA75C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6ABBB0): the record's +0x0C dword (0xEEA768, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6AB5C0 (scalar deleting 0x6ABC30 frees through MemCacheFree).
     virtual ~CIFEquipment();
     // slot 3 (0x6AB4B0): the message map 0xDA6E88.

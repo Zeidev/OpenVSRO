@@ -76,9 +76,9 @@ void* CIODecal::GetClassMetadataAddress()
 }
 
 // 0xA63220 (slot 1)
-int CIODecal::GetClassMetadataValue()
+INT_PTR CIODecal::GetClassMetadataValue()
 {
-    return (int)g_CIODecalRuntimeClass.pParent;
+    return (INT_PTR)g_CIODecalRuntimeClass.pParent;
 }
 
 // --- slots ---------------------------------------------------------------------------------------------

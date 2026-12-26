@@ -25,9 +25,9 @@ void* CObj::GetClassMetadataAddress()
 }
 
 // 0x5CD470
-int CObj::GetClassMetadataValue()
+INT_PTR CObj::GetClassMetadataValue()
 {
-    return (int)g_CObjRuntimeClass.pParent;
+    return (INT_PTR)g_CObjRuntimeClass.pParent;
 }
 
 // 0xB94B90

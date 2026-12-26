@@ -27,7 +27,7 @@ public:
     // slot 0 (0x5AD8F0): the CNIFContributionSlot runtime-class record (0xEE8730).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5AE1A0): the record's +0x0C dword (0xEE873C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5AD900 (scalar deleting 0x5AE250 frees through MemCacheFree).
     virtual ~CNIFContributionSlot();
     // slot 3 (0x5AD8C0): the CNIFContributionSlot message map (0xD91E1C).

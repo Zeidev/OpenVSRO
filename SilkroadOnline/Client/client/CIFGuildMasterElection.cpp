@@ -101,9 +101,9 @@ void* CIFGuildMasterElection::GetClassMetadataAddress()
 }
 
 // slot 1 (0x708790): the dword at record+0x0C.
-int CIFGuildMasterElection::GetClassMetadataValue()
+INT_PTR CIFGuildMasterElection::GetClassMetadataValue()
 {
-    return (int)g_CIFGuildMasterElectionRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGuildMasterElectionRuntimeClass.pParent;
 }
 
 // slot 3 (0x708240)

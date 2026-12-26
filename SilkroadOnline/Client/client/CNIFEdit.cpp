@@ -276,9 +276,9 @@ void* CNIFEdit::GetClassMetadataAddress()
 }
 
 // slot 1 (0x47AA50): the dword at record+0x0C (0x115E01C).
-int CNIFEdit::GetClassMetadataValue()
+INT_PTR CNIFEdit::GetClassMetadataValue()
 {
-    return (int)g_CNIFEditRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFEditRuntimeClass.pParent;
 }
 
 // slot 3 (0x47AB10)

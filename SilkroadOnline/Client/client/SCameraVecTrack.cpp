@@ -129,7 +129,7 @@ void SCameraVecTrack::Serialize(CJArchiveFm& ar)
         ar.WriteValue(nCount);
         // No block for a track without keys (the original addresses its first key anyway).
         if ( nCount )
-            ar.Write(reinterpret_cast<const char*>(&keys[0]), nCount * sizeof(SPosKey));
+            ar.WriteRaw(&keys[0], nCount * sizeof(SPosKey));
         return;
     }
     keys.clear();
@@ -137,5 +137,5 @@ void SCameraVecTrack::Serialize(CJArchiveFm& ar)
     ar.ReadValue(nCount);
     keys.resize(nCount);
     if ( nCount )
-        ar.Read(reinterpret_cast<char*>(&keys[0]), nCount * sizeof(SPosKey));
+        ar.ReadRaw(&keys[0], nCount * sizeof(SPosKey));
 }

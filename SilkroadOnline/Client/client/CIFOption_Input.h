@@ -39,7 +39,7 @@ public:
     // slot 0 (0x6F1740): the CIFOption_Input runtime-class record (0xEEB0B8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6F18C0): the record's +0x0C dword (0xEEB0C4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6F1750 (scalar deleting 0x6F1940 frees through MemCacheFree).
     virtual ~CIFOption_Input();
     // slot 3 (0x6F16B0): the message map 0xDABC90.

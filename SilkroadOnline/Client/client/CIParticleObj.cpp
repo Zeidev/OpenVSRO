@@ -66,9 +66,9 @@ void* CIParticleObj::GetClassMetadataAddress()
 }
 
 // 0x9C5130 (slot 1)
-int CIParticleObj::GetClassMetadataValue()
+INT_PTR CIParticleObj::GetClassMetadataValue()
 {
-    return (int)g_CIParticleObjRuntimeClass.pParent;
+    return (INT_PTR)g_CIParticleObjRuntimeClass.pParent;
 }
 
 // 0x9C5340 (slot 7)

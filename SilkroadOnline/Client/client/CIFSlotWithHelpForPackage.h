@@ -31,7 +31,7 @@ public:
     // slot 0 (0x68C170): the CIFSlotWithHelpForPackage runtime-class record (0xEEA518).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x68C190): the record's +0x0C dword (0xEEA524, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x68BFB0 (scalar deleting 0x68C360 frees through MemCacheFree).
     virtual ~CIFSlotWithHelpForPackage();
     // slot 5 (0x687FF0): timer 1 / 2 step the new / hot badge frame (0..9), timer 3 counts the rare

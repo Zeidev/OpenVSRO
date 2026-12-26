@@ -71,7 +71,7 @@ public:
     // slot 0 (0x71AFC0): the CIFRequestGuildWar runtime-class record (0xEEB530).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x71AFE0): the record's +0x0C dword (0xEEB53C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x71AEE0 (scalar deleting 0x71B020 frees through MemCacheFree).
     virtual ~CIFRequestGuildWar();
     // slot 3 (0x71A4E0): the message map 0xDB1838.

@@ -117,9 +117,9 @@ int ModDataBumpEnv::Serialize(SModDataArchive* ar)
             *it = static_cast<char>(tolower(static_cast<unsigned char>(*it)));
         fm->WriteValue(static_cast<BYTE>(1));
         const char* pszName = pEntry->name.c_str();
-        size_t length = _mbstrlen(pszName);
-        fm->Write(reinterpret_cast<const char*>(&length), 4);
-        fm->Write(pszName, static_cast<UINT>(length));   // 0x40EE60
+        UINT length = static_cast<UINT>(_mbstrlen(pszName));   // 4 bytes in the file
+        fm->WriteRaw(&length, 4);
+        fm->Write(pszName, length);   // 0x40EE60
     }
     return 1;
 }

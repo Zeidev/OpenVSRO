@@ -44,7 +44,7 @@ public:
     // slot 0 (0x7D5D50): the CIFSilkRecieveList runtime-class record (0xEEC5A8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7D5DA0): the record's +0x0C dword (0xEEC5B4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7D5D60 (scalar deleting 0x7D5E20 frees through MemCacheFree).
     virtual ~CIFSilkRecieveList();
     // slot 3 (0x7D5C90): the message map 0xDCBC28.

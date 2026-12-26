@@ -251,9 +251,9 @@ void* CPSCharacterCreateEurope::GetClassMetadataAddress()
 }
 
 // slot 1 (0x852070): the dword at record+0x0C (0x00EED8E0).
-int CPSCharacterCreateEurope::GetClassMetadataValue()
+INT_PTR CPSCharacterCreateEurope::GetClassMetadataValue()
 {
-    return (int)g_CPSCharacterCreateEuropeRuntimeClass.pParent;
+    return (INT_PTR)g_CPSCharacterCreateEuropeRuntimeClass.pParent;
 }
 
 // slot 3 (0x8509C0)

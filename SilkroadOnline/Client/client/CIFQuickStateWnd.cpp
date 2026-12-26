@@ -55,9 +55,9 @@ void* CIFQuickStateWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x55E340): the dword at record+0x0C.
-int CIFQuickStateWnd::GetClassMetadataValue()
+INT_PTR CIFQuickStateWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFQuickStateWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFQuickStateWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x55E270)

@@ -46,7 +46,7 @@ void* CGObj::GetClassMetadataAddress()
 }
 
 // 0x629F70
-int CGObj::GetClassMetadataValue()
+INT_PTR CGObj::GetClassMetadataValue()
 {
-    return (int)g_CGObjRuntimeClass.pParent;
+    return (INT_PTR)g_CGObjRuntimeClass.pParent;
 }

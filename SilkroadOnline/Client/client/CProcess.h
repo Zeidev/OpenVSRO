@@ -39,7 +39,7 @@ public:
     // slot 0 (0xBA9750): return the CProcess runtime-class record (0x0110FA70).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0xBA9760): return the record's +0x0C dword (0x0110FA7C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0xBA9660; scalar deleting thunk 0xBA9870 is compiler-emitted and
     // frees through MemCacheFree.
     virtual ~CProcess();

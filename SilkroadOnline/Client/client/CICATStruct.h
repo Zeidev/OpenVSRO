@@ -47,7 +47,7 @@ public:
     // 0x52EA60 (slot 0): the runtime-class record 0x00EE774C. No object access.
     virtual void* GetClassMetadataAddress();
     // 0x52EA80 (slot 1): the class id dword 0x00EE7758. No object access.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0x52EA90; scalar deleting dtor 0x52ECF0 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CICATStruct();
 

@@ -45,7 +45,7 @@ public:
     // slot 0 (0x47AA40): the CNIFEdit runtime-class record (0x115E010).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x47AA50): the record's +0x0C dword (0x115E01C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x47AD10 (scalar deleting 0x47AC70 frees through MemCacheFree).
     virtual ~CNIFEdit();
     // slot 3 (0x47AB10): the message map 0xE15F10.

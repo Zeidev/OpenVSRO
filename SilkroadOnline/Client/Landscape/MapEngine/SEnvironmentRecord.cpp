@@ -7,7 +7,7 @@ namespace
     void WriteText(CJArchiveFm& ar, const char* pszText)
     {
         int nLength = lstrlenA(pszText);
-        ar.Write(reinterpret_cast<const char*>(&nLength), sizeof(nLength));
+        ar.WriteRaw(&nLength, sizeof(nLength));
         ar.Write(pszText, nLength);
     }
 

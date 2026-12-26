@@ -25,7 +25,7 @@ public:
     // slot 0 (0x8125E0): the CIFScrollManager runtime-class record (0xEECAD4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x812600): the record's +0x0C dword (0xEECAE0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x8125A0 (scalar deleting 0x812610 frees through MemCacheFree).
     virtual ~CIFScrollManager();
     // slot 3 (0x812380): the message map 0xDD1A18.

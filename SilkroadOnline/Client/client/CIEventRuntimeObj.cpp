@@ -87,9 +87,9 @@ void* CIEventRuntimeObj::GetClassMetadataAddress()
 }
 
 // 0x535550 (slot 1)
-int CIEventRuntimeObj::GetClassMetadataValue()
+INT_PTR CIEventRuntimeObj::GetClassMetadataValue()
 {
-    return (int)g_CIEventRuntimeObjRuntimeClass.pParent;
+    return (INT_PTR)g_CIEventRuntimeObjRuntimeClass.pParent;
 }
 
 // 0x5356F0 (slot 19)

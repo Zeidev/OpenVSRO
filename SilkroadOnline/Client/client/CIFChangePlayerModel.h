@@ -58,7 +58,7 @@ public:
     // slot 0 (0x7EE360): the CIFChangePlayerModel runtime-class record (0xEEC788).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7EE380): the record's +0x0C dword (0xEEC794, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7EE2C0 (scalar deleting 0x7EE430 frees through MemCacheFree).
     virtual ~CIFChangePlayerModel();
     // slot 3 (0x7EDBA0): the message map 0xDCD86C.

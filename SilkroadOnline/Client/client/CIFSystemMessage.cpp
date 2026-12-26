@@ -90,9 +90,9 @@ void* CIFSystemMessage::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7B8700): the dword at record+0x0C (0xEEC274).
-int CIFSystemMessage::GetClassMetadataValue()
+INT_PTR CIFSystemMessage::GetClassMetadataValue()
 {
-    return (int)g_CIFSystemMessageRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSystemMessageRuntimeClass.pParent;
 }
 
 // slot 3 (0x7B8440)

@@ -48,9 +48,9 @@ void* CIFDropDownButton::GetClassMetadataAddress()
 }
 
 // slot 1 (0x657340): the dword at record+0x0C (0x00EE9894).
-int CIFDropDownButton::GetClassMetadataValue()
+INT_PTR CIFDropDownButton::GetClassMetadataValue()
 {
-    return (int)g_CIFDropDownButtonRuntimeClass.pParent;
+    return (INT_PTR)g_CIFDropDownButtonRuntimeClass.pParent;
 }
 
 // slot 17 (0x6571E0)

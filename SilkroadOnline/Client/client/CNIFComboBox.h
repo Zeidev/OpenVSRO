@@ -30,7 +30,7 @@ public:
     // slot 0 (0x4869C0): the CNIFComboBox runtime-class record (0x115E130).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x4869D0): the record's +0x0C dword (0x115E13C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x486B80 (scalar deleting 0x486B20 frees through MemCacheFree): the
     // entries are deleted.
     virtual ~CNIFComboBox();

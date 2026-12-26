@@ -87,9 +87,9 @@ void* CPSQuickStart::GetClassMetadataAddress()
 }
 
 // slot 1 (0x862DF0): the dword at record+0x0C (0x00EED980).
-int CPSQuickStart::GetClassMetadataValue()
+INT_PTR CPSQuickStart::GetClassMetadataValue()
 {
-    return (int)g_CPSQuickStartRuntimeClass.pParent;
+    return (INT_PTR)g_CPSQuickStartRuntimeClass.pParent;
 }
 
 // slot 10 (0x862B90)

@@ -42,7 +42,7 @@ public:
     // slot 0 (0x65FF30): the CIFGuildSummonReq runtime-class record (0xEE9A88).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x65FF50): the record's +0x0C dword (0xEE9A94, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x65FF00 (scalar deleting 0x65FFF0 frees through MemCacheFree).
     virtual ~CIFGuildSummonReq();
     // slot 3 (0x65FD90): the message map 0xDA08C4.

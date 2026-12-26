@@ -84,9 +84,9 @@ void* CImitationObj::GetClassMetadataAddress()
 }
 
 // 0x9C3D30 (slot 1)
-int CImitationObj::GetClassMetadataValue()
+INT_PTR CImitationObj::GetClassMetadataValue()
 {
-    return (int)g_CImitationObjRuntimeClass.pParent;
+    return (INT_PTR)g_CImitationObjRuntimeClass.pParent;
 }
 
 // 0x9C3B70 (slot 5)

@@ -26,7 +26,7 @@ public:
     // slot 0 (0x5BA0A0): the CNIFGPHistoryWnd runtime-class record (0xEE87D0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5BA0C0): the record's +0x0C dword (0xEE87DC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5BA000 (scalar deleting 0x5BA280 frees through MemCacheFree).
     virtual ~CNIFGPHistoryWnd();
     // slot 3 (0x5B3EA0): the message map 0xD92370.

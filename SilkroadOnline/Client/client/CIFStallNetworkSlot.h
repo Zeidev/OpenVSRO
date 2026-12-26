@@ -26,7 +26,7 @@ public:
     // slot 0 (0x6CA800): the CIFStallNetworkSlot runtime-class record (0xEEAD30).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6CA820): the record's +0x0C dword (0xEEAD3C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6CA830 (scalar deleting 0x6CA9B0 frees through MemCacheFree).
     virtual ~CIFStallNetworkSlot();
     // slot 10 (0x6CB2D0): the layout and its controls; the item slot (12) loses flag 0x64. AL=1

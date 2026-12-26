@@ -76,9 +76,9 @@ void* CNIFOpenMarketBalanceSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5F4910): the dword at record+0x0C (0xEE9184).
-int CNIFOpenMarketBalanceSlot::GetClassMetadataValue()
+INT_PTR CNIFOpenMarketBalanceSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFOpenMarketBalanceSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFOpenMarketBalanceSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x5F3A50)

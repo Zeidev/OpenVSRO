@@ -30,7 +30,7 @@ public:
     // 0xB93B50 (slot 0): return the class metadata address 0x0110F86C. No object access.
     virtual void* GetClassMetadataAddress();
     // 0xB93B60 (slot 1): return the class metadata dword 0x0110F878. No object access.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xB94080; scalar deleting thunk 0xB940E0 (slot 2, frees via MemCacheFree 0xB96130). Frees the
     // event queue, then the CClassLink member unlinks and ~CObjChild runs.
     virtual ~CIEntity();

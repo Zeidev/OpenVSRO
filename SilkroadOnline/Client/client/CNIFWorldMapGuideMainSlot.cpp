@@ -74,9 +74,9 @@ void* CNIFWorldMapGuideMainSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6298E0): the dword at record+0x0C (0xEE9388).
-int CNIFWorldMapGuideMainSlot::GetClassMetadataValue()
+INT_PTR CNIFWorldMapGuideMainSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFWorldMapGuideMainSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFWorldMapGuideMainSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x6295E0)

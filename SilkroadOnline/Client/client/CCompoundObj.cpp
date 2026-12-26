@@ -2477,7 +2477,7 @@ int CCompoundObj::SaveCompoundArchive(void* archivePtr)
         const char* name = m_name.c_str();
         // Not in the original (fix): the original wrote the _mbstrlen character count, then that many bytes.
         DWORD nameLen = (DWORD)strlen(name);
-        archive->Write(reinterpret_cast<const char*>(&nameLen), 4);
+        archive->WriteRaw(&nameLen, 4);
         archive->Write(name, nameLen);
     }
 
@@ -2495,7 +2495,7 @@ int CCompoundObj::SaveCompoundArchive(void* archivePtr)
         // Not in the original (fix): the original wrote the _mbstrlen (character) count but that many BYTES,
         // truncating DBCS paths; the byte length is written.
         DWORD pathLen = (DWORD)strlen(p);
-        archive->Write(reinterpret_cast<const char*>(&pathLen), 4);
+        archive->WriteRaw(&pathLen, 4);
         archive->Write(p, pathLen);
     }
 

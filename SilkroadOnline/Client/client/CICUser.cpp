@@ -304,9 +304,9 @@ void* CICUser::GetClassMetadataAddress()
 }
 
 // 0x9DC110 (slot 1)
-int CICUser::GetClassMetadataValue()
+INT_PTR CICUser::GetClassMetadataValue()
 {
-    return (int)g_CICUserRuntimeClass.pParent;
+    return (INT_PTR)g_CICUserRuntimeClass.pParent;
 }
 
 // 0x9DB550 (slot 7)

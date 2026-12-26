@@ -122,9 +122,9 @@ void* CNIFListCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x483040): the dword at record+0x0C (0x115E0FC).
-int CNIFListCtrl::GetClassMetadataValue()
+INT_PTR CNIFListCtrl::GetClassMetadataValue()
 {
-    return (int)g_CNIFListCtrlRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFListCtrlRuntimeClass.pParent;
 }
 
 // slot 10 (0x483440)

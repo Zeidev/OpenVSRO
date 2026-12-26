@@ -102,9 +102,9 @@ void* CNIFOpenMarketAlramSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5F3C70): the dword at record+0x0C (0xEE91A4).
-int CNIFOpenMarketAlramSlot::GetClassMetadataValue()
+INT_PTR CNIFOpenMarketAlramSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFOpenMarketAlramSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFOpenMarketAlramSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x5F3AD0)

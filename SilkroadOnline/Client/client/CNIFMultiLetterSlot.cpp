@@ -75,9 +75,9 @@ void* CNIFMultiLetterSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5C9590): the dword at record+0x0C.
-int CNIFMultiLetterSlot::GetClassMetadataValue()
+INT_PTR CNIFMultiLetterSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFMultiLetterSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFMultiLetterSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x5C90F0)

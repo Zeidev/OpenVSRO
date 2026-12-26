@@ -83,9 +83,9 @@ void* CIFMallNotifyWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7D1770): the dword at record+0x0C (0xEEC4F4).
-int CIFMallNotifyWnd::GetClassMetadataValue()
+INT_PTR CIFMallNotifyWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFMallNotifyWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFMallNotifyWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x7D1690)

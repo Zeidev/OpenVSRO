@@ -32,7 +32,7 @@ public:
     // slot 0 (0x7D5AB0): the CIFSilkBuyList runtime-class record (0xEEC588).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7D5AD0): the record's +0x0C dword (0xEEC594, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7D5A10 (scalar deleting 0x7D5BE0 frees through MemCacheFree).
     virtual ~CIFSilkBuyList();
     // slot 3 (0x7D3B80): the message map 0xDCB820.

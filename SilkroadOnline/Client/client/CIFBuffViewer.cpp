@@ -142,9 +142,9 @@ void* CIFBuffViewer::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7FB4F0): the dword at record+0x0C (0xEEC914).
-int CIFBuffViewer::GetClassMetadataValue()
+INT_PTR CIFBuffViewer::GetClassMetadataValue()
 {
-    return (int)g_CIFBuffViewerRuntimeClass.pParent;
+    return (INT_PTR)g_CIFBuffViewerRuntimeClass.pParent;
 }
 
 // slot 10 (0x7FAB80)

@@ -54,9 +54,9 @@ void* CIFSkillWithdrawal::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7BCE90): the dword at record+0x0C.
-int CIFSkillWithdrawal::GetClassMetadataValue()
+INT_PTR CIFSkillWithdrawal::GetClassMetadataValue()
 {
-    return (int)g_CIFSkillWithdrawalRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSkillWithdrawalRuntimeClass.pParent;
 }
 
 // slot 10 (0x7BCF30)

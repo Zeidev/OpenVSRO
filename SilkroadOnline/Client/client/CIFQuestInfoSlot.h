@@ -26,7 +26,7 @@ public:
     // slot 0 (0x731C20): the CIFQuestInfoSlot runtime-class record (0xEEB888).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x731C60): the record's +0x0C dword (0xEEB894, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x731C30 (scalar deleting 0x731CE0 frees through MemCacheFree).
     virtual ~CIFQuestInfoSlot();
     // slot 10 (0x731DD0): the layout. AL=1.

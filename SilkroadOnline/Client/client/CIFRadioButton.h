@@ -30,7 +30,7 @@ public:
     // slot 0 (0x657770): the CIFRadioButton runtime-class record (0xEE98A8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x657A30): the record's +0x0C dword (0xEE98B4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x657780 (scalar deleting 0x657AB0 frees through MemCacheFree): the
     // two unit arrays are freed (the unit windows belong to the window tree).
     virtual ~CIFRadioButton();

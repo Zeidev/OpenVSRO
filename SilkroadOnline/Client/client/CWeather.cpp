@@ -66,9 +66,9 @@ void* CWeather::GetClassMetadataAddress()
 }
 
 // 0xA44060 (slot 1)
-int CWeather::GetClassMetadataValue()
+INT_PTR CWeather::GetClassMetadataValue()
 {
-    return (int)g_CWeatherRuntimeClass.pParent;
+    return (INT_PTR)g_CWeatherRuntimeClass.pParent;
 }
 
 // 0xA44050 (slot 14)

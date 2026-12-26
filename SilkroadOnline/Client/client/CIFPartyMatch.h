@@ -71,7 +71,7 @@ public:
     // slot 0 (0x737740): the CIFPartyMatch runtime-class record (0xEEB8CC).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x737760): the record's +0x0C dword (0xEEB8D8, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x737690 (scalar deleting 0x738090 frees through MemCacheFree).
     virtual ~CIFPartyMatch();
     // slot 3 (0x7325A0): the message map 0xDB3740.

@@ -135,7 +135,7 @@ int ModDataMtrl::Serialize(SModDataArchive* ar)
     for ( int i = 0; i < layerCount; ++i )
     {
         fm->WriteValue(m_layers[i].m_slot);                                     // +0x00
-        fm->Write((const char*)m_layers[i].m_data, sizeof(m_layers[i].m_data)); // +0x04, 16 bytes
+        fm->WriteRaw(m_layers[i].m_data, sizeof(m_layers[i].m_data)); // +0x04, 16 bytes
     }
 
     if ( (m_flags & 4) != 0 )
@@ -153,7 +153,7 @@ int ModDataMtrl::Serialize(SModDataArchive* ar)
     fm->WriteValue(m_dw54);    // +0x54
     fm->WriteValue(m_dw58);    // +0x58
     fm->WriteValue(m_dw5C);    // +0x5C
-    fm->Write((const char*)&m_renderState, sizeof(m_renderState));   // +0x60, 16 bytes
+    fm->WriteRaw(&m_renderState, sizeof(m_renderState));   // +0x60, 16 bytes
     fm->WriteValue(m_dw70);    // +0x70
     return 1;
 }
@@ -180,7 +180,7 @@ int ModDataMtrl::DeserializePayload(SModDataArchive* ar)
     for ( int i = 0; i < layerCount; ++i )
     {
         fm->ReadValue(m_layers[i].m_slot);                                // +0x00
-        fm->Read((char*)m_layers[i].m_data, sizeof(m_layers[i].m_data));  // +0x04, 16 bytes
+        fm->ReadRaw(m_layers[i].m_data, sizeof(m_layers[i].m_data));  // +0x04, 16 bytes
     }
 
     if ( (m_flags & 4) != 0 )
@@ -199,7 +199,7 @@ int ModDataMtrl::DeserializePayload(SModDataArchive* ar)
     fm->ReadValue(m_dw54);     // +0x54
     fm->ReadValue(m_dw58);     // +0x58
     fm->ReadValue(m_dw5C);     // +0x5C
-    fm->Read((char*)&m_renderState, sizeof(m_renderState));   // +0x60, 16 bytes
+    fm->ReadRaw(&m_renderState, sizeof(m_renderState));   // +0x60, 16 bytes
     fm->ReadValue(m_dw70);     // +0x70
     return 1;
 }

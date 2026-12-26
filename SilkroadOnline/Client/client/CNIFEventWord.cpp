@@ -76,9 +76,9 @@ void* CNIFEventWord::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5A38B0): the dword at record+0x0C (0xEE85B4).
-int CNIFEventWord::GetClassMetadataValue()
+INT_PTR CNIFEventWord::GetClassMetadataValue()
 {
-    return (int)g_CNIFEventWordRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFEventWordRuntimeClass.pParent;
 }
 
 // slot 3 (0x59FE00)

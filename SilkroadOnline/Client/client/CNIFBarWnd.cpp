@@ -79,9 +79,9 @@ void* CNIFBarWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x4723E0): the dword at record+0x0C.
-int CNIFBarWnd::GetClassMetadataValue()
+INT_PTR CNIFBarWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFBarWndRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFBarWndRuntimeClass.pParent;
 }
 
 // 0x472740

@@ -58,9 +58,9 @@ void* CIFItemMallPet::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7CB3B0): the dword at record+0x0C (0xEEC434).
-int CIFItemMallPet::GetClassMetadataValue()
+INT_PTR CIFItemMallPet::GetClassMetadataValue()
 {
-    return (int)g_CIFItemMallPetRuntimeClass.pParent;
+    return (INT_PTR)g_CIFItemMallPetRuntimeClass.pParent;
 }
 
 // slot 10 (0x7CB550)

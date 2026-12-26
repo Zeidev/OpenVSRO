@@ -120,9 +120,9 @@ void* CIFOption::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6EEB80): the dword at record+0x0C (0xEEB044).
-int CIFOption::GetClassMetadataValue()
+INT_PTR CIFOption::GetClassMetadataValue()
 {
-    return (int)g_CIFOptionRuntimeClass.pParent;
+    return (INT_PTR)g_CIFOptionRuntimeClass.pParent;
 }
 
 // slot 3 (0x6EE270)

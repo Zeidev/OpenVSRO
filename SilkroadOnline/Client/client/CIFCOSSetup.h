@@ -30,7 +30,7 @@ public:
     // slot 0 (0x7A8260): the CIFCOSSetup runtime-class record (0xEEC0E8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7A8620): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7A8270 (scalar deleting 0x7A86A0 frees through MemCacheFree).
     virtual ~CIFCOSSetup();
     // slot 3 (0x7A8220): the message map 0xDBB0E4.

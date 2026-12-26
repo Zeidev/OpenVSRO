@@ -50,7 +50,7 @@ int __stdcall COggStreamDecoder::ReadSignature(CJArchiveFm* pArchive, DWORD* pdw
     *pdwSignature = 0;
     if ( pArchive->m_pFileManager->GetFileSize(pArchive->m_hFile, NULL) < 4 )
         return -25;
-    pArchive->Read(reinterpret_cast<char*>(pdwSignature), sizeof(DWORD));
+    pArchive->ReadRaw(pdwSignature, sizeof(DWORD));
     return 0;
 }
 

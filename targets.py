@@ -194,7 +194,8 @@ def describe(b, o):
     if noui:
         CFLAGS.append('/DOPENVSRO_NO_UI')
     if wire:
-        CFLAGS.append('/DOPENVSRO_WIRE_CHECK')
+        # Force-included, so that the file functions of every source are the checked ones.
+        CFLAGS += ['/DOPENVSRO_WIRE_CHECK', '/FIBSLib\\WireCheck.h']
     if o.SECURITY_CONSTANTS is not None:
         CFLAGS.append('/DBSNET_SECURITY_CONSTANTS')
     if o.DB_FETCH_SINGLE_ROW is not None:
@@ -858,13 +859,12 @@ def describe(b, o):
     # the client links libjpeg statically for the screenshot writer (sro_client 0xBAA780 /
     # 0xBAABF0). The library files of makefile.vc (LIBOBJECTS) with the jmemnobs memory back end.
     CL_JPEG_INC = ['/IThirdParty\\jpeg-6b']
-    # x64: D3DX is in no 64-bit SDK before 2004, so the headers and libraries of the DirectX SDK
-    # DXSDK_LIB belongs to are used (a DLL there, d3dx9_43.dll with the SDK of June 2010).
+    # x64: D3DX is in no 64-bit SDK before 2004. The client takes the last D3DX 9 (d3dx9_43.dll)
+    # of toolchain\fetch_d3dx.py and the other DirectX headers and libraries of the Windows SDK.
     dx = o.DXSDK_LIB or ''
     DX_INC = 'ThirdParty\\DirectX\\DX90\\Include'
-    if x64 and dx:
-        root = os.path.dirname(os.path.dirname(os.path.normpath(dx)))
-        dx, DX_INC = root + '\\Lib\\x64', root + '\\Include'
+    if x64:
+        dx, DX_INC = 'toolchain\\d3dx\\Lib\\x64', 'toolchain\\d3dx\\Include'
     # (its <dsound.h> takes the interface version from _WIN32_WINNT)
     CL_DEFS = ['/wd4503', '/DSRO_CLIENT'] + (['/DDIRECTSOUND_VERSION=0x0900'] if x64 else []) + \
               (['/IJMX_Library\\BSLib\\ClientStl'] if vc80 else []) + \
@@ -902,8 +902,8 @@ def describe(b, o):
                   % (o.CLIENT_RES, cl_res), 'RES')
     else:
         cl_res = 'SilkroadOnline\\Client\\client\\res\\sro_client.res'
-    CL_DXLIBS = ['"%s\\%s"' % (dx, l) for l in ('d3d9.lib', 'd3dx9.lib', 'dsound.lib',
-                                                 'dxguid.lib', 'ddraw.lib')]
+    CL_DXLIBS = ['"%s\\%s"' % (dx, l) if l == 'd3dx9.lib' or not x64 else l
+                 for l in ('d3d9.lib', 'd3dx9.lib', 'dsound.lib', 'dxguid.lib', 'ddraw.lib')]
     CL_SYSLIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'advapi32.lib', 'shell32.lib',
                   'ole32.lib', 'oleaut32.lib', 'winmm.lib', 'ws2_32.lib', 'wininet.lib',
                   'imm32.lib', 'version.lib', 'comctl32.lib', 'shlwapi.lib', 'iphlpapi.lib']
@@ -911,7 +911,7 @@ def describe(b, o):
     # C4312). The exe asks for addresses below 2 GB, where such a pointer loses nothing.
     b.link(BIN + '\\sro_client.exe', LDFLAGS + (['/LARGEADDRESSAWARE:NO'] if x64 else []),
            CL_OBJS + LN_ZLIB + [cl_res] + CL_DXLIBS + CL_SYSLIBS, manifest=1,
-           fail=None if o.DXSDK_LIB is not None else
+           fail=None if o.DXSDK_LIB is not None or x64 else
            'build.cmd client needs DXSDK_LIB=^<DirectX 9 SDK Lib folder^> (see targets.py)')
     b.alias('client', BIN + '\\sro_client.exe')
 

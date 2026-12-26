@@ -275,9 +275,9 @@ void* CIFMessageBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x640F00): the dword at record+0x0C (0xEE95AC).
-int CIFMessageBox::GetClassMetadataValue()
+INT_PTR CIFMessageBox::GetClassMetadataValue()
 {
-    return (int)g_CIFMessageBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CIFMessageBoxRuntimeClass.pParent;
 }
 
 // slot 3 (0x63B410)

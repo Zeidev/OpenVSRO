@@ -47,7 +47,7 @@ public:
     // slot 0 (0x722350): the CIFAlchemyBox runtime-class record (0xEEB5F0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x722430): the record's +0x0C dword (0xEEB5FC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x722360 (scalar deleting 0x7224B0 frees through MemCacheFree); the
     // two tab tables are freed.
     virtual ~CIFAlchemyBox();

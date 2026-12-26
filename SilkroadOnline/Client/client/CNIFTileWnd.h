@@ -30,7 +30,7 @@ public:
     // slot 0 (0x474750): the CNIFTileWnd runtime-class record (0x115DF48).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x474760): the record's +0x0C dword (0x115DF54, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x4748C0 (scalar deleting 0x4748A0 frees through MemCacheFree).
     virtual ~CNIFTileWnd();
     // slot 10 (0x474960): reset the eight pieces (InitializeTextures), clear the tile flag; AL=1.

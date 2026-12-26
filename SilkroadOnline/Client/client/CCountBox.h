@@ -43,7 +43,7 @@ public:
     // slot 0 (0x4F4D60): the CCountBox runtime-class record (0xEE7480).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x4F4D80): the record's +0x0C dword (0xEE748C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x4F4D90 (scalar deleting 0x4F50B0 frees through MemCacheFree): the ten digit
     // textures and sigpower.ddj are released from the texture cache.
     virtual ~CCountBox();

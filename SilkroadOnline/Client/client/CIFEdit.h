@@ -37,7 +37,7 @@ public:
     // slot 0 (0x635C90): the CIFEdit runtime-class record (0xEE9540).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x635CB0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x635C10 (scalar deleting 0x635E10 frees through MemCacheFree).
     virtual ~CIFEdit();
     // slot 3 (0x634BA0): the message map 0xD9ADE4.

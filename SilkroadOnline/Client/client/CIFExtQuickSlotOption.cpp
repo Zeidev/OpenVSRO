@@ -72,9 +72,9 @@ void* CIFExtQuickSlotOption::GetClassMetadataAddress()
 }
 
 // slot 1 (0x65F910): the dword at record+0x0C (0xEE9A54).
-int CIFExtQuickSlotOption::GetClassMetadataValue()
+INT_PTR CIFExtQuickSlotOption::GetClassMetadataValue()
 {
-    return (int)g_CIFExtQuickSlotOptionRuntimeClass.pParent;
+    return (INT_PTR)g_CIFExtQuickSlotOptionRuntimeClass.pParent;
 }
 
 // slot 3 (0x65F780)

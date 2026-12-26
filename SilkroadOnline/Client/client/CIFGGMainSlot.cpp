@@ -76,9 +76,9 @@ void* CIFGGMainSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x765E00): the dword at record+0x0C (0xEEBECC).
-int CIFGGMainSlot::GetClassMetadataValue()
+INT_PTR CIFGGMainSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFGGMainSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGGMainSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x765D50)

@@ -34,7 +34,7 @@ public:
     // slot 0 (0x640EE0): the CIFMessageBox runtime-class record (0xEE95A0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x640F00): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x640D60 (scalar deleting 0x641380 frees through MemCacheFree).
     virtual ~CIFMessageBox();
     // slot 3 (0x63B410): the CIFMessageBox message map (0xD9B174).

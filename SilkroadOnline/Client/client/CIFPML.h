@@ -32,7 +32,7 @@ public:
     // slot 0 (0x649AD0): the CIFPML runtime-class record (0xEE9634).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x64A190): the record's +0x0C dword (0xEE9640, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x64C300 (scalar deleting 0x64C3B0 frees through MemCacheFree).
     virtual ~CIFPML();
     // slot 10 (0x64C270): the document (from its pool); doubled quotes unescaped. AL=1.

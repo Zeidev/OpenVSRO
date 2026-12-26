@@ -66,9 +66,9 @@ void* CIFSpinButtonCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x658080): the dword at record+0x0C (0xEE98D4).
-int CIFSpinButtonCtrl::GetClassMetadataValue()
+INT_PTR CIFSpinButtonCtrl::GetClassMetadataValue()
 {
-    return (int)g_CIFSpinButtonCtrlRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSpinButtonCtrlRuntimeClass.pParent;
 }
 
 // slot 3 (0x657F20)

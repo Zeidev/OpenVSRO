@@ -76,9 +76,9 @@ void* CNIFEnchantWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5920C0): the dword at record+0x0C (0xEE82E0).
-int CNIFEnchantWnd::GetClassMetadataValue()
+INT_PTR CNIFEnchantWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFEnchantWndRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFEnchantWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x591480)

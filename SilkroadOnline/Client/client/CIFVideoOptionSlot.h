@@ -38,7 +38,7 @@ public:
     // slot 0 (0x6F6DA0): the CIFVideoOptionSlot runtime-class record (0xEEB178).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6F6EE0): the record's +0x0C dword (0xEEB184, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6F6DB0 (scalar deleting 0x6F6F80 frees through MemCacheFree).
     virtual ~CIFVideoOptionSlot();
     // slot 3 (0x6F6D60): the message map 0xDAC5DC.

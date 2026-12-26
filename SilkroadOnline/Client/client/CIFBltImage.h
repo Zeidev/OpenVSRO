@@ -26,7 +26,7 @@ public:
     // slot 0 (0x62C480): the CIFBltImage runtime-class record (0xEE93EC).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x62C640): the record's +0x0C dword (0xEE93F8, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x62C460 (scalar deleting 0x62C680 frees through MemCacheFree).
     virtual ~CIFBltImage();
     // slot 10 (0x62C490): nothing to build; accept. (CIFWnd::OnCreate is not called.)

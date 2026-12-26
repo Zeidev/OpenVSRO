@@ -19,7 +19,7 @@ public:
     // slot 0 (0x657060): the CIFCloseButton runtime-class record (0xEE9868).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6570A0): the record's +0x0C dword (0xEE9874, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x657070 (scalar deleting 0x657120 frees through MemCacheFree; the
     // CTextBoard thunk 0x657090 adjusts to it).
     virtual ~CIFCloseButton();

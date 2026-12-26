@@ -63,7 +63,7 @@ public:
     // slot 0 (0x591870): the CNIFSocketWnd runtime-class record (0xEE8588).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x592040): the record's +0x0C dword (0xEE8594, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x591880 (scalar deleting 0x592180 frees through MemCacheFree).
     virtual ~CNIFSocketWnd();
     // slot 3 (0x591820): the message map 0xD8ED14.

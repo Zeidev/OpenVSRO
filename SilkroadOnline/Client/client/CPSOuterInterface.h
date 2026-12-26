@@ -34,7 +34,7 @@ public:
     // slot 0 (0x862980): return the CPSOuterInterface runtime-class record (0x00EED954).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x862990): return the record's +0x0C dword (0x00EED960, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x8628B0; scalar deleting thunk 0x862AA0 is compiler-emitted and
     // frees through MemCacheFree.
     virtual ~CPSOuterInterface();

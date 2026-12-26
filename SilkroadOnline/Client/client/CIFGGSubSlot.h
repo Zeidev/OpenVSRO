@@ -35,7 +35,7 @@ public:
     // slot 0 (0x768DC0): the CIFGGSubSlot runtime-class record (0xEEBF00).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x768DE0): the record's +0x0C dword (0xEEBF0C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x768DF0 (scalar deleting 0x768EC0 frees through MemCacheFree).
     virtual ~CIFGGSubSlot();
     // slot 10 (0x768F20): the "Create" controls of "resinfo\ifggsubslot.txt"; the lamp hidden with

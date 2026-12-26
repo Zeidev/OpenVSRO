@@ -39,7 +39,7 @@ public:
     // slot 0 (0x7B20E0): the CIFExchange runtime-class record (0xEEC1E8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7B2560): the record's +0x0C dword (0xEEC1F4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7B20F0 (scalar deleting 0x7B25E0 frees through MemCacheFree).
     virtual ~CIFExchange();
     // slot 3 (0x7B1FE0): the message map 0xDBCDE8.

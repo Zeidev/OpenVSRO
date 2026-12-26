@@ -45,7 +45,7 @@ public:
     // slot 0 (0x753C20): the CIFCheckConfirmWnd runtime-class record (0xEEBAD4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x753C40): the record's +0x0C dword (0xEEBAE0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x753BC0 (scalar deleting 0x753CF0 frees through MemCacheFree).
     virtual ~CIFCheckConfirmWnd();
     // slot 3 (0x753530): the CIFCheckConfirmWnd message map (0xDB5CC8).

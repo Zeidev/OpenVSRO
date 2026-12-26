@@ -60,9 +60,9 @@ void* CNIFServerEvent::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7FAAC0): the dword at record+0x0C (0xEEC8F4).
-int CNIFServerEvent::GetClassMetadataValue()
+INT_PTR CNIFServerEvent::GetClassMetadataValue()
 {
-    return (int)g_CNIFServerEventRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFServerEventRuntimeClass.pParent;
 }
 
 // slot 3 (0x7FA720)

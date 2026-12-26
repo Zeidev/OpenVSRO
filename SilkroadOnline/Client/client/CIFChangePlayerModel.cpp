@@ -137,9 +137,9 @@ void* CIFChangePlayerModel::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7EE380): the dword at record+0x0C (0xEEC794).
-int CIFChangePlayerModel::GetClassMetadataValue()
+INT_PTR CIFChangePlayerModel::GetClassMetadataValue()
 {
-    return (int)g_CIFChangePlayerModelRuntimeClass.pParent;
+    return (INT_PTR)g_CIFChangePlayerModelRuntimeClass.pParent;
 }
 
 // slot 3 (0x7EDBA0)

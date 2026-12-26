@@ -80,9 +80,9 @@ void* CNIFSpinButtonCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x49D160): the dword at record+0x0C (0x115E374).
-int CNIFSpinButtonCtrl::GetClassMetadataValue()
+INT_PTR CNIFSpinButtonCtrl::GetClassMetadataValue()
 {
-    return (int)g_CNIFSpinButtonCtrlRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFSpinButtonCtrlRuntimeClass.pParent;
 }
 
 // slot 3 (0x49D240)

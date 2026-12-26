@@ -52,7 +52,7 @@ public:
     // slot 0 (0x660CE0): the CIFMinimap runtime-class record (0xEE9AC8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x660D00): the record's +0x0C dword (0xEE9AD4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x661C10 (scalar deleting 0x6624F0 frees through MemCacheFree).
     virtual ~CIFMinimap();
     // slot 3 (0x660610): the message map 0xDA0B54.

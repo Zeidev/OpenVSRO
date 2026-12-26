@@ -38,7 +38,7 @@ public:
     // slot 0 (0x571900): return the CGWnd runtime-class record (0x0110F94C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x571910): return the record's +0x0C dword (0x0110F958, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0xB9D7A0 (clears the capture / drag / focus windows when they name
     // this object, chains ~CGWndBase). The scalar deleting thunk 0xB9E2A0 is compiler-emitted and
     // frees through MemCacheFree.

@@ -41,7 +41,7 @@ class CGScript : public CGWnd
 public:
     // --- slot overrides ---
     virtual void* GetClassMetadataAddress();           // slot 0  (0x5290B0)
-    virtual int GetClassMetadataValue();               // slot 1  (0x5290C0)
+    virtual INT_PTR GetClassMetadataValue();               // slot 1  (0x5290C0)
     virtual ~CGScript();                               // slot 2  (0x528D10; deleting 0x529560)
     virtual void* GetSharedDispatchMetadata();         // slot 3  (0x503CC0)
 

@@ -68,9 +68,9 @@ void* CNIFHelperBubbleWindow::GetClassMetadataAddress()
 }
 
 // slot 1 (0x4967C0): the dword at record+0x0C (0x115E26C).
-int CNIFHelperBubbleWindow::GetClassMetadataValue()
+INT_PTR CNIFHelperBubbleWindow::GetClassMetadataValue()
 {
-    return (int)g_CNIFHelperBubbleWindowRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFHelperBubbleWindowRuntimeClass.pParent;
 }
 
 // slot 10 (0x496910)

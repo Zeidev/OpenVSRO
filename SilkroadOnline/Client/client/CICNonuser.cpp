@@ -53,7 +53,7 @@ void* CICNonuser::GetClassMetadataAddress()
 }
 
 // 0x9D4320 (slot 1)
-int CICNonuser::GetClassMetadataValue()
+INT_PTR CICNonuser::GetClassMetadataValue()
 {
-    return (int)g_CICNonuserRuntimeClass.pParent;
+    return (INT_PTR)g_CICNonuserRuntimeClass.pParent;
 }

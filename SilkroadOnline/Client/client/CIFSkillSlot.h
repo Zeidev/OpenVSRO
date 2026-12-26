@@ -29,7 +29,7 @@ public:
     // slot 0 (0x6A0860): the CIFSkillSlot runtime-class record (0xEEA69C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6A0880): the record's +0x0C dword (0xEEA6A8, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6A0890 (scalar deleting 0x6A0960 frees through MemCacheFree).
     virtual ~CIFSkillSlot();
     // slot 3 (0x6A06B0): the message map 0xDA61A4.

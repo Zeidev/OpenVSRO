@@ -28,7 +28,7 @@ public:
     // slot 0 (0x7EF9F0): the CIFCASChatView runtime-class record (0xEEC7C8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7EFA10): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7EFA20 (scalar deleting 0x7EFAF0 frees through MemCacheFree).
     virtual ~CIFCASChatView();
     // slot 3 (0x7EF950): the message map 0xDCDC64.

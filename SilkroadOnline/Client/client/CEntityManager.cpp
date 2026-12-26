@@ -83,9 +83,9 @@ void* CEntityManager::GetClassMetadataAddress()
 }
 
 // slot 1 (0xBA3A20): the dword at record+0x0C (0x0110F984).
-int CEntityManager::GetClassMetadataValue()
+INT_PTR CEntityManager::GetClassMetadataValue()
 {
-    return (int)g_CEntityManagerRuntimeClass.pParent;
+    return (INT_PTR)g_CEntityManagerRuntimeClass.pParent;
 }
 
 // slot 7 (0xBA2820)

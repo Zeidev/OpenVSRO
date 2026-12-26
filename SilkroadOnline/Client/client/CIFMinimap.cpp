@@ -230,9 +230,9 @@ void* CIFMinimap::GetClassMetadataAddress()
 }
 
 // slot 1 (0x660D00): the dword at record+0x0C (0xEE9AD4).
-int CIFMinimap::GetClassMetadataValue()
+INT_PTR CIFMinimap::GetClassMetadataValue()
 {
-    return (int)g_CIFMinimapRuntimeClass.pParent;
+    return (INT_PTR)g_CIFMinimapRuntimeClass.pParent;
 }
 
 // slot 3 (0x660610)

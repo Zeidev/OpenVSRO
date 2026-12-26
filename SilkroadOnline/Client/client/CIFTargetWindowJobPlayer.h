@@ -29,7 +29,7 @@ public:
     // slot 0 (0x69AB60): the CIFTargetWindowJobPlayer runtime-class record (0xEEA5BC).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x69ABA0): the record's +0x0C dword (0xEEA5C8, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x69AB70 (scalar deleting 0x69AC20 frees through MemCacheFree).
     virtual ~CIFTargetWindowJobPlayer();
     // slot 10 (0x69AC40): the layout. AL=1 (CIFWnd's is not called).

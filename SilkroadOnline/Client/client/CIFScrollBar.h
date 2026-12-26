@@ -29,7 +29,7 @@ public:
     // slot 0 (0x658F70): the CIFScrollBar runtime-class record (0xEE9928).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x659320): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x658F80 (scalar deleting 0x6593A0 frees through MemCacheFree).
     virtual ~CIFScrollBar();
     // slot 10 (0x658FA0): reset the state: no track, empty range 0..0 with step 1, position 0,

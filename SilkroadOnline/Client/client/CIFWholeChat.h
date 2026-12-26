@@ -36,7 +36,7 @@ public:
     // slot 0 (0x7EF2F0): the CIFWholeChat runtime-class record (0xEEC7A8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7EF4B0): the record's +0x0C dword (0xEEC7B4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7EF300 (scalar deleting 0x7EF530 frees through MemCacheFree).
     virtual ~CIFWholeChat();
     // slot 3 (0x7EF2A0): the message map 0xDCDA78.

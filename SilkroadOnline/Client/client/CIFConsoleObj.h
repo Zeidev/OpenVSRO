@@ -35,7 +35,7 @@ public:
     // 0x537B40 (slot 0): the CIFConsoleObj runtime-class record.
     virtual void* GetClassMetadataAddress();
     // 0x539680 (slot 1): the record's parent link.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0x537B20; scalar deleting thunk 0x539720 (slot 2, frees via MemCacheFree 0xB96130). Nothing of
     // its own (the buffers are released by OnDestroy), then ~CIObject.
     virtual ~CIFConsoleObj();

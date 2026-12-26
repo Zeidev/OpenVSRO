@@ -108,9 +108,9 @@ void* CGWndBase::GetClassMetadataAddress()
 }
 
 // 0xB8FDA0 (slot 1): the dword at record+0x0C (0x0110F63C).
-int CGWndBase::GetClassMetadataValue()
+INT_PTR CGWndBase::GetClassMetadataValue()
 {
-    return (int)g_CGWndBaseRuntimeClass.pParent;
+    return (INT_PTR)g_CGWndBaseRuntimeClass.pParent;
 }
 
 // 0xB90A80 (slot 7)

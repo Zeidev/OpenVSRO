@@ -30,7 +30,7 @@ public:
     // slot 0 (0x7F6400): the CIFCASResultSlot runtime-class record (0xEEC848).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7F6420): the record's +0x0C dword (0xEEC854, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7F6430 (scalar deleting 0x7F6570 frees through MemCacheFree).
     virtual ~CIFCASResultSlot();
     // slot 10 (0x7F66A0): the layout and the two text controls. AL=1.

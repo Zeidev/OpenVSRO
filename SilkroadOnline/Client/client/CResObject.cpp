@@ -67,7 +67,7 @@ namespace
     {
         const char* psz = str.c_str();
         UINT nLength = (UINT)_mbstrlen(psz);
-        ar.Write(reinterpret_cast<const char*>(&nLength), sizeof(nLength));
+        ar.WriteRaw(&nLength, sizeof(nLength));
         ar.Write(psz, nLength);
     }
 
@@ -193,11 +193,11 @@ int CResObject::ReadFromArchive(CJArchiveFm* pAr, const SResFileHeader* pHeader,
     SeekSection(ar, adwSection[SECTION_GENERAL]);
     ar.ReadString(m_strPath);
     m_bSectionsRead = 1;
-    ar.Read(reinterpret_cast<char*>(&m_vBoundMin), 2 * sizeof(D3DXVECTOR3));
-    ar.Read(reinterpret_cast<char*>(&m_vBoundMin2), 2 * sizeof(D3DXVECTOR3));
+    ar.ReadRaw(&m_vBoundMin, 2 * sizeof(D3DXVECTOR3));
+    ar.ReadRaw(&m_vBoundMin2, 2 * sizeof(D3DXVECTOR3));
     ar.ReadValue(m_bHasLocalMatrix);
     if (m_bHasLocalMatrix)
-        ar.Read(reinterpret_cast<char*>(&m_matLocal), sizeof(m_matLocal));
+        ar.ReadRaw(&m_matLocal, sizeof(m_matLocal));
 
     unsigned int nMaterialSet = pnMaterialSet ? (unsigned int)*pnMaterialSet : 0;
 
@@ -1353,11 +1353,11 @@ int CResObject::WriteToArchive(CJArchiveFm* pAr)
     adwSection[SECTION_GENERAL] = TellSection(ar);
     WriteArchiveName(ar, m_strPath);
     m_bSectionsRead = 1;
-    ar.Write(reinterpret_cast<const char*>(&m_vBoundMin), 2 * sizeof(D3DXVECTOR3));
-    ar.Write(reinterpret_cast<const char*>(&m_vBoundMin2), 2 * sizeof(D3DXVECTOR3));
+    ar.WriteRaw(&m_vBoundMin, 2 * sizeof(D3DXVECTOR3));
+    ar.WriteRaw(&m_vBoundMin2, 2 * sizeof(D3DXVECTOR3));
     ar.WriteValue(m_bHasLocalMatrix);
     if (m_bHasLocalMatrix)
-        ar.Write(reinterpret_cast<const char*>(&m_matLocal), sizeof(m_matLocal));
+        ar.WriteRaw(&m_matLocal, sizeof(m_matLocal));
 
     // Materials: the named material sets.
     adwSection[SECTION_MATERIALS] = TellSection(ar);

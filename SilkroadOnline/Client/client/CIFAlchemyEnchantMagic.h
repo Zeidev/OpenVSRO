@@ -46,7 +46,7 @@ public:
     // slot 0 (0x722C50): the CIFAlchemyEnchantMagic runtime-class record (0xEEB610).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x722D10): the record's +0x0C dword (0xEEB61C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x722C60 (scalar deleting 0x722D90 frees through MemCacheFree); the
     // slot table is freed.
     virtual ~CIFAlchemyEnchantMagic();

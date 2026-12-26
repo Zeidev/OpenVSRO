@@ -89,9 +89,9 @@ void* CIFSkillPracticeBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7061F0): the dword at record+0x0C (0xEEB208).
-int CIFSkillPracticeBox::GetClassMetadataValue()
+INT_PTR CIFSkillPracticeBox::GetClassMetadataValue()
 {
-    return (int)g_CIFSkillPracticeBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSkillPracticeBoxRuntimeClass.pParent;
 }
 
 // slot 3 (0x706160)

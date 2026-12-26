@@ -29,7 +29,7 @@ public:
     // slot 0 (0x4723D0): the CNIFBarWnd runtime-class record (0x115DF08).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x4723E0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x472540 (scalar deleting 0x472520 frees through MemCacheFree): the
     // pictures are released.
     virtual ~CNIFBarWnd();

@@ -469,7 +469,7 @@ BOOL CTga::LoadFromArchive(const char* pszName, IFileManager* pFileManager)
         return FALSE;
 
     STgaHeader hdr;
-    ar.Read((char*)&hdr, sizeof(hdr));
+    ar.ReadRaw(&hdr, sizeof(hdr));
     if (hdr.byColorMapType || (hdr.byImageType != 10 && hdr.byImageType != 2))
         return FALSE;
     if (hdr.byIdLength)
@@ -507,7 +507,7 @@ BOOL CTga::LoadFromArchive(const char* pszName, IFileManager* pFileManager)
                 BYTE pixel[4] = { 0, 0, 0, 0 };
                 if (byPacket & 0x80)
                 {
-                    ar.Read((char*)pixel, nBpp);
+                    ar.ReadRaw(pixel, nBpp);
                     for (int k = 0; k < n; ++k)
                     {
                         if (nDecoded < nTotal)
@@ -526,7 +526,7 @@ BOOL CTga::LoadFromArchive(const char* pszName, IFileManager* pFileManager)
                 {
                     for (int k = 0; k < n; ++k)
                     {
-                        ar.Read((char*)pixel, nBpp);
+                        ar.ReadRaw(pixel, nBpp);
                         if (nDecoded < nTotal)
                         {
                             const int nFileRow = nDecoded / m_nWidth;
@@ -546,7 +546,7 @@ BOOL CTga::LoadFromArchive(const char* pszName, IFileManager* pFileManager)
             BYTE* pRow = new BYTE[m_nPitch];
             for (int nFileRow = 0; nFileRow < m_nHeight; ++nFileRow)
             {
-                ar.Read((char*)pRow, m_nPitch);
+                ar.ReadRaw(pRow, m_nPitch);
                 const int nMemRow = (hdr.byDescriptor & 0x20) ? nFileRow : m_nHeight - 1 - nFileRow;
                 BYTE* pDest = m_pData + nMemRow * m_nPitch;
                 if (hdr.byDescriptor & 0x10)

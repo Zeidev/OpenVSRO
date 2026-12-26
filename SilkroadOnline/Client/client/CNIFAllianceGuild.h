@@ -34,7 +34,7 @@ public:
     // slot 0 (0x57C420): the CNIFAllianceGuild runtime-class record (0xEE8070).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x57C440): the record's +0x0C dword (0xEE807C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x57C340 (scalar deleting 0x57C520 frees through MemCacheFree).
     virtual ~CNIFAllianceGuild();
     // slot 3 (0x57ABA0): the message map 0xD8C428.

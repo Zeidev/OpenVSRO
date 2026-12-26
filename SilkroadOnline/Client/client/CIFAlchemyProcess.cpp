@@ -135,9 +135,9 @@ void* CIFAlchemyProcess::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7267E0): the dword at record+0x0C (0xEEB63C).
-int CIFAlchemyProcess::GetClassMetadataValue()
+INT_PTR CIFAlchemyProcess::GetClassMetadataValue()
 {
-    return (int)g_CIFAlchemyProcessRuntimeClass.pParent;
+    return (INT_PTR)g_CIFAlchemyProcessRuntimeClass.pParent;
 }
 
 // slot 3 (0x723870)

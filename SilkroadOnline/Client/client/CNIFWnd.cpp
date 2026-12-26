@@ -151,9 +151,9 @@ void* CNIFWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x46C220): the dword at record+0x0C (0x115DEAC).
-int CNIFWnd::GetClassMetadataValue()
+INT_PTR CNIFWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFWndRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x46C3C0)

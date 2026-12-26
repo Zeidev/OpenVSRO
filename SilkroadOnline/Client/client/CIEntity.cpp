@@ -100,9 +100,9 @@ void* CIEntity::GetClassMetadataAddress()
 }
 
 // 0xB93B60 (slot 1)
-int CIEntity::GetClassMetadataValue()
+INT_PTR CIEntity::GetClassMetadataValue()
 {
-    return (int)g_CIEntityRuntimeClass.pParent;
+    return (INT_PTR)g_CIEntityRuntimeClass.pParent;
 }
 
 // 0x52EA70 (slot 7)

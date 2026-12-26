@@ -27,7 +27,7 @@ public:
     // slot 0 (0x481E70): the CNIFStatic runtime-class record (0x115E090).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x481E80): the record's +0x0C dword (0x115E09C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x481FF0 (scalar deleting 0x481FC0 frees through MemCacheFree).
     virtual ~CNIFStatic();
     // slot 10 (0x482010): creation hook, accept (AL=1).

@@ -44,7 +44,7 @@ public:
     // slot 0 (0x5816E0): the CNIFBattleArenaGuildWnd runtime-class record (0xEE80B0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x581700): the record's +0x0C dword (0xEE80BC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x582190 (scalar deleting 0x5825E0 frees through MemCacheFree).
     virtual ~CNIFBattleArenaGuildWnd();
     // slot 3 (0x580780): the message map 0xD8C918.

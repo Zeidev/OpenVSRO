@@ -58,9 +58,9 @@ void* CIFDurabilityErr::GetClassMetadataAddress()
 }
 
 // slot 1 (0x811ED0): the dword at record+0x0C (0xEECAC0).
-int CIFDurabilityErr::GetClassMetadataValue()
+INT_PTR CIFDurabilityErr::GetClassMetadataValue()
 {
-    return (int)g_CIFDurabilityErrRuntimeClass.pParent;
+    return (INT_PTR)g_CIFDurabilityErrRuntimeClass.pParent;
 }
 
 // slot 5 (0x811B70)

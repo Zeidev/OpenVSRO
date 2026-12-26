@@ -45,9 +45,9 @@ void* CIFLoading::GetClassMetadataAddress()
 }
 
 // 0x660500: the dword at record+0x0C (0xEE9AB4).
-int CIFLoading::GetClassMetadataValue()
+INT_PTR CIFLoading::GetClassMetadataValue()
 {
-    return (int)g_CIFLoadingRuntimeClass.pParent;
+    return (INT_PTR)g_CIFLoadingRuntimeClass.pParent;
 }
 
 // 0x660470

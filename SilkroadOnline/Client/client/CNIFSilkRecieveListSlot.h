@@ -23,7 +23,7 @@ public:
     // slot 0 (0x7E9C50): the CNIFSilkRecieveListSlot runtime-class record (0xEEC768).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7EA1C0): the record's +0x0C dword (0xEEC774, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7E9C60 (scalar deleting 0x7EA2F0 frees through MemCacheFree).
     virtual ~CNIFSilkRecieveListSlot();
     // slot 3 (0x7E9C20): the message map 0xDCD4CC.

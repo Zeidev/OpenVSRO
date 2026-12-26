@@ -19,7 +19,7 @@ public:
     // slot 0 (0x657320): the CIFDropDownButton runtime-class record (0x00EE9888).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x657340): the record's +0x0C dword (0x00EE9894, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x657570 (the pictures emptied, ~CIFButton); scalar deleting thunk
     // 0x6576A0 frees through MemCacheFree.
     virtual ~CIFDropDownButton();

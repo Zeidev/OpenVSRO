@@ -41,7 +41,7 @@ void Animation::ReadFromArchive(CJArchiveFm& ar)
     m_vecKeyTimes.reserve(nKeys);
     m_vecKeyTimes.resize(nKeys, 0);
     if (nKeys > 0)
-        ar.Read(reinterpret_cast<char*>(&m_vecKeyTimes[0]), 4 * nKeys);
+        ar.ReadRaw(&m_vecKeyTimes[0], 4 * nKeys);
 
     int nTracks;
     ar.ReadValue(nTracks);

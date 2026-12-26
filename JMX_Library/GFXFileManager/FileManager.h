@@ -90,6 +90,18 @@ public:
     // CP 0x1000BD50 / CW 0x10014AB0.
     virtual BOOL Write(HANDLE hFile, const void* pBuffer, DWORD dwSize,
                        DWORD* pdwWritten) = 0;                                  // 19
+#ifdef OPENVSRO_WIRE_CHECK
+    template <class T> BOOL Read(HANDLE hFile, T* pBuffer, DWORD dwSize, DWORD* pdwRead)
+    {
+        BS_WIRE_TYPE(T);
+        return Read(hFile, (void*)pBuffer, dwSize, pdwRead);
+    }
+    template <class T> BOOL Write(HANDLE hFile, const T* pBuffer, DWORD dwSize, DWORD* pdwWritten)
+    {
+        BS_WIRE_TYPE(T);
+        return Write(hFile, (const void*)pBuffer, dwSize, pdwWritten);
+    }
+#endif
     // Drive and directory of the program (from the command line). CP 0x10005960 /
     // CW 0x10011860.
     virtual const char* GetExeDirectory() = 0;                                  // 20

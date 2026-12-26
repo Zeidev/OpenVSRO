@@ -134,9 +134,9 @@ void* CIObject::GetClassMetadataAddress()
 }
 
 // 0x9C4970 (slot 1)
-int CIObject::GetClassMetadataValue()
+INT_PTR CIObject::GetClassMetadataValue()
 {
-    return (int)g_CIObjectRuntimeClass.pParent;
+    return (INT_PTR)g_CIObjectRuntimeClass.pParent;
 }
 
 // 0x9C4130

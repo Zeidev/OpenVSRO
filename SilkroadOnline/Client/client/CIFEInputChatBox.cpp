@@ -51,9 +51,9 @@ void* CIFEInputChatBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x65CF70): the dword at record+0x0C.
-int CIFEInputChatBox::GetClassMetadataValue()
+INT_PTR CIFEInputChatBox::GetClassMetadataValue()
 {
-    return (int)g_CIFEInputChatBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CIFEInputChatBoxRuntimeClass.pParent;
 }
 
 // slot 10 (0x65CF30)

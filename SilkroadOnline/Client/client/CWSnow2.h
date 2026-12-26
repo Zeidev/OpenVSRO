@@ -17,7 +17,7 @@ public:
     // 0xA45E00 (slot 0): the CWSnow2 runtime-class record 0x0110A6D4.
     virtual void* GetClassMetadataAddress();
     // 0xA45E10 (slot 1): the record's +0x0C dword, its base-class link.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA45E20; scalar deleting thunk 0xA45EB0 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CWSnow2();
 

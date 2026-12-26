@@ -52,7 +52,7 @@ public:
     // slot 0 (0x6BA300): the CIFStall runtime-class record (0xEEA808).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6BA320): the record's +0x0C dword (0xEEA814, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6BA1F0 (scalar deleting 0x6BA330 frees through MemCacheFree).
     virtual ~CIFStall();
     // slot 3 (0x6B9660): the message map 0xDA7CAC.

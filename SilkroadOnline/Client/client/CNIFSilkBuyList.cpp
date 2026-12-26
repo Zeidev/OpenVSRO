@@ -74,9 +74,9 @@ void* CNIFSilkBuyList::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7ED780): the dword at record+0x0C (0xEEC734).
-int CNIFSilkBuyList::GetClassMetadataValue()
+INT_PTR CNIFSilkBuyList::GetClassMetadataValue()
 {
-    return (int)g_CNIFSilkBuyListRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFSilkBuyListRuntimeClass.pParent;
 }
 
 // slot 3 (0x7E9B70)

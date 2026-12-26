@@ -162,9 +162,9 @@ void* CICMonster::GetClassMetadataAddress()
 }
 
 // 0x9D3330 (slot 1)
-int CICMonster::GetClassMetadataValue()
+INT_PTR CICMonster::GetClassMetadataValue()
 {
-    return (int)g_CICMonsterRuntimeClass.pParent;
+    return (INT_PTR)g_CICMonsterRuntimeClass.pParent;
 }
 
 // --- the monster list ----------------------------------------------------------------------------------

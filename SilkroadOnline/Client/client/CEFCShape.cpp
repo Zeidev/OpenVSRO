@@ -50,7 +50,7 @@ void CEFCShape::Save(IEESaveArchive* pArchive)
 void CEFCShape::Load(CJArchiveFm* pArchive)
 {
     pArchive->ReadString(m_renderCommand);
-    pArchive->Read(reinterpret_cast<char*>(&m_states), sizeof(m_states));
+    pArchive->ReadRaw(&m_states, sizeof(m_states));
     if (m_states.dwCullMode == 2)
         m_states.dwCullMode = 3;
 

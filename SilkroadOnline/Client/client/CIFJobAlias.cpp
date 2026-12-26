@@ -128,9 +128,9 @@ void* CIFJobAlias::GetClassMetadataAddress()
 }
 
 // slot 1 (0x74AB80): the dword at record+0x0C (0xEEBA00).
-int CIFJobAlias::GetClassMetadataValue()
+INT_PTR CIFJobAlias::GetClassMetadataValue()
 {
-    return (int)g_CIFJobAliasRuntimeClass.pParent;
+    return (INT_PTR)g_CIFJobAliasRuntimeClass.pParent;
 }
 
 // slot 3 (0x74A970)

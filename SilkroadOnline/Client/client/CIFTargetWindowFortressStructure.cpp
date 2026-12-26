@@ -94,9 +94,9 @@ void* CIFTargetWindowFortressStructure::GetClassMetadataAddress()
 }
 
 // slot 1 (0x564B90): the dword at record+0x0C (0xEE7B0C).
-int CIFTargetWindowFortressStructure::GetClassMetadataValue()
+INT_PTR CIFTargetWindowFortressStructure::GetClassMetadataValue()
 {
-    return (int)g_CIFTargetWindowFortressStructureRuntimeClass.pParent;
+    return (INT_PTR)g_CIFTargetWindowFortressStructureRuntimeClass.pParent;
 }
 
 // slot 3 (0x564800)

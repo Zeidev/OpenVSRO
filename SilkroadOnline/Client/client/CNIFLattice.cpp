@@ -47,9 +47,9 @@ void* CNIFLattice::GetClassMetadataAddress()
 }
 
 // slot 1 (0x49C810): the dword at record+0x0C (0x115E354).
-int CNIFLattice::GetClassMetadataValue()
+INT_PTR CNIFLattice::GetClassMetadataValue()
 {
-    return (int)g_CNIFLatticeRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFLatticeRuntimeClass.pParent;
 }
 
 // slot 50 (0x49D030)

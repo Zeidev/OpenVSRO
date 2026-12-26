@@ -30,7 +30,7 @@ public:
     // slot 0 (0x8496C0): return the address of the CGIGInterface class-metadata record.
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x8498C0): return the CGIGInterface class-metadata value dword.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
 
     // slot 12 (0x849750): empty override (base child-order update suppressed).
     virtual void UpdateChildrenAndOrder();

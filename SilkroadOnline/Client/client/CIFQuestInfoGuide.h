@@ -23,7 +23,7 @@ public:
     // slot 0 (0x731A20): the CIFQuestInfoGuide runtime-class record (0xEEB868).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x731AB0): the record's +0x0C dword (0xEEB874, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x731A30 (scalar deleting 0x731B30 frees through MemCacheFree).
     virtual ~CIFQuestInfoGuide();
     // slot 10 (0x731B50): the icon, the pulsing decoration (500 ms). AL=1.

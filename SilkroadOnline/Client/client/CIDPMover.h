@@ -21,7 +21,7 @@ public:
     // 0xA579E0 (slot 0): the CIDPMover runtime-class record 0x0110A94C.
     virtual void* GetClassMetadataAddress();
     // 0xA57A10 (slot 1): the record's +0x0C dword (0x0110A958, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA579F0 (vptrs, then ~CIDecoStopObj); scalar deleting thunk 0xA57A90 (slot 2, frees via MemCacheFree
     // 0xB96130).
     virtual ~CIDPMover();

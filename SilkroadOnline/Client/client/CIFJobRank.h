@@ -39,7 +39,7 @@ public:
     // slot 0 (0x74CB40): the CIFJobRank runtime-class record (0xEEBA54).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x74CBE0): the record's +0x0C dword (0xEEBA60, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x74CB50 (scalar deleting 0x74CC60 frees through MemCacheFree).
     virtual ~CIFJobRank();
     // slot 3 (0x74CAC0): the message map 0xDB5394.

@@ -19,7 +19,7 @@ public:
     // slot 0 (0x5895F0): the CNIFCollectionItemParent runtime-class record (0xEE8250).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x589EB0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x589600 (scalar deleting 0x58A060 frees through MemCacheFree).
     virtual ~CNIFCollectionItemParent();
     // slot 3 (0x5895C0): the message map 0xD8DE90.

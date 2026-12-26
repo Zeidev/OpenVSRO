@@ -21,7 +21,7 @@ public:
     // slot 0 (0x49BCA0): the CNIFPopup runtime-class record (0x115E2E0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x49BCB0): the record's +0x0C dword (0x115E2EC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor (inlined; scalar deleting 0x49BDB0 frees through MemCacheFree).
     virtual ~CNIFPopup();
     // slot 3 (0x49BD70): the message map 0xE15EC0.

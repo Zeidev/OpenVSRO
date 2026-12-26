@@ -45,7 +45,7 @@ public:
     // slot 0 (0x6D5390): the CIFStoreForPackage runtime-class record (0xEEADB0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6D53B0): the record's +0x0C dword (0xEEADBC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6D52E0 (scalar deleting 0x6D5470 frees through MemCacheFree).
     virtual ~CIFStoreForPackage();
     // slot 3 (0x6D2740): the message map 0xDA8D58.

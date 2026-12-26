@@ -164,9 +164,9 @@ void* CIItem::GetClassMetadataAddress()
 }
 
 // 0x9E1B90 (slot 1)
-int CIItem::GetClassMetadataValue()
+INT_PTR CIItem::GetClassMetadataValue()
 {
-    return (int)g_CIItemRuntimeClass.pParent;
+    return (INT_PTR)g_CIItemRuntimeClass.pParent;
 }
 
 // --- slots ---------------------------------------------------------------------------------------------

@@ -24,7 +24,7 @@ public:
     // slot 0 (0x65BFD0): the CAlramGuideMgrWnd runtime-class record (0xEE99A8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x65BFF0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x65C660 (scalar deleting 0x65C900 frees through MemCacheFree).
     virtual ~CAlramGuideMgrWnd();
     // slot 10 (0x65BB80): shown; accept. (CIFWnd::OnCreate is not called.)

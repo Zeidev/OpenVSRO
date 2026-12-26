@@ -65,9 +65,9 @@ void* CIFSelectableArea::GetClassMetadataAddress()
 }
 
 // slot 1 (0x64CE20): the dword at record+0x0C (0xEE96CC).
-int CIFSelectableArea::GetClassMetadataValue()
+INT_PTR CIFSelectableArea::GetClassMetadataValue()
 {
-    return (int)g_CIFSelectableAreaRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSelectableAreaRuntimeClass.pParent;
 }
 
 // slot 17 (0x64CB80)

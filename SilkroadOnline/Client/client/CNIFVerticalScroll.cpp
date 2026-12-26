@@ -77,9 +77,9 @@ void* CNIFVerticalScroll::GetClassMetadataAddress()
 }
 
 // slot 1 (0x478CE0): the dword at record+0x0C (0x115DF94).
-int CNIFVerticalScroll::GetClassMetadataValue()
+INT_PTR CNIFVerticalScroll::GetClassMetadataValue()
 {
-    return (int)g_CNIFVerticalScrollRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFVerticalScrollRuntimeClass.pParent;
 }
 
 // slot 3 (0x478DB0)

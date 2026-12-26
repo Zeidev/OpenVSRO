@@ -75,9 +75,9 @@ void* CNIFOpenMarketRegistrationCancelMsgBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5DDAD0): the dword at record+0x0C (0xEE8E5C).
-int CNIFOpenMarketRegistrationCancelMsgBox::GetClassMetadataValue()
+INT_PTR CNIFOpenMarketRegistrationCancelMsgBox::GetClassMetadataValue()
 {
-    return (int)g_CNIFOpenMarketRegistrationCancelMsgBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFOpenMarketRegistrationCancelMsgBoxRuntimeClass.pParent;
 }
 
 // slot 3 (0x5DCC60)

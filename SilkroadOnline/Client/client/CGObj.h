@@ -25,7 +25,7 @@ public:
     virtual void* GetClassMetadataAddress();
     // 0x629F70 (slot 1): read and return the global metadata dword at 0x0110FA9C on every call. No
     // object access; not a constant and not a load at receiver+0x0C.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xBA9920 nondeleting dtor; 0xBA99C0 scalar deleting thunk (slot 2). The dtor installs the CGObj
     // vptr then tail-calls CObjChild::~CObjChild (base cleanup finally restores the CObj vptr); it
     // adds no CGObj cleanup. The thunk frees this via MemCacheFree (0xB96130) when its flags bit 0 is

@@ -72,9 +72,9 @@ void* CNIFTextBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x4802B0): the dword at record+0x0C (0x115E07C).
-int CNIFTextBox::GetClassMetadataValue()
+INT_PTR CNIFTextBox::GetClassMetadataValue()
 {
-    return (int)g_CNIFTextBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFTextBoxRuntimeClass.pParent;
 }
 
 // slot 3 (0x480350)

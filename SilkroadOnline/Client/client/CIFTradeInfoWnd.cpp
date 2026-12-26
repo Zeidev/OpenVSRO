@@ -80,9 +80,9 @@ void* CIFTradeInfoWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x569A90): the dword at record+0x0C (0xEE7B74).
-int CIFTradeInfoWnd::GetClassMetadataValue()
+INT_PTR CIFTradeInfoWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFTradeInfoWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFTradeInfoWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x566FB0)

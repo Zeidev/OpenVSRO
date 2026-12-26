@@ -24,7 +24,7 @@ public:
     // slot 0 (0x55E2A0): the CIFQuickStateWnd runtime-class record (0xEE7A30).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x55E340): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x55E2B0 (scalar deleting 0x55E3C0 frees through MemCacheFree).
     virtual ~CIFQuickStateWnd();
     // slot 3 (0x55E270): the message map 0xD89B38.

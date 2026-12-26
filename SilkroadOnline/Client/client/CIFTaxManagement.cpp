@@ -112,9 +112,9 @@ void* CIFTaxManagement::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7644C0): the dword at record+0x0C (0xEEBE4C).
-int CIFTaxManagement::GetClassMetadataValue()
+INT_PTR CIFTaxManagement::GetClassMetadataValue()
 {
-    return (int)g_CIFTaxManagementRuntimeClass.pParent;
+    return (INT_PTR)g_CIFTaxManagementRuntimeClass.pParent;
 }
 
 // slot 3 (0x763D50)

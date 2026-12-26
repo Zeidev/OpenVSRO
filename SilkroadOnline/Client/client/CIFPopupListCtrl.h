@@ -33,7 +33,7 @@ public:
     // slot 0 (0x64CA00): the CIFPopupListCtrl runtime-class record (0xEE96A0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x64CA20): the record's +0x0C dword (0xEE96AC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x64CA30 (scalar deleting 0x64CB30 frees through MemCacheFree).
     virtual ~CIFPopupListCtrl();
     // slot 3 (0x64C5A0): the message map 0xD9DBFC.

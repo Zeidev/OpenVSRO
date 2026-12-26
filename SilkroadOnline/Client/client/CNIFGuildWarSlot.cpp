@@ -69,9 +69,9 @@ void* CNIFGuildWarSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5AE120): the dword at record+0x0C.
-int CNIFGuildWarSlot::GetClassMetadataValue()
+INT_PTR CNIFGuildWarSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFGuildWarSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFGuildWarSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x5AD850)

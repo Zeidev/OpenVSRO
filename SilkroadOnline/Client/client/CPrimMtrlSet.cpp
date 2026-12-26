@@ -119,7 +119,7 @@ int CPrimMtrlSet::Save()
         ar.Write(header, sizeof(header));
 
         int count = (int)m_elements.size();
-        ar.Write((const char*)&count, sizeof(count));
+        ar.WriteRaw(&count, sizeof(count));
 
         for (LVector<int>::Type::iterator it = m_elements.begin(); it != m_elements.end(); ++it)
             ar << reinterpret_cast<const CPrimMtrl*>(*it)->m_data;   // 0xBF8970: each material's record

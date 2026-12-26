@@ -93,9 +93,9 @@ void* CIFSilkBuyList::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7D5AD0): the dword at record+0x0C (0xEEC594).
-int CIFSilkBuyList::GetClassMetadataValue()
+INT_PTR CIFSilkBuyList::GetClassMetadataValue()
 {
-    return (int)g_CIFSilkBuyListRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSilkBuyListRuntimeClass.pParent;
 }
 
 // slot 3 (0x7D3B80)

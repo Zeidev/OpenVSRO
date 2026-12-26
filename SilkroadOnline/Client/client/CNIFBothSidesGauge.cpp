@@ -62,9 +62,9 @@ void* CNIFBothSidesGauge::GetClassMetadataAddress()
 }
 
 // slot 1 (0x47F840): the dword at record+0x0C (0x115E05C).
-int CNIFBothSidesGauge::GetClassMetadataValue()
+INT_PTR CNIFBothSidesGauge::GetClassMetadataValue()
 {
-    return (int)g_CNIFBothSidesGaugeRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFBothSidesGaugeRuntimeClass.pParent;
 }
 
 // slot 10 (0x47FAC0)

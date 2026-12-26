@@ -86,7 +86,7 @@ public:
     // slot 0 (0x7464A0): the CIFGhaCha runtime-class record (0xEEB9B0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7464C0): the record's +0x0C dword (0xEEB9BC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x746350 (scalar deleting 0x7464D0 frees through MemCacheFree).
     virtual ~CIFGhaCha();
     // slot 3 (0x7455E0): the message map 0xDB47A8.

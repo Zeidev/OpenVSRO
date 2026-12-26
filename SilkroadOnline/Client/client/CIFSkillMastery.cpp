@@ -64,9 +64,9 @@ void* CIFSkillMastery::GetClassMetadataAddress()
 }
 
 // slot 1 (0x69F7C0): the dword at record+0x0C (0xEEA668).
-int CIFSkillMastery::GetClassMetadataValue()
+INT_PTR CIFSkillMastery::GetClassMetadataValue()
 {
-    return (int)g_CIFSkillMasteryRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSkillMasteryRuntimeClass.pParent;
 }
 
 // slot 10 (0x69F8E0)

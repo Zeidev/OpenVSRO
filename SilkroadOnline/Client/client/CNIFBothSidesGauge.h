@@ -29,7 +29,7 @@ public:
     // slot 0 (0x47F830): the CNIFBothSidesGauge runtime-class record (0x115E050).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x47F840): the record's +0x0C dword (0x115E05C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x47F980 (scalar deleting 0x47F960 frees through MemCacheFree): the
     // second texture is released (SetRightTexture with an empty name).
     virtual ~CNIFBothSidesGauge();

@@ -26,7 +26,7 @@ public:
     // slot 0 (0x479E40): the CNIFTabButton runtime-class record (0x115DFC8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x479E50): the record's +0x0C dword (0x115DFD4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x47A020 (scalar deleting 0x47A000 frees through MemCacheFree).
     virtual ~CNIFTabButton();
     // slot 3 (0x479EF0): the message map 0xE15F18.

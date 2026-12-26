@@ -43,7 +43,7 @@ public:
     // slot 0 (0x629390): the CNIFWorldMapGuide runtime-class record (0xEE935C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6293B0): the record's +0x0C dword (0xEE9368, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x629230 (scalar deleting 0x629510 frees through MemCacheFree).
     virtual ~CNIFWorldMapGuide();
     // slot 3 (0x625CD0): the message map 0xD99DDC.

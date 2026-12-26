@@ -27,7 +27,7 @@ public:
     // slot 0 (0x6CA750): the CNIFStallNetworkSlot runtime-class record (0xEEAD10).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6CA770): the record's +0x0C dword (0xEEAD1C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6CA6E0 (scalar deleting 0x6CA990 frees through MemCacheFree).
     virtual ~CNIFStallNetworkSlot();
     // slot 3 (0x6CA5A0): the message map 0xDA8538.

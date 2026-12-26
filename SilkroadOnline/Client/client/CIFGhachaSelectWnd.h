@@ -36,7 +36,7 @@ public:
     // slot 0 (0x749E30): the CIFGhachaSelectWnd runtime-class record (0xEEB9D4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x749E50): the record's +0x0C dword (0xEEB9E0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x749DA0 (scalar deleting 0x749E60 frees through MemCacheFree).
     virtual ~CIFGhachaSelectWnd();
     // slot 3 (0x749D20): the message map 0xDB4B20.

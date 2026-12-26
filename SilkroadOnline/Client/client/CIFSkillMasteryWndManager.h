@@ -25,7 +25,7 @@ public:
     // slot 0 (0x69FD80): the CIFSkillMasteryWndManager runtime-class record (0xEEA67C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x69FDA0): the record's +0x0C dword (0xEEA688, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x69FD40 (scalar deleting 0x69FE10 frees through MemCacheFree).
     virtual ~CIFSkillMasteryWndManager();
     // slot 3 (0x69F9E0): the message map 0xDA6018.

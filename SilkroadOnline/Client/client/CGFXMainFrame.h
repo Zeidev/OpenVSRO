@@ -61,7 +61,7 @@ public:
     // slot 0 (0xBA5BC0): return the CGFXMainFrame runtime-class record (0x0110F9A0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0xBA5BD0): return the record's +0x0C dword (0x0110F9AC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0xBA5C10; scalar deleting thunk 0xBA6090 frees through MemCacheFree.
     virtual ~CGFXMainFrame();
 

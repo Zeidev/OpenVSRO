@@ -43,9 +43,9 @@ struct Win32FileReader
 struct ArchiveReader
 {
     CJArchiveFm* pArchive;
-    void Read(void* pDst, DWORD nSize)
+    template <class T> void Read(T* pDst, DWORD nSize)
     {
-        pArchive->Read((char*)pDst, nSize);
+        pArchive->ReadRaw(pDst, nSize);
     }
 };
 
@@ -436,7 +436,7 @@ bool CTaga::Load(const LString& path)
     if (!fm->OpenArchive(&ar, path.c_str(), 0x80000000 /*GENERIC_READ*/, 0))
         return false;   // ar's destructor flushes the (empty) archive on scope exit
 
-    ar.Read((char*)&hdr, 0x12);
+    ar.ReadRaw(&hdr, 0x12);
 
     if (hdr.byColorMapType != 0 || (hdr.byImageType != 10 && hdr.byImageType != 2))
     {

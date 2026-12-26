@@ -139,9 +139,9 @@ void* CNewItemMallConfirmBuy::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7E9930): the dword at record+0x0C (0xEEC714).
-int CNewItemMallConfirmBuy::GetClassMetadataValue()
+INT_PTR CNewItemMallConfirmBuy::GetClassMetadataValue()
 {
-    return (int)g_CNewItemMallConfirmBuyRuntimeClass.pParent;
+    return (INT_PTR)g_CNewItemMallConfirmBuyRuntimeClass.pParent;
 }
 
 // slot 3 (0x7E6950)

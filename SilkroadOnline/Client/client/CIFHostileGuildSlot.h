@@ -25,7 +25,7 @@ public:
     // slot 0 (0x70CD20): the CIFHostileGuildSlot runtime-class record (0xEEB3E8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x70CDA0): the record's +0x0C dword (0xEEB3F4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x70CD30 (scalar deleting 0x70CE20 frees through MemCacheFree).
     virtual ~CIFHostileGuildSlot();
     // slot 10 (0x70CF20): CIFBarWnd's, then the layout's children; control 10 hidden. AL=1.

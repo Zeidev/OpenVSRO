@@ -29,7 +29,7 @@ public:
     // slot 0 (0x81ABB0): the CIFTileWnd runtime-class record (0xEECBD4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x81ABD0): the record's +0x0C dword (0xEECBE0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x81B490 (scalar deleting 0x81B6F0 frees through MemCacheFree).
     virtual ~CIFTileWnd();
     // slot 10 (0x81B530): reset the eight pieces (InitializeTextures); AL=1.

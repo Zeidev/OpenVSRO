@@ -33,7 +33,7 @@ public:
     // slot 0 (0x49B5B0): the CNIFPopupListCtrl runtime-class record (0x115E2C0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x49B5C0): the record's +0x0C dword (0x115E2CC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x49B750 (scalar deleting 0x49B720 frees through MemCacheFree).
     virtual ~CNIFPopupListCtrl();
     // slot 3 (0x49B660): the message map 0xE15EC8.

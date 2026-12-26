@@ -27,7 +27,7 @@ public:
     // slot 0 (0x7125E0): the CIFContributionSlot runtime-class record (0xEEB4D0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x712720): the record's +0x0C dword (0xEEB4DC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7125F0 (scalar deleting 0x7127A0 frees through MemCacheFree).
     virtual ~CIFContributionSlot();
     // slot 10 (0x712610): CIFBarWnd's; the label resized to 103 x 15 and moved by (32, 6), centred;

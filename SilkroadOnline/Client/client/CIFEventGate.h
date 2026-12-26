@@ -49,7 +49,7 @@ public:
     // slot 0 (0x65D2B0): the CIFEventGate runtime-class record (0xEE9A08).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x65D2D0): the record's +0x0C dword (0xEE9A14, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x65D2E0 (scalar deleting 0x65D450 frees through MemCacheFree).
     virtual ~CIFEventGate();
     // slot 3 (0x65D030): the CIFEventGate message map (0xDA00AC).

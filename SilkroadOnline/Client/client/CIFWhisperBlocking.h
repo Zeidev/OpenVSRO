@@ -48,7 +48,7 @@ public:
     // slot 0 (0x721D20): the CIFWhisperBlocking runtime-class record (0xEEB5B0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x721D40): the record's +0x0C dword (0xEEB5BC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x721C20 (scalar deleting 0x721E10 frees through MemCacheFree).
     virtual ~CIFWhisperBlocking();
     // slot 3 (0x71FBD0): the message map 0xDB218C.

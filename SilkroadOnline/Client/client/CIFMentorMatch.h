@@ -67,7 +67,7 @@ public:
     // slot 0 (0x76E690): the CIFMentorMatch runtime-class record (0xEEBF24).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x76E6B0): the record's +0x0C dword (0xEEBF30, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x76E5E0 (scalar deleting 0x76F180 frees through MemCacheFree).
     virtual ~CIFMentorMatch();
     // slot 3 (0x769360): the message map 0xDB8450.

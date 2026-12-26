@@ -40,7 +40,7 @@ public:
     // 0xA553E0 (slot 0): the CIDecoStopObj runtime-class record 0x0110A8A8.
     virtual void* GetClassMetadataAddress();
     // 0xA554D0 (slot 1): the record's +0x0C dword (0x0110A8B4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA55340 (vptrs, the model and the effect released, the child effects cleared, then ~CIObject); scalar
     // deleting thunk 0xA554E0 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CIDecoStopObj();

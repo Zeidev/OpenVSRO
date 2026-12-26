@@ -23,7 +23,7 @@ public:
     // slot 0 (0x473550): the CNIFFrame runtime-class record (0x115DF28).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x473560): the record's +0x0C dword (0x115DF34, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x473650 (scalar deleting 0x473620 frees through MemCacheFree).
     virtual ~CNIFFrame();
     // slot 10 (0x473670): CNIFTileWnd::OnCreate twice over (InitializeTextures, clear the tile flag);

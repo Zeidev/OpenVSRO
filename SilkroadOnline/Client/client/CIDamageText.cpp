@@ -110,9 +110,9 @@ void* CIDamageText::GetClassMetadataAddress()
 }
 
 // 0xA46940 (slot 1)
-int CIDamageText::GetClassMetadataValue()
+INT_PTR CIDamageText::GetClassMetadataValue()
 {
-    return (int)g_CIDamageTextRuntimeClass.pParent;
+    return (INT_PTR)g_CIDamageTextRuntimeClass.pParent;
 }
 
 // 0xA465A0 (slot 9)

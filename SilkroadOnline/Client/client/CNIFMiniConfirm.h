@@ -26,7 +26,7 @@ public:
     // slot 0 (0x591710): the CNIFMiniConfirm runtime-class record (0xEE8548).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x591FC0): the record's +0x0C dword (0xEE8554, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x591720 (scalar deleting 0x592160 frees through MemCacheFree).
     virtual ~CNIFMiniConfirm();
     // slot 3 (0x5916D0): the message map 0xD8ED04.

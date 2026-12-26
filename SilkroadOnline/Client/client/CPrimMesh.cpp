@@ -44,7 +44,7 @@ static BOOL ValidateMeshFileHeader(CJArchiveFm* ar, CPrimMesh::PrimMeshHeader* h
         return FALSE;
     }
 
-    ar->Read((char*)hdr, 0x3C);
+    ar->ReadRaw(hdr, 0x3C);
 
     const unsigned long fileSignature = _byteswap_ulong(*(const unsigned long*)(hdr->signature + 4));
     const unsigned long fileVersion   = _byteswap_ulong(*(const unsigned long*)(hdr->signature + 8));
@@ -238,7 +238,7 @@ void CPrimMesh::ReadMeshData(CJArchiveFm& ar)
         m_vec52.reserve(vertexCount);
         m_vec52.resize(vertexCount, fill);
         if (vertexCount > 0)
-            ar.Read((char*)&m_vec52[0], 52 * vertexCount);
+            ar.ReadRaw(&m_vec52[0], 52 * vertexCount);
         ar.ReadString(m_str3);   // skinned vertex-buffer resource name
     }
     else if (m_dwVertexFlags & 0x800)
@@ -248,7 +248,7 @@ void CPrimMesh::ReadMeshData(CJArchiveFm& ar)
         m_vec80.reserve(vertexCount);
         m_vec80.resize(vertexCount, fill);
         if (vertexCount > 0)
-            ar.Read((char*)&m_vec80[0], 80 * vertexCount);
+            ar.ReadRaw(&m_vec80[0], 80 * vertexCount);
     }
     else
     {
@@ -259,7 +259,7 @@ void CPrimMesh::ReadMeshData(CJArchiveFm& ar)
         m_vec44.reserve(vertexCount);
         m_vec44.resize(vertexCount, fill);
         if (vertexCount > 0)
-            ar.Read((char*)&m_vec44[0], 44 * vertexCount);
+            ar.ReadRaw(&m_vec44[0], 44 * vertexCount);
     }
 
     // 8. bone names + per-vertex skin influences (present only when the file has bone names; the skin
@@ -287,7 +287,7 @@ void CPrimMesh::ReadMeshData(CJArchiveFm& ar)
         m_vec6b.reserve(vertexCount);
         m_vec6b.resize(vertexCount, skinFill);
         if (vertexCount > 0)
-            ar.Read((char*)&m_vec6b[0], 6 * vertexCount);
+            ar.ReadRaw(&m_vec6b[0], 6 * vertexCount);
     }
 
     // 9. triangle list.
@@ -300,7 +300,7 @@ void CPrimMesh::ReadMeshData(CJArchiveFm& ar)
     m_vec6a.reserve(triangleCount);
     m_vec6a.resize(triangleCount, triFill);
     if (triangleCount > 0)
-        ar.Read((char*)&m_vec6a[0], 6 * triangleCount);
+        ar.ReadRaw(&m_vec6a[0], 6 * triangleCount);
 
     // 10. cloth constraints.
     int clothConstraintCount = 0;
@@ -311,7 +311,7 @@ void CPrimMesh::ReadMeshData(CJArchiveFm& ar)
     m_vec8.reserve(clothConstraintCount);
     m_vec8.resize(clothConstraintCount, clothFill);
     if (clothConstraintCount > 0)
-        ar.Read((char*)&m_vec8[0], 8 * clothConstraintCount);
+        ar.ReadRaw(&m_vec8[0], 8 * clothConstraintCount);
 
     // 11. cloth links + parallel index list + the 0x24-byte physics block (only when non-empty).
     int clothLinkCount = 0;
@@ -326,9 +326,9 @@ void CPrimMesh::ReadMeshData(CJArchiveFm& ar)
         m_vec12.resize(clothLinkCount, linkFill);
         m_vec4.reserve(clothLinkCount);
         m_vec4.resize(clothLinkCount, 0);
-        ar.Read((char*)&m_vec12[0], 12 * clothLinkCount);
-        ar.Read((char*)&m_vec4[0], 4 * clothLinkCount);
-        ar.Read((char*)&m_bOwnWind, 0x24);
+        ar.ReadRaw(&m_vec12[0], 12 * clothLinkCount);
+        ar.ReadRaw(&m_vec4[0], 4 * clothLinkCount);
+        ar.ReadRaw(&m_bOwnWind, 0x24);
     }
 
     // 12. bounding box (two 12-byte reads).
@@ -378,13 +378,13 @@ int CPrimMesh::LoadNavigationMesh(CJArchiveFm& ar, const PrimMeshHeader& hdr)
         nav->m_verts.reserve(vertexCount);
         nav->m_verts.resize(vertexCount);
         if (vertexCount > 0)
-            ar.Read((char*)&nav->m_verts[0], 12 * vertexCount);
+            ar.ReadRaw(&nav->m_verts[0], 12 * vertexCount);
 
         int indexCount = 0;
         ar.ReadValue(indexCount);
         nav->m_indices.resize(indexCount, 0);
         if (indexCount > 0)
-            ar.Read((char*)&nav->m_indices[0], 2 * indexCount);
+            ar.ReadRaw(&nav->m_indices[0], 2 * indexCount);
 
         MeshSkinWeights2 skinFill;
         skinFill.inf[0].nameIdx = 0xFF;
@@ -396,7 +396,7 @@ int CPrimMesh::LoadNavigationMesh(CJArchiveFm& ar, const PrimMeshHeader& hdr)
         nav->m_skin.reserve(skinCount);
         nav->m_skin.resize(skinCount, skinFill);
         if (skinCount > 0)
-            ar.Read((char*)&nav->m_skin[0], 6 * skinCount);
+            ar.ReadRaw(&nav->m_skin[0], 6 * skinCount);
     }
     return 1;
 }

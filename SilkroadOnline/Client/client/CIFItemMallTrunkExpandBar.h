@@ -24,7 +24,7 @@ public:
     // slot 0 (0x7D3760): the CIFItemMallTrunkExpandBar runtime-class record (0xEEC568).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7D3780): the record's +0x0C dword (0xEEC574, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7D36D0 (scalar deleting 0x7D3790 frees through MemCacheFree).
     virtual ~CIFItemMallTrunkExpandBar();
     // slot 10 (0x7D3950): the layout ("Create"), the icon and the caption; no slots remaining. AL=1.

@@ -28,7 +28,7 @@ public:
     // 0xA427A0 (slot 0): the CGWeatherManager runtime-class record 0x0110A2BC.
     virtual void* GetClassMetadataAddress();
     // 0xA427B0 (slot 1): the record's +0x0C dword, its base-class link.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA42680; scalar deleting thunk 0xA43040 (slot 2, frees via MemCacheFree 0xB96130). Removes every
     // weather particle, releases the three lightning sounds, then ~CIEntity.
     virtual ~CGWeatherManager();

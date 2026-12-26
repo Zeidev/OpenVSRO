@@ -244,9 +244,9 @@ void* CIF_NPCTalk::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7020B0): the dword at record+0x0C (0xEEB1A8).
-int CIF_NPCTalk::GetClassMetadataValue()
+INT_PTR CIF_NPCTalk::GetClassMetadataValue()
 {
-    return (int)g_CIF_NPCTalkRuntimeClass.pParent;
+    return (INT_PTR)g_CIF_NPCTalkRuntimeClass.pParent;
 }
 
 // slot 3 (0x6F7330)

@@ -56,9 +56,9 @@ void* CNIFSilkRecieveListSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7EA1C0): the dword at record+0x0C (0xEEC774).
-int CNIFSilkRecieveListSlot::GetClassMetadataValue()
+INT_PTR CNIFSilkRecieveListSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFSilkRecieveListSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFSilkRecieveListSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x7E9C20)

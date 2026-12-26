@@ -60,9 +60,9 @@ void* CIFMultiLetterSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x712140): the dword at record+0x0C.
-int CIFMultiLetterSlot::GetClassMetadataValue()
+INT_PTR CIFMultiLetterSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFMultiLetterSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFMultiLetterSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x712030)

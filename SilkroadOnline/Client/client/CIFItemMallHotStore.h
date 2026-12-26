@@ -33,7 +33,7 @@ public:
     // slot 0 (0x7C80D0): the CIFItemMallHotStore runtime-class record (0xEEC3E8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7C8460): the record's +0x0C dword (0xEEC3F4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7CAB30 (scalar deleting 0x7CAFB0 frees through MemCacheFree): the goods
     // table is emptied without deleting the goods (the list owns them).
     virtual ~CIFItemMallHotStore();

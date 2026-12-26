@@ -68,9 +68,9 @@ void* CIFBltImage::GetClassMetadataAddress()
 }
 
 // slot 1 (0x62C640): the dword at record+0x0C (0xEE93F8).
-int CIFBltImage::GetClassMetadataValue()
+INT_PTR CIFBltImage::GetClassMetadataValue()
 {
-    return (int)g_CIFBltImageRuntimeClass.pParent;
+    return (INT_PTR)g_CIFBltImageRuntimeClass.pParent;
 }
 
 // slot 10 (0x62C490)

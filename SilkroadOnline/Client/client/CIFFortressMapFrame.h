@@ -31,7 +31,7 @@ public:
     // slot 0 (0x75E910): the CIFFortressMapFrame runtime-class record (0xEEBDB8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x75E930): the record's +0x0C dword (0xEEBDC4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x75E870 (scalar deleting 0x75E9E0 frees through MemCacheFree).
     virtual ~CIFFortressMapFrame();
     // slot 3 (0x75D780): the message map 0xDB6B8C.

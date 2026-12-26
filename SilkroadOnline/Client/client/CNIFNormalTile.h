@@ -23,7 +23,7 @@ public:
     // slot 0 (0x49BE60): the CNIFNormalTile runtime-class record (0x115E328).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x49BE70): the record's +0x0C dword (0x115E334, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: scalar deleting destructor 0x49BF30 (~CNIFTileWnd 0x4748C0, then MemCacheFree).
     virtual ~CNIFNormalTile();
     // slot 13 (0x49BF80): draw the corner pieces where they stand, then the tiling (see the .cpp).

@@ -30,7 +30,7 @@ public:
     // slot 0 (0xB8FD90): return the CGWndBase runtime-class record (0x0110F630).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0xB8FDA0): return the record's +0x0C dword (0x0110F63C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: nondeleting dtor 0xB912C0; scalar deleting thunk 0xB91D30 is compiler-emitted. The
     // original thunk frees this via MemCacheFree (0xB96130) when its flags bit 0 is set.
     virtual ~CGWndBase();

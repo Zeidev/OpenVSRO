@@ -23,7 +23,7 @@ public:
     // slot 0 (0x5B3E10): the CNIFGuildNotifySlot runtime-class record (0xEE8790).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5B4520): the record's +0x0C dword (0xEE879C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5B3E20 (scalar deleting 0x5B4680 frees through MemCacheFree).
     virtual ~CNIFGuildNotifySlot();
     // slot 3 (0x5B3DD0): the message map 0xD92360.

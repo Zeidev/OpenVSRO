@@ -65,9 +65,9 @@ void* CIFVScrollColumnView::GetClassMetadataAddress()
 }
 
 // slot 1 (0x62EAD0): the dword at record+0x0C (0xEE945C).
-int CIFVScrollColumnView::GetClassMetadataValue()
+INT_PTR CIFVScrollColumnView::GetClassMetadataValue()
 {
-    return (int)g_CIFVScrollColumnViewRuntimeClass.pParent;
+    return (INT_PTR)g_CIFVScrollColumnViewRuntimeClass.pParent;
 }
 
 // slot 3 (0x62DD10)

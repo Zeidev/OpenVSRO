@@ -57,7 +57,7 @@ public:
     // slot 0 (0x6E8760): the CIFApprenticeShip runtime-class record (0xEEAF58).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6E8890): the record's +0x0C dword (0xEEAF64, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6E8B40 (scalar deleting 0x6E9750 frees through MemCacheFree): the
     // portrait render buffer is deleted and the face frame picture released.
     virtual ~CIFApprenticeShip();

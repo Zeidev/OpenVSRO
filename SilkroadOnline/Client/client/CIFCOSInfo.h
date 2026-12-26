@@ -62,7 +62,7 @@ public:
     // slot 0 (0x7A5BF0): the CIFCOSInfo runtime-class record (0xEEC088).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7A5C10): the record's +0x0C dword (0xEEC094, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7A5AF0 (scalar deleting 0x7A5D00 frees through MemCacheFree).
     virtual ~CIFCOSInfo();
     // slot 3 (0x7A2E40): the message map 0xDBAA28.

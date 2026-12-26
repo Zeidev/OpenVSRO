@@ -36,7 +36,7 @@ public:
     // 0x4DF140 (slot 0): the CCamerWorkingObject runtime-class record.
     virtual void* GetClassMetadataAddress();
     // 0x4DFF50 (slot 1): the record's parent link.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0x4DF0F0; scalar deleting thunk 0x4E01C0 (slot 2, frees via MemCacheFree 0xB96130). Nothing of its own
     // (OnDestroy releases the buffers and the scenario), then ~CIObject.
     virtual ~CCamerWorkingObject();

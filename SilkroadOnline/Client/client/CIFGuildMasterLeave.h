@@ -41,7 +41,7 @@ public:
     // slot 0 (0x709EC0): the CIFGuildMasterLeave runtime-class record (0xEEB308).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x709EE0): the record's +0x0C dword (0xEEB314, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x709E80 (scalar deleting 0x709F50 frees through MemCacheFree).
     virtual ~CIFGuildMasterLeave();
     // slot 3 (0x709A80): the CIFGuildMasterLeave message map (0xDB000C).

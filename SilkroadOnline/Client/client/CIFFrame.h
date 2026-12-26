@@ -22,7 +22,7 @@ public:
     // slot 0 (0x815200): the CIFFrame runtime-class record (0xEECB14).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x815260): the record's +0x0C dword (0xEECB20, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x815210 (scalar deleting 0x8152E0 frees through MemCacheFree).
     virtual ~CIFFrame();
     // slot 10 (0x815230): CIFTileWnd::OnCreate, then clear the tile flag; AL=1.

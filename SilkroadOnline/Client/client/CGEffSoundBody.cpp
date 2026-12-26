@@ -395,9 +395,9 @@ void* CGEffSoundBody::GetClassMetadataAddress()
 }
 
 // slot 1 0xA76890
-int CGEffSoundBody::GetClassMetadataValue()
+INT_PTR CGEffSoundBody::GetClassMetadataValue()
 {
-    return (int)g_CGEffSoundBodyRuntimeClass.pParent;
+    return (INT_PTR)g_CGEffSoundBodyRuntimeClass.pParent;
 }
 
 // slot 5 0xA73120

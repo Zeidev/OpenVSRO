@@ -22,7 +22,7 @@ public:
     // slot 0 (0x69F740): the CIFSkillMastery runtime-class record (0xEEA65C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x69F7C0): the record's +0x0C dword (0xEEA668, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x69F750 (scalar deleting 0x69F840 frees through MemCacheFree).
     virtual ~CIFSkillMastery();
     // slot 10 (0x69F8E0): the layout; the name text (control 0). AL=1.

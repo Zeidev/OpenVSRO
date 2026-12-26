@@ -30,7 +30,7 @@ public:
     // slot 0 (0x6ED160): the CIFHScroll_Option runtime-class record (0xEEAFD8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6ED280): the record's +0x0C dword (0xEEAFE4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6ED170 (scalar deleting 0x6ED300 frees through MemCacheFree).
     virtual ~CIFHScroll_Option();
     // slot 3 (0x6ED120): the message map 0xDAB278.

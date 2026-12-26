@@ -83,9 +83,9 @@ void* CIFCharacterWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x80BEA0): the dword at record+0x0C (0x00EECA20).
-int CIFCharacterWnd::GetClassMetadataValue()
+INT_PTR CIFCharacterWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFCharacterWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFCharacterWndRuntimeClass.pParent;
 }
 
 // 0x80BDC0

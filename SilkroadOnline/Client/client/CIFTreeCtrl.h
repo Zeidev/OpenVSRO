@@ -36,7 +36,7 @@ public:
     // slot 0 (0x6521C0): the CIFTreeCtrl runtime-class record (0xEE97A0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6521E0): the record's +0x0C dword (0xEE97AC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x652110 (scalar deleting 0x652290 frees through MemCacheFree).
     virtual ~CIFTreeCtrl();
     // slot 3 (0x64FBD0): the CIFTreeCtrl message map (0xD9E458).

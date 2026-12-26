@@ -25,7 +25,7 @@ public:
     // slot 0 (0x69F580): the CIFSkillGroup runtime-class record (0xEEA63C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x69F5A0): the record's +0x0C dword (0xEEA648, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x69F4C0 (scalar deleting 0x69F660 frees through MemCacheFree).
     virtual ~CIFSkillGroup();
     // slot 10 (0x69DFF0): the layout; the group icon (slot kind 81, not draggable); mode 1. AL=1.

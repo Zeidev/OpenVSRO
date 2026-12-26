@@ -37,7 +37,7 @@ public:
     // slot 0 (0x84B240): return the CPSMission runtime-class record (0x00EED874).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x84B250): return the record's +0x0C dword (0x00EED880, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x84B190; the scalar deleting thunk 0x84B260 is compiler-emitted and
     // frees through MemCacheFree.
     virtual ~CPSMission();

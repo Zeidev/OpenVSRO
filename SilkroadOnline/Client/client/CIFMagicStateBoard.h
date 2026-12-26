@@ -45,7 +45,7 @@ public:
     // slot 0 (0x806320): the CIFMagicStateBoard runtime-class record (0xEEC928).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x806340): the record's +0x0C dword (0xEEC934, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x806210 (scalar deleting 0x806440 frees through MemCacheFree).
     virtual ~CIFMagicStateBoard();
     // slot 5 (0x8050A0): timer 10: the tooltip of a hovered icon; the admittance overlays from the

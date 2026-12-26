@@ -61,7 +61,7 @@ public:
     // slot 0 (0x564860): the CIFTargetWindowFortressStructure runtime-class record (0xEE7B00).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x564B90): the record's +0x0C dword (0xEE7B0C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x564870 (scalar deleting 0x564C50 frees through MemCacheFree).
     virtual ~CIFTargetWindowFortressStructure();
     // slot 3 (0x564800): the message map 0xD8A29C.

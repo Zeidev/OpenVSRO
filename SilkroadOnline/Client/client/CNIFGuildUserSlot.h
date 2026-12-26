@@ -27,7 +27,7 @@ public:
     // slot 0 (0x5B3DA0): the CNIFGuildUserSlot runtime-class record (0xEE8770).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5B44A0): the record's +0x0C dword (0xEE877C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor (inlined: CNIFBarWnd's; scalar deleting 0x5B4660 frees through
     // MemCacheFree; 0x5B3DB0 is the vtable-restoring body).
     virtual ~CNIFGuildUserSlot();

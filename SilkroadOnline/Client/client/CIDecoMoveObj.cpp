@@ -171,9 +171,9 @@ void* CIDecoMoveObj::GetClassMetadataAddress()
 }
 
 // 0xA4B1C0 (slot 1)
-int CIDecoMoveObj::GetClassMetadataValue()
+INT_PTR CIDecoMoveObj::GetClassMetadataValue()
 {
-    return (int)g_CIDecoMoveObjRuntimeClass.pParent;
+    return (INT_PTR)g_CIDecoMoveObjRuntimeClass.pParent;
 }
 
 // 0xA49CF0

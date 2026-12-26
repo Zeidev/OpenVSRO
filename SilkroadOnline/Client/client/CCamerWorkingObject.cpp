@@ -71,9 +71,9 @@ void* CCamerWorkingObject::GetClassMetadataAddress()
 }
 
 // 0x4DFF50 (slot 1)
-int CCamerWorkingObject::GetClassMetadataValue()
+INT_PTR CCamerWorkingObject::GetClassMetadataValue()
 {
-    return (int)g_CCamerWorkingObjectRuntimeClass.pParent;
+    return (INT_PTR)g_CCamerWorkingObjectRuntimeClass.pParent;
 }
 
 // 0x4E76E0 (slot 7)

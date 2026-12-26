@@ -34,7 +34,7 @@ public:
     // slot 0 (0x7ED760): the CNIFSilkBuyList runtime-class record (0xEEC728).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7ED780): the record's +0x0C dword (0xEEC734, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7ED660 (scalar deleting 0x7EDAC0 frees through MemCacheFree).
     virtual ~CNIFSilkBuyList();
     // slot 3 (0x7E9B70): the message map 0xDCD4BC.

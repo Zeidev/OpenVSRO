@@ -29,7 +29,7 @@ public:
     // slot 0 (0x71F820): the CIFChattingBlockingSlot runtime-class record (0xEEB590).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x71F840): the record's +0x0C dword (0xEEB59C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x71F850 (scalar deleting 0x71F920 frees through MemCacheFree).
     virtual ~CIFChattingBlockingSlot();
     // slot 10 (0x71F940): the layout; the icon and the mark hidden. AL=1. (No CIFWnd::OnCreate call.)

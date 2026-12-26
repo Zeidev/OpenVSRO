@@ -237,7 +237,7 @@ BOOL SaveJpegWithMetadata(const char* pszPath, const BYTE* pRgb, UINT nWidth, UI
     jpeg_finish_compress(&cinfo);
 
     // The comment trailer: the XOR-scrambled comment text (no terminator), then its length.
-    size_t nLength = strlen(pszComment);
+    UINT nLength = static_cast<UINT>(strlen(pszComment));
     char* pszScrambled = static_cast<char*>(::operator new(nLength + 1));
     StringCchCopyA(pszScrambled, nLength + 1, pszComment);
     for ( size_t i = 0; i < nLength; ++i )

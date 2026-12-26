@@ -33,7 +33,7 @@ public:
     // slot 0 (0x7775D0): the CIFStretchWnd runtime-class record (0xEECB94).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x777610): the record's +0x0C dword (0xEECBA0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x8192B0 (scalar deleting 0x8199C0 frees through MemCacheFree).
     virtual ~CIFStretchWnd();
     // slot 10 (0x818600): AL=1, nothing else.

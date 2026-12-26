@@ -93,9 +93,9 @@ void* CIFEventGather::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7F9660): the dword at record+0x0C (0xEEC8B4).
-int CIFEventGather::GetClassMetadataValue()
+INT_PTR CIFEventGather::GetClassMetadataValue()
 {
-    return (int)g_CIFEventGatherRuntimeClass.pParent;
+    return (INT_PTR)g_CIFEventGatherRuntimeClass.pParent;
 }
 
 // slot 5 (0x7F83A0)

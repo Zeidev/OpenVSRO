@@ -73,7 +73,7 @@ public:
     // slot 0 (0x6905E0): the CIFWorldMap runtime-class record (0xEEA55C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x690600): the record's +0x0C dword (0xEEA568, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x692560 (scalar deleting 0x692C50 frees through MemCacheFree).
     virtual ~CIFWorldMap();
     // slot 3 (0x68E0F0): the message map 0xDA4EE0.

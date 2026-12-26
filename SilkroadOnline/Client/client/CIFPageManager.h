@@ -43,7 +43,7 @@ public:
     // slot 0 (0x648930): the CIFPageManager runtime-class record (0xEE95C0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x649320): the record's +0x0C dword (0xEE95CC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x648940 (scalar deleting 0x6493A0 frees through MemCacheFree).
     virtual ~CIFPageManager();
     // slot 3 (0x6488A0): the message map 0xD9D838.

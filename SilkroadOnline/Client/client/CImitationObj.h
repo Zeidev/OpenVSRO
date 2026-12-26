@@ -35,7 +35,7 @@ public:
     // slot 0 (0x9C3B60): the CImitationObj runtime-class record (0xEEF64C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x9C3D30): the class id dword 0xEEF658.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x9C3B40 (ends in ~CIGIDObject 0x9C2460; scalar deleting 0x9C3D40 frees
     // through MemCacheFree).
     virtual ~CImitationObj();

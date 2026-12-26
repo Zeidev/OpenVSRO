@@ -295,9 +295,9 @@ void* CIFConsole::GetClassMetadataAddress()
 }
 
 // slot 1 (0x556C90): the dword at record+0x0C (0xEE78B4).
-int CIFConsole::GetClassMetadataValue()
+INT_PTR CIFConsole::GetClassMetadataValue()
 {
-    return (int)g_CIFConsoleRuntimeClass.pParent;
+    return (INT_PTR)g_CIFConsoleRuntimeClass.pParent;
 }
 
 // slot 3 (0x537BB0)
@@ -882,7 +882,7 @@ int CIFConsole::LoadLegacyWaypoints()
     fread(&nCount, 4, 1, pFile);
     for ( int i = 0; i < nCount; ++i )
     {
-        size_t nNameLen = 0;
+        UINT nNameLen = 0;
         fread(&nNameLen, 4, 1, pFile);
         char szName[256];
         memset(szName, 0, sizeof(szName));
@@ -911,7 +911,7 @@ int CIFConsole::LoadWaypoints()
         fread(&nCount, 4, 1, pFile);
         for ( int i = 0; i < nCount; ++i )
         {
-            size_t nNameLen = 0;
+            UINT nNameLen = 0;
             fread(&nNameLen, 4, 1, pFile);
             char szName[256];
             memset(szName, 0, sizeof(szName));
@@ -948,7 +948,7 @@ void CIFConsole::SaveWaypoints()
           it != m_mapWaypoints.end(); ++it )
     {
         const LString strName = WideToLString(it->first);
-        size_t nNameLen = strName.size();
+        UINT nNameLen = static_cast<UINT>(strName.size());
         fwrite(&nNameLen, 4, 1, pFile);
         fwrite(strName.c_str(), 1, nNameLen, pFile);
         fwrite(&it->second, sizeof(SConsoleWaypoint), 1, pFile);

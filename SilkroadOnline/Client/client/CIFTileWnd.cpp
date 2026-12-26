@@ -72,9 +72,9 @@ void* CIFTileWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x81ABD0): the dword at record+0x0C (0xEECBE0).
-int CIFTileWnd::GetClassMetadataValue()
+INT_PTR CIFTileWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFTileWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFTileWndRuntimeClass.pParent;
 }
 
 // slot 10 (0x81B530)

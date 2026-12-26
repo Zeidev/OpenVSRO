@@ -65,7 +65,7 @@ public:
     // 0xA53FA0 (slot 0): the CIDecoSkill runtime-class record 0x0110A808.
     virtual void* GetClassMetadataAddress();
     // 0xA53FB0 (slot 1): the record's +0x0C dword (0x0110A814, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA53DD0; scalar deleting thunk 0xA54330 (slot 2, frees via MemCacheFree 0xB96130). Stops the caster's
     // colour fade, runs m_pfnOnEnd, releases every effect, the skill instance, the caster's attachment rule,
     // the spine rotation and a still running cast (AutoCancelSkillAction).

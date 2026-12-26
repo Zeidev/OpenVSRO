@@ -77,7 +77,7 @@ public:
     // slot 0 (0x852060): return the CPSCharacterCreateEurope runtime-class record (0x00EED8D4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x852070): return the record's +0x0C dword (0x00EED8E0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x851FA0 (the camera, the choices, the sliders, then the base);
     // scalar deleting thunk 0x852080 frees through MemCacheFree.
     virtual ~CPSCharacterCreateEurope();

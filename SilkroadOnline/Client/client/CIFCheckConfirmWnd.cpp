@@ -83,9 +83,9 @@ void* CIFCheckConfirmWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x753C40): the dword at record+0x0C (0xEEBAE0).
-int CIFCheckConfirmWnd::GetClassMetadataValue()
+INT_PTR CIFCheckConfirmWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFCheckConfirmWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFCheckConfirmWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x753530)

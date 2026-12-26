@@ -35,7 +35,7 @@ public:
     // slot 0 (0x5A4FF0): the CNIFFreeBattlePvpSlot runtime-class record (0xEE8630).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5A5540): the record's +0x0C dword (0xEE863C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5A5000 (scalar deleting 0x5A55C0 frees through MemCacheFree).
     virtual ~CNIFFreeBattlePvpSlot();
     // slot 3 (0x5A4FB0): the message map 0xD91460.

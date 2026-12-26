@@ -64,9 +64,9 @@ void* CIFOpenMarketAlramGuide::GetClassMetadataAddress()
 }
 
 // slot 1 (0x55D900): the dword at record+0x0C (0xEE796C).
-int CIFOpenMarketAlramGuide::GetClassMetadataValue()
+INT_PTR CIFOpenMarketAlramGuide::GetClassMetadataValue()
 {
-    return (int)g_CIFOpenMarketAlramGuideRuntimeClass.pParent;
+    return (INT_PTR)g_CIFOpenMarketAlramGuideRuntimeClass.pParent;
 }
 
 // slot 10 (0x55D9A0)

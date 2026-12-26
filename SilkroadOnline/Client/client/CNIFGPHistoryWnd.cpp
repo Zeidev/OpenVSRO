@@ -77,9 +77,9 @@ void* CNIFGPHistoryWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5BA0C0): the dword at record+0x0C (0xEE87DC).
-int CNIFGPHistoryWnd::GetClassMetadataValue()
+INT_PTR CNIFGPHistoryWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFGPHistoryWndRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFGPHistoryWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x5B3EA0)

@@ -1536,7 +1536,7 @@ int CRTNavMeshObj::Save(SNavObjFileHeader* pHeader, CJArchiveFm* pArchive, CMapL
         record.awVertex[1] = VertexIndex(cell.GetVertex(1), pFirst);
         record.awVertex[2] = VertexIndex(cell.GetVertex(2), pFirst);
         record.w20 = cell.m_w20;
-        pArchive->Write((const char*)&record, sizeof(record));
+        pArchive->WriteRaw(&record, sizeof(record));
         if (pHeader->dwFlags & 2)
         {
             byEvent = (char)cell.m_by8B;
@@ -1558,7 +1558,7 @@ int CRTNavMeshObj::Save(SNavObjFileHeader* pHeader, CJArchiveFm* pArchive, CMapL
             record.awCell[0] = (WORD)it->GetCell(0)->m_dw08;
             record.awCell[1] = pCell1 ? (WORD)pCell1->m_dw08 : 0xFFFF;
             record.byKind = it->byKind;
-            pArchive->Write((const char*)&record, sizeof(record));
+            pArchive->WriteRaw(&record, sizeof(record));
             if (pHeader->dwFlags & 1)
             {
                 byEvent = (char)it->byUsed;
@@ -1580,7 +1580,7 @@ int CRTNavMeshObj::Save(SNavObjFileHeader* pHeader, CJArchiveFm* pArchive, CMapL
         {
             const char* pszName = it->c_str();
             int nLength = lstrlenA(pszName);
-            pArchive->Write((const char*)&nLength, 4);
+            pArchive->WriteRaw(&nLength, 4);
             pArchive->Write(pszName, nLength);
         }
     }
@@ -1629,7 +1629,7 @@ BOOL CRTNavMeshObj::SaveFile(CRTNavMeshObj* pMesh, IFileManager* pFileManager,
     pMesh->Save(&header, &arWrite, CMapLoader::GetInstance());
     arWrite.Flush();
     arWrite.m_pFileManager->Seek(arWrite.m_hFile, 0, FILE_BEGIN);
-    arWrite.Write((const char*)&header, sizeof(header));
+    arWrite.WriteRaw(&header, sizeof(header));
     if (arWrite.m_hFile != INVALID_HANDLE_VALUE)
     {
         arWrite.Flush();

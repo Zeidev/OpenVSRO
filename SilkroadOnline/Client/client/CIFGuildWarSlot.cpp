@@ -62,9 +62,9 @@ void* CIFGuildWarSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x71A350): the dword at record+0x0C (0xEEB51C).
-int CIFGuildWarSlot::GetClassMetadataValue()
+INT_PTR CIFGuildWarSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFGuildWarSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGuildWarSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x71A2A0)

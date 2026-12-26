@@ -25,7 +25,7 @@ public:
     // slot 0 (0x498560): the CNIFGauge runtime-class record (0x115E280).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x498570): the record's +0x0C dword (0x115E28C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x4986F0 (scalar deleting 0x4986D0 frees through MemCacheFree): the
     // background texture is released (SetBackgroundTexture with an empty name).
     virtual ~CNIFGauge();

@@ -46,7 +46,7 @@ void* CIDPMover::GetClassMetadataAddress()
 }
 
 // 0xA57A10 (slot 1)
-int CIDPMover::GetClassMetadataValue()
+INT_PTR CIDPMover::GetClassMetadataValue()
 {
-    return (int)g_CIDPMoverRuntimeClass.pParent;
+    return (INT_PTR)g_CIDPMoverRuntimeClass.pParent;
 }

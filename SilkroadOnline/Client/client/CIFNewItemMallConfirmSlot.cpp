@@ -72,9 +72,9 @@ void* CIFNewItemMallConfirmSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7D9380): the dword at record+0x0C (0xEEC614).
-int CIFNewItemMallConfirmSlot::GetClassMetadataValue()
+INT_PTR CIFNewItemMallConfirmSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFNewItemMallConfirmSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFNewItemMallConfirmSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x7D92C0)

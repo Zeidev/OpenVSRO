@@ -27,7 +27,7 @@ public:
     // slot 0 (0x631FC0): the CIFButtonPopup runtime-class record (0xEE94B8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x631FE0): the record's +0x0C dword (0xEE94C4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x631EE0 (scalar deleting 0x6320A0 frees through MemCacheFree): the
     // buttons are scheduled for deletion (ResetPopupButtons).
     virtual ~CIFButtonPopup();

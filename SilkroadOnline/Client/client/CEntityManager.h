@@ -27,7 +27,7 @@ public:
     // slot 0 (0xBA3A10): the CEntityManager runtime-class record (0x0110F978).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0xBA3A20): the record's base-class link (0x0110F984).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xBA3940; scalar deleting thunk 0xBA3B50 (slot 2, frees through MemCacheFree). Frees the id buffer,
     // clears g_pEntityManager, then the maps (deferred, active) and ~CObjChild. The entities still in
     // the maps are not deleted.

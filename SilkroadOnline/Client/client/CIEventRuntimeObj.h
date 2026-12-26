@@ -30,7 +30,7 @@ public:
     // 0x535530 (slot 0): the runtime-class record 0x00EE77D8. No object access.
     virtual void* GetClassMetadataAddress();
     // 0x535550 (slot 1): the class id dword 0x00EE77E4.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0x5354F0; scalar deleting dtor 0x535560 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CIEventRuntimeObj();
     // 0x5356F0 (slot 19, index OnLeave): CIGIDObject::Despawn, then the zone is removed from

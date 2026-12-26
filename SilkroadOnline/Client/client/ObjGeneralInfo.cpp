@@ -26,7 +26,7 @@ int ObjGeneralInfo::Write(CJArchiveFm* archive)
     const char* nameChars = name.c_str();
     archive->WriteValue(packedType);
     UINT nameLen = static_cast<UINT>(_mbstrlen(nameChars));
-    archive->Write(reinterpret_cast<const char*>(&nameLen), sizeof(nameLen));
+    archive->WriteRaw(&nameLen, sizeof(nameLen));
     archive->Write(nameChars, nameLen);
     archive->WriteValue(fieldA);
     archive->WriteValue(fieldB);

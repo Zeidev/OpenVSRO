@@ -51,7 +51,7 @@ public:
     // slot 0 (0x556C70): the CIFConsole runtime-class record (0xEE78A8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x556C90): the record's +0x0C dword (0xEE78B4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x556900 (scalar deleting 0x5585B0 frees through MemCacheFree).
     virtual ~CIFConsole();
     // slot 3 (0x537BB0): the message map 0xD877BC.

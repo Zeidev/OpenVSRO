@@ -22,9 +22,9 @@ int ModDataMultiTexRev::Serialize(SModDataArchive* ar)
 
     // Length (4 bytes) then bytes; the original's throwaway std::string copy of the name is inert.
     const char* name = m_name.c_str();
-    size_t length = _mbstrlen(name);
-    fm->Write((const char*)&length, 4);
-    fm->Write(name, (UINT)length);
+    UINT length = static_cast<UINT>(_mbstrlen(name));   // 4 bytes in the file
+    fm->WriteRaw(&length, 4);
+    fm->Write(name, length);
 
     fm->WriteValue(m_option);     // +0x44
     return 1;

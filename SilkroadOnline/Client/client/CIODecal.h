@@ -30,7 +30,7 @@ public:
     // 0xA630D0 (slot 0): the CIODecal runtime-class record.
     virtual void* GetClassMetadataAddress();
     // 0xA63220 (slot 1): the record's parent link.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA632B0; scalar deleting thunk 0xA63470 (slot 2, frees via MemCacheFree 0xB96130). Releases the
     // cached texture of every named slot, then ~CIObject.
     virtual ~CIODecal();

@@ -85,9 +85,9 @@ void* CIFConsoleObj::GetClassMetadataAddress()
 }
 
 // 0x539680 (slot 1)
-int CIFConsoleObj::GetClassMetadataValue()
+INT_PTR CIFConsoleObj::GetClassMetadataValue()
 {
-    return (int)g_CIFConsoleObjRuntimeClass.pParent;
+    return (INT_PTR)g_CIFConsoleObjRuntimeClass.pParent;
 }
 
 // 0x53CF00 (slot 7)

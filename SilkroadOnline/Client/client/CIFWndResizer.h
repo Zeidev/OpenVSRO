@@ -23,7 +23,7 @@ public:
     // slot 0 (0x56A430): the CIFWndResizer runtime-class record (0xEE7BC8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x56A5F0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x56A410 (scalar deleting 0x56A670 frees through MemCacheFree).
     virtual ~CIFWndResizer();
     // slot 13 (0x56A770): CIFWnd's draw; while the grip holds the mouse, the outline of the parent's new size.

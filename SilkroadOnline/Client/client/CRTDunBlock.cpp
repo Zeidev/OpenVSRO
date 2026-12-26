@@ -672,7 +672,7 @@ int CRTDunBlock::Load(CJArchiveFm* pArchive)
     pArchive->ReadValue(vPosition);
     pArchive->ReadValue(m_fRotationY);
     pArchive->ReadValue(m_dwFlags);
-    pArchive->Read(reinterpret_cast<char*>(m_afBounds), sizeof(m_afBounds));
+    pArchive->ReadRaw(m_afBounds, sizeof(m_afBounds));
     pArchive->ReadValue(m_dwAmbientColor);
 
     pArchive->ReadValue(m_pFog->dwColor);
@@ -708,13 +708,13 @@ int CRTDunBlock::Load(CJArchiveFm* pArchive)
     if (nCount > 0)
     {
         m_aLayers[0].resize(nCount, 0);
-        pArchive->Read(reinterpret_cast<char*>(&m_aLayers[0].at(0)), 4 * nCount);
+        pArchive->ReadRaw(&m_aLayers[0].at(0), 4 * nCount);
     }
     pArchive->ReadValue(nCount);
     if (nCount > 0)
     {
         m_aLayers[1].resize(nCount, 0);
-        pArchive->Read(reinterpret_cast<char*>(&m_aLayers[1].at(0)), 4 * nCount);
+        pArchive->ReadRaw(&m_aLayers[1].at(0), 4 * nCount);
     }
 
     int nObjects = 0;

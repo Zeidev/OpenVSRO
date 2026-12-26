@@ -66,9 +66,9 @@ void* CIFConfirmReputationGuide::GetClassMetadataAddress()
 }
 
 // slot 1 (0x537710): the dword at record+0x0C (0xEE7844).
-int CIFConfirmReputationGuide::GetClassMetadataValue()
+INT_PTR CIFConfirmReputationGuide::GetClassMetadataValue()
 {
-    return (int)g_CIFConfirmReputationGuideRuntimeClass.pParent;
+    return (INT_PTR)g_CIFConfirmReputationGuideRuntimeClass.pParent;
 }
 
 // slot 3 (0x537670)

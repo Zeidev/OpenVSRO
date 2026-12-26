@@ -61,7 +61,7 @@ public:
     // slot 0 (0x569A70): the CIFTradeInfoWnd runtime-class record (0xEE7B68).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x569A90): the record's +0x0C dword (0xEE7B74, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x569C50 (scalar deleting 0x569F00 frees through MemCacheFree).
     virtual ~CIFTradeInfoWnd();
     // slot 3 (0x566FB0): the message map 0xD8A720.

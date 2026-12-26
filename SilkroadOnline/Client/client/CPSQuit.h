@@ -24,7 +24,7 @@ public:
     // slot 0 (0x84CBC0): return the CPSQuit runtime-class record (0x00EED894).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x84CD00): return the record's +0x0C dword (0x00EED8A0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x84CBD0 (only the base destructor); scalar deleting thunk 0x84CD80
     // is compiler-emitted and frees through MemCacheFree.
     virtual ~CPSQuit();

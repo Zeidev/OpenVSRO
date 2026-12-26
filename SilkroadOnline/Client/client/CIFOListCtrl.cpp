@@ -112,9 +112,9 @@ void* CIFOListCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x80DAC0): the dword at record+0x0C (0xEECA80).
-int CIFOListCtrl::GetClassMetadataValue()
+INT_PTR CIFOListCtrl::GetClassMetadataValue()
 {
-    return (int)g_CIFOListCtrlRuntimeClass.pParent;
+    return (INT_PTR)g_CIFOListCtrlRuntimeClass.pParent;
 }
 
 // slot 3 (0x80CBA0)

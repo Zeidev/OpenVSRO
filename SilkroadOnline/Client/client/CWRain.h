@@ -19,7 +19,7 @@ public:
     // 0xA44490 (slot 0): the CWRain runtime-class record 0x0110A3E0.
     virtual void* GetClassMetadataAddress();
     // 0xA444A0 (slot 1): the record's +0x0C dword, its base-class link.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA444B0; scalar deleting thunk 0xA44540 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CWRain();
 

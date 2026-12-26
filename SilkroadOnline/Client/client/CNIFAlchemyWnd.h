@@ -54,7 +54,7 @@ public:
     // slot 0 (0x59D320): the CNIFAlchemyWnd runtime-class record (0xEE82F4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x59D340): the record's +0x0C dword (0xEE8300, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x59D200 (scalar deleting 0x59E530 frees through MemCacheFree).
     virtual ~CNIFAlchemyWnd();
     // slot 3 (0x591510): the message map 0xD8ECE4.

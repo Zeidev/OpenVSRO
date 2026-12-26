@@ -35,7 +35,7 @@ public:
     // slot 0 (0x7F76E0): the CIFEvent2006WorldCup runtime-class record (0xEEC888).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7F7700): the record's +0x0C dword (0xEEC894, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7F75E0 (scalar deleting 0x7F7890 frees through MemCacheFree); the
     // sparkle picture is released.
     virtual ~CIFEvent2006WorldCup();

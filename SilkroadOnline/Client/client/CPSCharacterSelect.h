@@ -112,7 +112,7 @@ public:
     // slot 0 (0x860800): return the CPSCharacterSelect runtime-class record (0x00EED914).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x860810): return the record's +0x0C dword (0x00EED920, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x8606C0 (the models, the map, the vectors, then the base); scalar
     // deleting thunk 0x860930 frees through MemCacheFree.
     virtual ~CPSCharacterSelect();

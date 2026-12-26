@@ -22,7 +22,7 @@ public:
     // slot 0 (0x49C800): the CNIFLattice runtime-class record (0x115E348).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x49C810): the record's +0x0C dword (0x115E354, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: scalar deleting destructor 0x49C8D0 (~CNIFTileWnd 0x4748C0, then MemCacheFree).
     virtual ~CNIFLattice();
     // slot 13 (0x49C920): draw the lattice of corner pieces over the window (at least one column and

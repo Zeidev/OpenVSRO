@@ -26,7 +26,7 @@ public:
     // slot 0 (0x482930): the CNIFCheckBox runtime-class record (0x115E0D0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x482940): the record's +0x0C dword (0x115E0DC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor (inlined; scalar deleting 0x482A50 frees through MemCacheFree).
     virtual ~CNIFCheckBox();
     // slot 10 (0x482AA0): create the check-mark static (control 0) and show the default box picture

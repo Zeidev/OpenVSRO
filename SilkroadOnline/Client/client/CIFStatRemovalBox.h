@@ -21,7 +21,7 @@ public:
     // slot 0 (0x707990): the CIFStatRemovalBox runtime-class record (0xEEB23C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7079D0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7079A0 (scalar deleting 0x707A50 frees through MemCacheFree).
     virtual ~CIFStatRemovalBox();
 

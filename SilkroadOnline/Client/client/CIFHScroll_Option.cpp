@@ -78,9 +78,9 @@ void* CIFHScroll_Option::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6ED280): the dword at record+0x0C (0xEEAFE4).
-int CIFHScroll_Option::GetClassMetadataValue()
+INT_PTR CIFHScroll_Option::GetClassMetadataValue()
 {
-    return (int)g_CIFHScroll_OptionRuntimeClass.pParent;
+    return (INT_PTR)g_CIFHScroll_OptionRuntimeClass.pParent;
 }
 
 // slot 3 (0x6ED120)

@@ -40,7 +40,7 @@ public:
     // slot 0 (0x68C470): the CIFUnderBar runtime-class record (0xEEA538).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x68CA50): the record's +0x0C dword (0xEEA544, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x68C480 (scalar deleting 0x68CAD0 frees through MemCacheFree).
     virtual ~CIFUnderBar();
     // slot 3 (0x68C410): the message map 0xDA4D3C.

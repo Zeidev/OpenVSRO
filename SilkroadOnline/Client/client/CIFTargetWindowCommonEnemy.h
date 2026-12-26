@@ -31,7 +31,7 @@ public:
     // slot 0 (0x69A390): the CIFTargetWindowCommonEnemy runtime-class record (0xEEA59C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x69A4B0): the record's +0x0C dword (0xEEA5A8, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x69A3A0 (scalar deleting 0x69A530 frees through MemCacheFree).
     virtual ~CIFTargetWindowCommonEnemy();
     // slot 10 (0x69AAA0): the layout, the name and the gauge (ease 0.1). AL=1.

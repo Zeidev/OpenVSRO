@@ -173,9 +173,9 @@ void* CIFStretchWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x777610): the dword at record+0x0C (0xEECBA0).
-int CIFStretchWnd::GetClassMetadataValue()
+INT_PTR CIFStretchWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFStretchWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFStretchWndRuntimeClass.pParent;
 }
 
 // slot 10 (0x818600)

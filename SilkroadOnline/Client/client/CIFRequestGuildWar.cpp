@@ -195,9 +195,9 @@ void* CIFRequestGuildWar::GetClassMetadataAddress()
 }
 
 // slot 1 (0x71AFE0): the dword at record+0x0C (0xEEB53C).
-int CIFRequestGuildWar::GetClassMetadataValue()
+INT_PTR CIFRequestGuildWar::GetClassMetadataValue()
 {
-    return (int)g_CIFRequestGuildWarRuntimeClass.pParent;
+    return (INT_PTR)g_CIFRequestGuildWarRuntimeClass.pParent;
 }
 
 // slot 3 (0x71A4E0)

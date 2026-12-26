@@ -120,9 +120,9 @@ void* CIFFriend::GetClassMetadataAddress()
 }
 
 // slot 1 (0x710AB0): the dword at record+0x0C (0xEEB414).
-int CIFFriend::GetClassMetadataValue()
+INT_PTR CIFFriend::GetClassMetadataValue()
 {
-    return (int)g_CIFFriendRuntimeClass.pParent;
+    return (INT_PTR)g_CIFFriendRuntimeClass.pParent;
 }
 
 // slot 3 (0x70D040)

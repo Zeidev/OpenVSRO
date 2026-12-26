@@ -123,9 +123,9 @@ int CPrimBranch::WriteToArchive(CJArchiveFm* pAr, int nFlags)
         return 0;
 
     const char* name = m_meshName.c_str();
-    size_t length = _mbstrlen(name);
-    pAr->Write((const char*)&length, 4);
-    pAr->Write(name, (UINT)length);
+    UINT length = static_cast<UINT>(_mbstrlen(name));   // 4 bytes in the file
+    pAr->WriteRaw(&length, 4);
+    pAr->Write(name, length);
     return 1;
 }
 
@@ -181,7 +181,7 @@ CJArchiveFm& CPrimBranch::ReadTransform(CJArchiveFm& ar, float* pTransform)
 {
     for (int i = 0; i < 4; ++i)
         ar.ReadValue(pTransform[i]);
-    ar.Read(reinterpret_cast<char*>(&pTransform[4]), 3 * sizeof(float));
+    ar.ReadRaw(&pTransform[4], 3 * sizeof(float));
     return ar;
 }
 

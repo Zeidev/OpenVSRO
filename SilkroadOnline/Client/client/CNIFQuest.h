@@ -28,7 +28,7 @@ public:
     // slot 0 (0x6E4730): the CNIFQuest runtime-class record (0xEEAE74).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6E4750): the record's +0x0C dword (0xEEAE80, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6E4560 (scalar deleting 0x6E4880 frees through MemCacheFree).
     virtual ~CNIFQuest();
     // slot 3 (0x6DBDE0): the message map 0xDA9B1C.

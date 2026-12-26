@@ -180,9 +180,9 @@ void* CIFCOSInventory::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7A6D30): the dword at record+0x0C (0xEEC0D4).
-int CIFCOSInventory::GetClassMetadataValue()
+INT_PTR CIFCOSInventory::GetClassMetadataValue()
 {
-    return (int)g_CIFCOSInventoryRuntimeClass.pParent;
+    return (INT_PTR)g_CIFCOSInventoryRuntimeClass.pParent;
 }
 
 // slot 3 (0x7A6750)

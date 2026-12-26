@@ -109,9 +109,9 @@ void* CIFSkillRemovalBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x706F10): the dword at record+0x0C (0xEEB228).
-int CIFSkillRemovalBox::GetClassMetadataValue()
+INT_PTR CIFSkillRemovalBox::GetClassMetadataValue()
 {
-    return (int)g_CIFSkillRemovalBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSkillRemovalBoxRuntimeClass.pParent;
 }
 
 // slot 3 (0x706B80)

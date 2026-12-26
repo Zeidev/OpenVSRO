@@ -43,7 +43,7 @@ public:
     // slot 0 (0x6E8150): the CIFQuestSlotSub runtime-class record (0xEEAF38).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6E81B0): the record's +0x0C dword (0xEEAF44, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6E8160 (scalar deleting 0x6E8230 frees through MemCacheFree).
     virtual ~CIFQuestSlotSub();
     // slot 10 (0x6E85D0): the controls of resinfo\ifquestslotsub.txt; the text and status labels. 1.

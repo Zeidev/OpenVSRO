@@ -87,9 +87,9 @@ void* CIFDelayInfo::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7B1AD0): the dword at record+0x0C (0xEEC1D4).
-int CIFDelayInfo::GetClassMetadataValue()
+INT_PTR CIFDelayInfo::GetClassMetadataValue()
 {
-    return (int)g_CIFDelayInfoRuntimeClass.pParent;
+    return (INT_PTR)g_CIFDelayInfoRuntimeClass.pParent;
 }
 
 // slot 3 (0x7B18F0)

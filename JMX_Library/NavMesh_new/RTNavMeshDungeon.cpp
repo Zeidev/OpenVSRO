@@ -159,7 +159,7 @@ static bool ReadDofIndices(CJArchiveFm* pArchive, std::vector<DWORD>& indices,
         return false;
     indices.resize(dwCount);
     const UINT nBytes = dwCount * sizeof(DWORD);
-    return !dwCount || pArchive->Read(reinterpret_cast<char*>(&indices[0]), nBytes) == nBytes;
+    return !dwCount || pArchive->ReadRaw(&indices[0], nBytes) == nBytes;
 }
 
 // sub_997780

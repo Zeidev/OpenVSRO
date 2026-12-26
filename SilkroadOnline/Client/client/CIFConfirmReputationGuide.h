@@ -29,7 +29,7 @@ public:
     // slot 0 (0x5376A0): the CIFConfirmReputationGuide runtime-class record (0xEE7838).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x537710): the record's +0x0C dword (0xEE7844, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5376B0 (scalar deleting 0x537790 frees through MemCacheFree).
     virtual ~CIFConfirmReputationGuide();
     // slot 3 (0x537670): the message map 0xD87600.

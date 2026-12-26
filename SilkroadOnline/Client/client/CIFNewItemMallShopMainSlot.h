@@ -37,7 +37,7 @@ public:
     // slot 0 (0x7DFBA0): the CIFNewItemMallShopMainSlot runtime-class record (0xEEC688).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7DFBC0): the record's +0x0C dword (0xEEC694, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7DFB60 (scalar deleting 0x7DFC30 frees through MemCacheFree).
     virtual ~CIFNewItemMallShopMainSlot();
     // slot 10 (0x7DFF00): the layout, the name and the icon; not selected. AL=1.

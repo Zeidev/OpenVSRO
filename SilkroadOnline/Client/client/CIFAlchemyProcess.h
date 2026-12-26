@@ -67,7 +67,7 @@ public:
     // slot 0 (0x7267C0): the CIFAlchemyProcess runtime-class record (0xEEB630).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7267E0): the record's +0x0C dword (0xEEB63C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x726720 (scalar deleting 0x7268A0 frees through MemCacheFree).
     virtual ~CIFAlchemyProcess();
     // slot 3 (0x723870): the message map 0xDB2AE4.

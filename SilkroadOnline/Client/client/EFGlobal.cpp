@@ -71,7 +71,7 @@ BOOL SEFResourceCaches::LoadMesh(void* /*pOwner*/, const LString& name, CEFMesh*
     // section at +0x14.
     CPrimMesh::PrimMeshHeader header;
     memset(&header, 0, sizeof(header));
-    archive.Read(reinterpret_cast<char*>(&header), sizeof(header));
+    archive.ReadRaw(&header, sizeof(header));
 
     // The vertices: positions and the first texture coordinates of the 44-byte file vertices, white.
     archive.Seek(header.field0C, FILE_BEGIN);
@@ -79,7 +79,7 @@ BOOL SEFResourceCaches::LoadMesh(void* /*pOwner*/, const LString& name, CEFMesh*
     archive.ReadValue(nVertices);
     SEFVertex* pVertex = pMesh->AllocVertices((WORD)nVertices);
     LVector<CPrimMesh::Elem44>::Type fileVertices(nVertices);
-    archive.Read(reinterpret_cast<char*>(&fileVertices[0]), sizeof(CPrimMesh::Elem44) * nVertices);
+    archive.ReadRaw(&fileVertices[0], sizeof(CPrimMesh::Elem44) * nVertices);
     for (int i = 0; i < nVertices; ++i, ++pVertex)
     {
         const CPrimMesh::Elem44& source = fileVertices[i];
@@ -96,7 +96,7 @@ BOOL SEFResourceCaches::LoadMesh(void* /*pOwner*/, const LString& name, CEFMesh*
     int nTriangles;
     archive.ReadValue(nTriangles);
     pMesh->AllocIndices((WORD)(3 * nTriangles));
-    archive.Read(reinterpret_cast<char*>(pMesh->m_pIndices), 6 * nTriangles);
+    archive.ReadRaw(pMesh->m_pIndices, 6 * nTriangles);
     return TRUE;
 }
 

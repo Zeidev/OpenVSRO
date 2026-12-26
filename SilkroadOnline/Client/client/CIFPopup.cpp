@@ -54,9 +54,9 @@ void* CIFPopup::GetClassMetadataAddress()
 }
 
 // slot 1 (0x64C4E0): the dword at record+0x0C (0xEE9664).
-int CIFPopup::GetClassMetadataValue()
+INT_PTR CIFPopup::GetClassMetadataValue()
 {
-    return (int)g_CIFPopupRuntimeClass.pParent;
+    return (INT_PTR)g_CIFPopupRuntimeClass.pParent;
 }
 
 // slot 3 (0x64C3F0)

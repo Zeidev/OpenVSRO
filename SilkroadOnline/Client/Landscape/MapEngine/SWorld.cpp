@@ -4701,9 +4701,9 @@ BOOL SWorld::LoadMapInfo()
     }
     LoadEnvironmentTextures();
     ar.Read(szHeader, sizeof(szHeader));
-    ar.Read(reinterpret_cast<char*>(&m_nMapWidth), 12);      // m_nMapWidth .. m_abMapInfo206E
+    ar.ReadRaw(&m_nMapWidth, 12);      // m_nMapWidth .. m_abMapInfo206E
     LoadEnvironmentAndObjectInfo();
-    ar.Read(reinterpret_cast<char*>(m_abRegionMap), sizeof(m_abRegionMap));
+    ar.ReadRaw(m_abRegionMap, sizeof(m_abRegionMap));
     return TRUE;
 }
 
@@ -5097,7 +5097,7 @@ BOOL SWorld::LoadRegionCache(void* pOwner, const WORD& wRegionId, SRegionCache**
                 cell.vecDungeons.resize(nDungeons, NULL);
             for ( UINT i = 0; i < nDungeons; ++i )
             {
-                ar.Read(reinterpret_cast<char*>(&record), sizeof(record));
+                ar.ReadRaw(&record, sizeof(record));
                 source.dwNameIndex = record.dwNameIndex;
                 cell.vecDungeons[i] = pWorld->m_dungeonCache.AcquireNew(record.GetCacheKey(), source);
             }
@@ -5109,7 +5109,7 @@ BOOL SWorld::LoadRegionCache(void* pOwner, const WORD& wRegionId, SRegionCache**
             UINT nStored = 0;
             for ( UINT i = 0; i < nObjects; ++i )
             {
-                ar.Read(reinterpret_cast<char*>(&record), sizeof(record));
+                ar.ReadRaw(&record, sizeof(record));
                 if ( record.byFlags & SMapObjectRecord::FLAG_SKIP )
                 {
                     cell.vecObjects.resize(cell.vecObjects.size() - 1, NULL);
@@ -5130,7 +5130,7 @@ BOOL SWorld::LoadRegionCache(void* pOwner, const WORD& wRegionId, SRegionCache**
             nStored = 0;
             for ( UINT i = 0; i < nNearObjects; ++i )
             {
-                ar.Read(reinterpret_cast<char*>(&record), sizeof(record));
+                ar.ReadRaw(&record, sizeof(record));
                 if ( record.byFlags & SMapObjectRecord::FLAG_SKIP )
                 {
                     cell.vecNearObjects.resize(cell.vecNearObjects.size() - 1, NULL);

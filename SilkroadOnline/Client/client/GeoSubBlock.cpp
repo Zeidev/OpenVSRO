@@ -16,7 +16,7 @@ CJArchiveFm& GeoSubBlock::Read(CJArchiveFm& ar)
     m_verts.reserve(vertexCount);
     m_verts.resize(vertexCount);
     if (vertexCount > 0)
-        ar.Read(reinterpret_cast<char*>(&m_verts[0]), 12 * vertexCount);
+        ar.ReadRaw(&m_verts[0], 12 * vertexCount);
 
     int triangleCount = 0;
     ar.ReadValue(triangleCount);
@@ -27,7 +27,7 @@ CJArchiveFm& GeoSubBlock::Read(CJArchiveFm& ar)
     fill.c = 0;
     m_tris.resize(triangleCount, fill);
     if (triangleCount > 0)
-        ar.Read(reinterpret_cast<char*>(&m_tris[0]), 6 * triangleCount);
+        ar.ReadRaw(&m_tris[0], 6 * triangleCount);
 
     return ar;
 }

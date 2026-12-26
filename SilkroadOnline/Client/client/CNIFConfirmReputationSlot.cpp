@@ -87,9 +87,9 @@ void* CNIFConfirmReputationSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x590910): the dword at record+0x0C (0xEE82BC).
-int CNIFConfirmReputationSlot::GetClassMetadataValue()
+INT_PTR CNIFConfirmReputationSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFConfirmReputationSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFConfirmReputationSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x590860)

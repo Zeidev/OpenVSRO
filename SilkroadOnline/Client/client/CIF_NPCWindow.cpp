@@ -100,9 +100,9 @@ void* CIF_NPCWindow::GetClassMetadataAddress()
 }
 
 // slot 1 (0x705BA0): the dword at record+0x0C (0xEEB1C8).
-int CIF_NPCWindow::GetClassMetadataValue()
+INT_PTR CIF_NPCWindow::GetClassMetadataValue()
 {
-    return (int)g_CIF_NPCWindowRuntimeClass.pParent;
+    return (INT_PTR)g_CIF_NPCWindowRuntimeClass.pParent;
 }
 
 // slot 10 (0x704B40)

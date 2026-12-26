@@ -68,9 +68,9 @@ void* CIFHorizontalScroll::GetClassMetadataAddress()
 }
 
 // slot 1 (0x658BC0): the dword at record+0x0C (0xEE9914).
-int CIFHorizontalScroll::GetClassMetadataValue()
+INT_PTR CIFHorizontalScroll::GetClassMetadataValue()
 {
-    return (int)g_CIFHorizontalScrollRuntimeClass.pParent;
+    return (INT_PTR)g_CIFHorizontalScrollRuntimeClass.pParent;
 }
 
 // slot 10 (0x658C60)

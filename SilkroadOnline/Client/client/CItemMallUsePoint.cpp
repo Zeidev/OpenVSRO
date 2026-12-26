@@ -76,9 +76,9 @@ void* CItemMallUsePoint::GetClassMetadataAddress()
 }
 
 // 0x7C6340 (slot 1)
-int CItemMallUsePoint::GetClassMetadataValue()
+INT_PTR CItemMallUsePoint::GetClassMetadataValue()
 {
-    return (int)g_CItemMallUsePointRuntimeClass.pParent;
+    return (INT_PTR)g_CItemMallUsePointRuntimeClass.pParent;
 }
 
 // 0x7C62D0 (slot 3)

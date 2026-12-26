@@ -30,7 +30,7 @@ public:
     // slot 0 (0x7CB390): the CIFItemMallPet runtime-class record (0xEEC428).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7CB3B0): the record's +0x0C dword (0xEEC434, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7CB320 (scalar deleting 0x7CB3C0 frees through MemCacheFree).
     virtual ~CIFItemMallPet();
     // slot 10 (0x7CB550): CIFItemMallShop's create, the shop kind, the slot layout, the description

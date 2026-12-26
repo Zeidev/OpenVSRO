@@ -33,7 +33,7 @@ public:
     // slot 0 (0x80DAA0): the CIFOListCtrl runtime-class record (0xEECA74).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x80DAC0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x80D950 (scalar deleting 0x80DDA0 frees through MemCacheFree).
     virtual ~CIFOListCtrl();
     // slot 3 (0x80CBA0): the CIFOListCtrl message map (0xDD13D0).

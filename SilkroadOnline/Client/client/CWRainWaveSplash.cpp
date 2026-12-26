@@ -73,9 +73,9 @@ void* CWRainWaveSplash::GetClassMetadataAddress()
 }
 
 // 0xA44D80 (slot 1)
-int CWRainWaveSplash::GetClassMetadataValue()
+INT_PTR CWRainWaveSplash::GetClassMetadataValue()
 {
-    return (int)g_CWRainWaveSplashRuntimeClass.pParent;
+    return (INT_PTR)g_CWRainWaveSplashRuntimeClass.pParent;
 }
 
 // 0xA44820 (slot 7)

@@ -171,9 +171,9 @@ void* CIFGhaCha::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7464C0): the dword at record+0x0C (0xEEB9BC).
-int CIFGhaCha::GetClassMetadataValue()
+INT_PTR CIFGhaCha::GetClassMetadataValue()
 {
-    return (int)g_CIFGhaChaRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGhaChaRuntimeClass.pParent;
 }
 
 // slot 3 (0x7455E0)

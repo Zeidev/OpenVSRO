@@ -75,9 +75,9 @@ void* CICMonsterNPC::GetClassMetadataAddress()
 }
 
 // 0x534B70 (slot 1)
-int CICMonsterNPC::GetClassMetadataValue()
+INT_PTR CICMonsterNPC::GetClassMetadataValue()
 {
-    return (int)g_CICMonsterNPCRuntimeClass.pParent;
+    return (INT_PTR)g_CICMonsterNPCRuntimeClass.pParent;
 }
 
 // --- members -----------------------------------------------------------------------------------------

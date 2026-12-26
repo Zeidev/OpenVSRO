@@ -57,9 +57,9 @@ void* CNIFSimpleMsgBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x59E250): the dword at record+0x0C (0xEE8574).
-int CNIFSimpleMsgBox::GetClassMetadataValue()
+INT_PTR CNIFSimpleMsgBox::GetClassMetadataValue()
 {
-    return (int)g_CNIFSimpleMsgBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFSimpleMsgBoxRuntimeClass.pParent;
 }
 
 // slot 3 (0x5917B0)

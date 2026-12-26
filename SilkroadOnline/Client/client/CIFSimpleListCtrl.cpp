@@ -47,9 +47,9 @@ void* CIFSimpleListCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x80D040): the dword at record+0x0C (0xEECA60).
-int CIFSimpleListCtrl::GetClassMetadataValue()
+INT_PTR CIFSimpleListCtrl::GetClassMetadataValue()
 {
-    return (int)g_CIFSimpleListCtrlRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSimpleListCtrlRuntimeClass.pParent;
 }
 
 // slot 50 (0x80CB60)

@@ -26,7 +26,7 @@ public:
     // slot 0 (0x55CB90): the CIFNumberWnd runtime-class record (0xEE7940).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x55CBB0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x55CAE0 (scalar deleting 0x55CBF0 frees through MemCacheFree).
     virtual ~CIFNumberWnd();
 

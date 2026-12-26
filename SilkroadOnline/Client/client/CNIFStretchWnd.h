@@ -30,7 +30,7 @@ public:
     // slot 0 (0x498D70): the CNIFStretchWnd runtime-class record (0x115E2A0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x498D80): the record's +0x0C dword (0x115E2AC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x498FD0 (scalar deleting 0x498FB0 frees through MemCacheFree).
     virtual ~CNIFStretchWnd();
     // slot 10 (0x49AEA0): AL=1, nothing else.

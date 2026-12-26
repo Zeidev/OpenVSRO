@@ -34,7 +34,7 @@ public:
     // slot 0 (0x7A5DD0): the CIFCosInfoSlot runtime-class record (0xEEC0A8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7A5E50): the record's +0x0C dword (0xEEC0B4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7A5DE0 (scalar deleting 0x7A5ED0 frees through MemCacheFree).
     virtual ~CIFCosInfoSlot();
     // slot 10 (0x7A66E0): the layout resinfo\ifcosinfoslot.txt. AL=1.

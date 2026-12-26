@@ -20,7 +20,7 @@ public:
     // 0xA49950 (slot 0): the CIDecoDisappear runtime-class record 0x0110A790.
     virtual void* GetClassMetadataAddress();
     // 0xA49990 (slot 1): the record's +0x0C dword (0x0110A79C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA49960 (vptr, then ~CIDeco); scalar deleting thunk 0xA49A10 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CIDecoDisappear();
     // 0xA49A30 (slot 9): lower the alpha of the target's model; once it is transparent remove the decoration

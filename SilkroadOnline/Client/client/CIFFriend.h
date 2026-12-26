@@ -53,7 +53,7 @@ public:
     // slot 0 (0x710A90): the CIFFriend runtime-class record (0xEEB408).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x710AB0): the record's +0x0C dword (0xEEB414, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x710980 (scalar deleting 0x710C10 frees through MemCacheFree).
     virtual ~CIFFriend();
     // slot 3 (0x70D040): the message map 0xDB0D6C.

@@ -56,9 +56,9 @@ void* CPSQuit::GetClassMetadataAddress()
 }
 
 // slot 1 (0x84CD00): the dword at record+0x0C (0x00EED8A0).
-int CPSQuit::GetClassMetadataValue()
+INT_PTR CPSQuit::GetClassMetadataValue()
 {
-    return (int)g_CPSQuitRuntimeClass.pParent;
+    return (INT_PTR)g_CPSQuitRuntimeClass.pParent;
 }
 
 // slot 10 (0x84CBE0)

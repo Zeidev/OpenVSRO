@@ -38,7 +38,7 @@ public:
     // slot 0 (0x535A40): the CIFCameraDataMainWnd runtime-class record (0xEE77F8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x535B00): the record's +0x0C dword (0xEE7804, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x535A50 (scalar deleting 0x535B80 frees through MemCacheFree).
     virtual ~CIFCameraDataMainWnd();
     // slot 3 (0x535A00): the CIFCameraDataMainWnd message map (0xD87278).

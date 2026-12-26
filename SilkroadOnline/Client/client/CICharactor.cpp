@@ -302,9 +302,9 @@ void* CICharactor::GetClassMetadataAddress()
 }
 
 // 0x9D2AC0 (slot 1)
-int CICharactor::GetClassMetadataValue()
+INT_PTR CICharactor::GetClassMetadataValue()
 {
-    return (int)g_CICharactorRuntimeClass.pParent;
+    return (INT_PTR)g_CICharactorRuntimeClass.pParent;
 }
 
 // --- CIEntity / CIObject slots -----------------------------------------------------------------------

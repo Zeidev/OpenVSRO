@@ -82,9 +82,9 @@ void* CIFCASChatView::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7EFA10): the dword at record+0x0C.
-int CIFCASChatView::GetClassMetadataValue()
+INT_PTR CIFCASChatView::GetClassMetadataValue()
 {
-    return (int)g_CIFCASChatViewRuntimeClass.pParent;
+    return (INT_PTR)g_CIFCASChatViewRuntimeClass.pParent;
 }
 
 // slot 3 (0x7EF950)

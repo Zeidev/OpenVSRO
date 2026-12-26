@@ -19,7 +19,7 @@ public:
     // slot 0 (0x80CB50): the CIFSimpleListCtrl runtime-class record (0xEECA54).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x80D040): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: the scalar deleting destructor 0x80D0D0 runs ~CIFListCtrl (0x63AC60) directly.
     virtual ~CIFSimpleListCtrl();
 

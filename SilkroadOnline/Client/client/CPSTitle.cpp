@@ -148,9 +148,9 @@ void* CPSTitle::GetClassMetadataAddress()
 }
 
 // slot 1 (0x86CF00): the dword at record+0x0C (0x00EEDBD0).
-int CPSTitle::GetClassMetadataValue()
+INT_PTR CPSTitle::GetClassMetadataValue()
 {
-    return (int)g_CPSTitleRuntimeClass.pParent;
+    return (INT_PTR)g_CPSTitleRuntimeClass.pParent;
 }
 
 // slot 3 (0x864800)

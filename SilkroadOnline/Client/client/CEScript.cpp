@@ -57,9 +57,9 @@ void* CEScript::GetClassMetadataAddress()
 }
 
 // 0x4F6CB0 (slot 1)
-int CEScript::GetClassMetadataValue()
+INT_PTR CEScript::GetClassMetadataValue()
 {
-    return (int)g_CEScriptRuntimeClass.pParent;
+    return (INT_PTR)g_CEScriptRuntimeClass.pParent;
 }
 
 // 0x4F51D0 (slot 3)

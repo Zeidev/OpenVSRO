@@ -63,7 +63,7 @@ HRESULT CWaveFile::OpenFromArchive(const LString& strFileName, WAVEFORMATEX* /*p
     if (!m_pResourceBuffer)
         return E_OUTOFMEMORY;
 
-    if (ar.Read(reinterpret_cast<char*>(m_pResourceBuffer), dwFileSize) != dwFileSize ||
+    if (ar.ReadRaw(m_pResourceBuffer, dwFileSize) != dwFileSize ||
         !ReadArchiveFormat(dwFileSize))
     {
         Close();

@@ -74,9 +74,9 @@ void* CIFTargetWindowCommonEnemy::GetClassMetadataAddress()
 }
 
 // slot 1 (0x69A4B0): the dword at record+0x0C (0xEEA5A8).
-int CIFTargetWindowCommonEnemy::GetClassMetadataValue()
+INT_PTR CIFTargetWindowCommonEnemy::GetClassMetadataValue()
 {
-    return (int)g_CIFTargetWindowCommonEnemyRuntimeClass.pParent;
+    return (INT_PTR)g_CIFTargetWindowCommonEnemyRuntimeClass.pParent;
 }
 
 // slot 10 (0x69AAA0)

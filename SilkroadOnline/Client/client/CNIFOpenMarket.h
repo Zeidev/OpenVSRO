@@ -31,7 +31,7 @@ public:
     // slot 0 (0x5CC510): the CNIFOpenMarket runtime-class record (0xEE88F0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5CC640): the record's +0x0C dword (0xEE88FC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5CC520 (scalar deleting 0x5CC6C0 frees through MemCacheFree).
     virtual ~CNIFOpenMarket();
     // slot 3 (0x5CC4B0): the message map 0xD944F0.

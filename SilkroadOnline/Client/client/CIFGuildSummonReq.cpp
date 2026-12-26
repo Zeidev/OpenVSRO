@@ -78,9 +78,9 @@ void* CIFGuildSummonReq::GetClassMetadataAddress()
 }
 
 // slot 1 (0x65FF50): the dword at record+0x0C (0xEE9A94).
-int CIFGuildSummonReq::GetClassMetadataValue()
+INT_PTR CIFGuildSummonReq::GetClassMetadataValue()
 {
-    return (int)g_CIFGuildSummonReqRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGuildSummonReqRuntimeClass.pParent;
 }
 
 // slot 3 (0x65FD90)

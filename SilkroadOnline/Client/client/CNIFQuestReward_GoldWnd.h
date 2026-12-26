@@ -34,7 +34,7 @@ public:
     // slot 0 (0x605850): the CNIFQuestReward_GoldWnd runtime-class record (0xEE9218).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x605870): the record's +0x0C dword (0xEE9224, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x605760 (scalar deleting 0x605940 frees through MemCacheFree).
     virtual ~CNIFQuestReward_GoldWnd();
     // slot 3 (0x602430): the message map 0xD979A0.

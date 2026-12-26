@@ -103,9 +103,9 @@ void* CIFTimerWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5662D0): the dword at record+0x0C (0xEE7B2C).
-int CIFTimerWnd::GetClassMetadataValue()
+INT_PTR CIFTimerWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFTimerWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFTimerWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x566160)

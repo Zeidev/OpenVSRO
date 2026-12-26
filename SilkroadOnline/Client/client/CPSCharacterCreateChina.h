@@ -80,7 +80,7 @@ public:
     // slot 0 (0x84E5D0): return the CPSCharacterCreateChina runtime-class record (0x00EED8B4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x84E5E0): return the record's +0x0C dword (0x00EED8C0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x84E510 (the camera, the choices, the sliders, then the base);
     // scalar deleting thunk 0x84E5F0 frees through MemCacheFree.
     virtual ~CPSCharacterCreateChina();

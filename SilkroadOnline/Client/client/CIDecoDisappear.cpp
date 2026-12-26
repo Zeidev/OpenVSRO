@@ -56,9 +56,9 @@ void* CIDecoDisappear::GetClassMetadataAddress()
 }
 
 // 0xA49990 (slot 1)
-int CIDecoDisappear::GetClassMetadataValue()
+INT_PTR CIDecoDisappear::GetClassMetadataValue()
 {
-    return (int)g_CIDecoDisappearRuntimeClass.pParent;
+    return (INT_PTR)g_CIDecoDisappearRuntimeClass.pParent;
 }
 
 // 0xA49970

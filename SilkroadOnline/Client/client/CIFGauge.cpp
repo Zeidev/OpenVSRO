@@ -65,9 +65,9 @@ void* CIFGauge::GetClassMetadataAddress()
 }
 
 // slot 1 (0x638530): the dword at record+0x0C (0xEE956C).
-int CIFGauge::GetClassMetadataValue()
+INT_PTR CIFGauge::GetClassMetadataValue()
 {
-    return (int)g_CIFGaugeRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGaugeRuntimeClass.pParent;
 }
 
 // slot 10 (0x638300)

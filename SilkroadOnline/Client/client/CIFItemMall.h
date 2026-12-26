@@ -68,7 +68,7 @@ public:
     // slot 0 (0x7BDEE0): the CIFItemMall runtime-class record (0xEEC2E8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7BDF00): the record's +0x0C dword (0xEEC2F4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7BDDF0 (scalar deleting 0x7BDFD0 frees through MemCacheFree).
     virtual ~CIFItemMall();
     // slot 3 (0x7BD0A0): the message map 0xDC88E4.

@@ -56,9 +56,9 @@ void* CIFHostileGuildSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x70CDA0): the dword at record+0x0C (0xEEB3F4).
-int CIFHostileGuildSlot::GetClassMetadataValue()
+INT_PTR CIFHostileGuildSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFHostileGuildSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFHostileGuildSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x70CF20)

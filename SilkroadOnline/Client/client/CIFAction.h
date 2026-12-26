@@ -52,7 +52,7 @@ public:
     // slot 0 (0x6A4F60): the CIFAction runtime-class record (0xEEA71C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6A4F80): the record's +0x0C dword (0xEEA728, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6A4E30 (scalar deleting 0x6A5040 frees through MemCacheFree).
     virtual ~CIFAction();
     // slot 5 (0x6A2BA0): timer 10 counts the cool-down down; at 0 the timer stops.

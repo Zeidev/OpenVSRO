@@ -24,7 +24,7 @@ public:
     // slot 0 (0xAA1710): the CGWorld runtime-class record (0x0110AFC0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0xAA1720): the record's base-class link (0x0110AFCC).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xAA16D0; scalar deleting thunk 0xAA1730 (slot 2, frees through MemCacheFree). Clears g_pGWorld,
     // frees the region list (the regions stay loaded), ~CGObj.
     virtual ~CGWorld();

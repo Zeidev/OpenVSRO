@@ -38,7 +38,7 @@ public:
     // slot 0 (0x5DCCB0): the CNIFOpenMarketRegistrationCancelMsgBox runtime-class record (0xEE8E50).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5DDAD0): the record's +0x0C dword (0xEE8E5C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5DCCC0 (scalar deleting 0x5DDC40 frees through MemCacheFree).
     virtual ~CNIFOpenMarketRegistrationCancelMsgBox();
     // slot 3 (0x5DCC60): the message map 0xD94BC8.

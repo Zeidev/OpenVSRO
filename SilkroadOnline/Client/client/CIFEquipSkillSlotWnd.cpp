@@ -59,9 +59,9 @@ void* CIFEquipSkillSlotWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6AED40): the dword at record+0x0C (0xEEA78C).
-int CIFEquipSkillSlotWnd::GetClassMetadataValue()
+INT_PTR CIFEquipSkillSlotWnd::GetClassMetadataValue()
 {
-    return (int)g_CIFEquipSkillSlotWndRuntimeClass.pParent;
+    return (INT_PTR)g_CIFEquipSkillSlotWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x6AEBD0)

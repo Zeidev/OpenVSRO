@@ -28,7 +28,7 @@ public:
     // slot 0 (0x656560): the CIFButton runtime-class record (0xEE9828).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x656580): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x656760 (scalar deleting 0x656C30 frees through MemCacheFree).
     virtual ~CIFButton();
     // slot 3 (0x655E80): the CIFButton message map (0xD9E8D0).

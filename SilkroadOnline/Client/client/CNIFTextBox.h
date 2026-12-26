@@ -30,7 +30,7 @@ public:
     // slot 0 (0x4802A0): the CNIFTextBox runtime-class record (0x115E070).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x4802B0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x480460 (scalar deleting 0x480400 frees through MemCacheFree).
     virtual ~CNIFTextBox();
     // slot 3 (0x480350): the message map 0xE15F08.

@@ -36,7 +36,7 @@ public:
     // slot 0 (0x65C9E0): the CEquipStateImg runtime-class record (0xEE99C8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x65CA00): the record's +0x0C dword (0xEE99D4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x65CA10 (scalar deleting 0x65CB20 frees through MemCacheFree): the eight
     // icon windows are scheduled for deletion.
     virtual ~CEquipStateImg();

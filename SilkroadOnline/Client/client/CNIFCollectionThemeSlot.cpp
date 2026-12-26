@@ -65,9 +65,9 @@ void* CNIFCollectionThemeSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x589F30): the dword at record+0x0C.
-int CNIFCollectionThemeSlot::GetClassMetadataValue()
+INT_PTR CNIFCollectionThemeSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFCollectionThemeSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFCollectionThemeSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x589390)

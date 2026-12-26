@@ -23,7 +23,7 @@ public:
     // 0xA47CA0 (slot 0): the CIDeco runtime-class record 0x0110A750.
     virtual void* GetClassMetadataAddress();
     // 0xA47E60 (slot 1): the record's +0x0C dword (0x0110A75C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA47CE0 (vptr, then ~CIEntity); scalar deleting thunk 0xA48010 (slot 2, frees via MemCacheFree
     // 0xB96130).
     virtual ~CIDeco();

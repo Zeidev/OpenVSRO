@@ -27,7 +27,7 @@ public:
     // slot 0 (0x590890): the CNIFConfirmReputationSlot runtime-class record (0xEE82B0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x590910): the record's +0x0C dword (0xEE82BC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5908A0 (scalar deleting 0x590990 frees through MemCacheFree).
     virtual ~CNIFConfirmReputationSlot();
     // slot 3 (0x590860): the message map 0xD8E8E0.

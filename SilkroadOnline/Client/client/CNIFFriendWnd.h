@@ -31,7 +31,7 @@ public:
     // slot 0 (0x5A7480): the CNIFFriendWnd runtime-class record (0xEE8650).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5A74A0): the record's +0x0C dword (0xEE865C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5A73A0 (scalar deleting 0x5A7500 frees through MemCacheFree).
     virtual ~CNIFFriendWnd();
     // slot 3 (0x5A62F0): the message map 0xD9174C.

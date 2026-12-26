@@ -286,9 +286,9 @@ void* CIFWorldMap::GetClassMetadataAddress()
 }
 
 // slot 1 (0x690600): the dword at record+0x0C (0xEEA568).
-int CIFWorldMap::GetClassMetadataValue()
+INT_PTR CIFWorldMap::GetClassMetadataValue()
 {
-    return (int)g_CIFWorldMapRuntimeClass.pParent;
+    return (INT_PTR)g_CIFWorldMapRuntimeClass.pParent;
 }
 
 // slot 3 (0x68E0F0)

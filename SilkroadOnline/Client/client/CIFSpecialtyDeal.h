@@ -49,7 +49,7 @@ public:
     // slot 0 (0x74E0E0): the CIFSpecialtyDeal runtime-class record (0xEEBAB4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x74E3F0): the record's +0x0C dword (0xEEBAC0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x74E0F0 (scalar deleting 0x74E470 frees through MemCacheFree).
     virtual ~CIFSpecialtyDeal();
     // slot 3 (0x74E030): the message map 0xDB585C.

@@ -29,7 +29,7 @@ public:
     // slot 0 (0x705D30): the CIFPractice runtime-class record (0xEEB1DC).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x705E30): the record's +0x0C dword (0xEEB1E8, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x706010 (scalar deleting 0x706120 frees through MemCacheFree): the frame
     // texture is replaced by none and the interface forgets the window as a message-box owner.
     virtual ~CIFPractice();

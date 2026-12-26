@@ -51,9 +51,9 @@ void* CIFPMLEx::GetClassMetadataAddress()
 }
 
 // slot 1 (0x55DB10): the dword at record+0x0C.
-int CIFPMLEx::GetClassMetadataValue()
+INT_PTR CIFPMLEx::GetClassMetadataValue()
 {
-    return (int)g_CIFPMLExRuntimeClass.pParent;
+    return (INT_PTR)g_CIFPMLExRuntimeClass.pParent;
 }
 
 // slot 3 (0x55DA50)

@@ -32,7 +32,7 @@ public:
     // slot 0 (0x7C6300): the CItemMallUsePoint runtime-class record (0xEEC368).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7C6340): the record's +0x0C dword (0xEEC374, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7C6310 (scalar deleting 0x7C63C0 frees through MemCacheFree).
     virtual ~CItemMallUsePoint();
     // slot 3 (0x7C62D0): the CItemMallUsePoint message map (0xDC96F0).

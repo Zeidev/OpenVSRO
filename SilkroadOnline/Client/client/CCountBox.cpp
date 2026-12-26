@@ -103,9 +103,9 @@ void* CCountBox::GetClassMetadataAddress()
 }
 
 // 0x4F4D80 (slot 1)
-int CCountBox::GetClassMetadataValue()
+INT_PTR CCountBox::GetClassMetadataValue()
 {
-    return (int)g_CCountBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CCountBoxRuntimeClass.pParent;
 }
 
 // 0x4F4690 (slot 3)

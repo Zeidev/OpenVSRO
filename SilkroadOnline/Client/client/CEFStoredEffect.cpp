@@ -62,7 +62,7 @@ BOOL CEFStoredEffect::LoadFromFile(const LString& path)
     // The 12-byte JMX header: signature, file type and version as 4 characters each; the type and
     // version compare as big-endian tags.
     DWORD adwHeader[3] = { 'VXMJ', 0, 0 };
-    archive.Read(reinterpret_cast<char*>(adwHeader), sizeof(adwHeader));
+    archive.ReadRaw(adwHeader, sizeof(adwHeader));
     if (_byteswap_ulong(adwHeader[1]) != 'EFF ')
         return FALSE;
 

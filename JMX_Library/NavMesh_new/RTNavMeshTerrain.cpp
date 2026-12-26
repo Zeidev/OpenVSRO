@@ -476,7 +476,7 @@ BOOL CRTNavMeshTerrain::Load(CJArchiveFm* pArchive)
             SNavMeshInstLink link = {0};
             pInst->m_vecLink.resize(wLinkCount, link);
             SNavMeshInstLink* pFirst = &pInst->m_vecLink.at(0);
-            if (pArchive->Read((char*)pFirst, 6 * wLinkCount) != 6u * wLinkCount)
+            if (pArchive->ReadRaw(pFirst, 6 * wLinkCount) != 6u * wLinkCount)
                 return FALSE;
         }
         else if (pInst->m_vecLink.size())
@@ -533,13 +533,13 @@ BOOL CRTNavMeshTerrain::Load(CJArchiveFm* pArchive)
     }
     LinkEdges(1);
 
-    if (pArchive->Read((char*)m_aTile, sizeof(m_aTile)) != sizeof(m_aTile))
+    if (pArchive->ReadRaw(m_aTile, sizeof(m_aTile)) != sizeof(m_aTile))
         return FALSE;
-    if (pArchive->Read((char*)m_afHeight, sizeof(m_afHeight)) != sizeof(m_afHeight))
+    if (pArchive->ReadRaw(m_afHeight, sizeof(m_afHeight)) != sizeof(m_afHeight))
         return FALSE;
-    if (pArchive->Read((char*)m_abBlockFlag, sizeof(m_abBlockFlag)) != sizeof(m_abBlockFlag))
+    if (pArchive->ReadRaw(m_abBlockFlag, sizeof(m_abBlockFlag)) != sizeof(m_abBlockFlag))
         return FALSE;
-    if (pArchive->Read((char*)m_afBlockHeight, sizeof(m_afBlockHeight)) != sizeof(m_afBlockHeight))
+    if (pArchive->ReadRaw(m_afBlockHeight, sizeof(m_afBlockHeight)) != sizeof(m_afBlockHeight))
         return FALSE;
 
     // The high WORD of a tile value is the index of its tile2d.ifo entry; it becomes the ID.

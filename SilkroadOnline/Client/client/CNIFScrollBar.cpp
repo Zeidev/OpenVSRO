@@ -65,9 +65,9 @@ void* CNIFScrollBar::GetClassMetadataAddress()
 }
 
 // slot 1 (0x478680): the dword at record+0x0C (0x115DF74).
-int CNIFScrollBar::GetClassMetadataValue()
+INT_PTR CNIFScrollBar::GetClassMetadataValue()
 {
-    return (int)g_CNIFScrollBarRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFScrollBarRuntimeClass.pParent;
 }
 
 // slot 10 (0x4787C0)

@@ -22,7 +22,7 @@ public:
     // slot 0 (0x6349D0): the CIFDraggedStatic runtime-class record (0xEE9518).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x634A90): the record's +0x0C dword (0xEE9524, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6349E0 (scalar deleting 0x634B10 frees through MemCacheFree).
     virtual ~CIFDraggedStatic();
     // slot 17 (0x634A20): no input (AL=0).

@@ -96,10 +96,10 @@ int CPrim::WriteToArchive(CJArchiveFm* pAr, int /*nFlags*/)
     // throwaway std::string copy of the name via GetName()+assign; that copy is behaviourally inert, so
     // it is dropped and the name is read in place.
     const char* name = m_name.c_str();
-    size_t length = _mbstrlen(name);
+    UINT length = static_cast<UINT>(_mbstrlen(name));   // 4 bytes in the file
     CJArchiveFm* ar = pAr;
-    ar->Write((const char*)&length, 4);
-    ar->Write(name, (UINT)length);
+    ar->WriteRaw(&length, 4);
+    ar->Write(name, length);
     return 1;
 }
 

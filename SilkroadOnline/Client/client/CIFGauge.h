@@ -25,7 +25,7 @@ public:
     // slot 0 (0x638510): the CIFGauge runtime-class record (0xEE9560).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x638530): the record's +0x0C dword (0xEE956C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x638690 (scalar deleting 0x6387B0 frees through MemCacheFree): the
     // background texture is released (SetBackgroundTexture with an empty name).
     virtual ~CIFGauge();

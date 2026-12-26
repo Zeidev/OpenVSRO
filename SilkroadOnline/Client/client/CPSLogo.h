@@ -26,7 +26,7 @@ public:
     // slot 0 (0x860A00): return the CPSLogo runtime-class record (0x00EED934).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x860A40): return the record's +0x0C dword (0x00EED940, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x860A10 (only the base destructor); scalar deleting thunk 0x860AC0
     // is compiler-emitted and frees through MemCacheFree.
     virtual ~CPSLogo();

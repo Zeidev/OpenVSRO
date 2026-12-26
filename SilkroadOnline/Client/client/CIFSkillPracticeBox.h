@@ -39,7 +39,7 @@ public:
     // slot 0 (0x7061A0): the CIFSkillPracticeBox runtime-class record (0xEEB1FC).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7061F0): the record's +0x0C dword (0xEEB208, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7061B0 (scalar deleting 0x706270 frees through MemCacheFree).
     virtual ~CIFSkillPracticeBox();
     // slot 3 (0x706160): the message map 0xDAF2E0.

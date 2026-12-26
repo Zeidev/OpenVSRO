@@ -65,9 +65,9 @@ void* CIFGNGWCRankSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x55C1E0): the dword at record+0x0C (0xEE7904).
-int CIFGNGWCRankSlot::GetClassMetadataValue()
+INT_PTR CIFGNGWCRankSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFGNGWCRankSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGNGWCRankSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x55C0A0)

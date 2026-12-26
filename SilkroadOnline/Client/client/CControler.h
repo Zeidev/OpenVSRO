@@ -30,7 +30,7 @@ public:
     // slot 0 (0xBA68D0): the CControler runtime-class record (0x0110FA50).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0xBA68E0): the record's +0x0C dword (0x0110FA5C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0xBA6880; scalar deleting thunk 0xBA6910 frees through MemCacheFree.
     virtual ~CControler();
 

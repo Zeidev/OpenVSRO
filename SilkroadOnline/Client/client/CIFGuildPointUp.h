@@ -27,7 +27,7 @@ public:
     // slot 0 (0x70BCA0): the CIFGuildPointUp runtime-class record (0xEEB388).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x70BD50): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x70BCB0 (scalar deleting 0x70BDD0 frees through MemCacheFree).
     virtual ~CIFGuildPointUp();
     // slot 3 (0x70BC70): the message map 0xDB0688.

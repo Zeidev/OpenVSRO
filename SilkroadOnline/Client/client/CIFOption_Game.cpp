@@ -144,9 +144,9 @@ void* CIFOption_Game::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6F0540): the dword at record+0x0C (0xEEB0A4).
-int CIFOption_Game::GetClassMetadataValue()
+INT_PTR CIFOption_Game::GetClassMetadataValue()
 {
-    return (int)g_CIFOption_GameRuntimeClass.pParent;
+    return (INT_PTR)g_CIFOption_GameRuntimeClass.pParent;
 }
 
 // slot 3 (0x6EFD50)

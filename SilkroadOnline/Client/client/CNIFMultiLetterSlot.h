@@ -28,7 +28,7 @@ public:
     // slot 0 (0x5C9130): the CNIFMultiLetterSlot runtime-class record (0xEE88D0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5C9590): the record's +0x0C dword (0xEE88DC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5C9140 (scalar deleting 0x5C9610 frees through MemCacheFree).
     virtual ~CNIFMultiLetterSlot();
     // slot 3 (0x5C90F0): the CNIFMultiLetterSlot message map (0xD9424C).

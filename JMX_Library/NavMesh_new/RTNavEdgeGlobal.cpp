@@ -199,7 +199,7 @@ inline void Archive_ReadByte(CJArchiveFm* pArchive, BYTE* pbyValue)
 // NavEdge::vf02
 int NavEdge::Write(CJArchiveFm* pArchive)
 {
-    pArchive->Write(reinterpret_cast<const char*>(&m_Line.line), 0x10);
+    pArchive->WriteRaw(&m_Line.line, 0x10);
     CRTNavEdge* pOwner = NavEdge_GetOwner(this);
     Archive_WriteByte(pArchive, pOwner->m_byFlag30);
     Archive_WriteByte(pArchive, pOwner->m_bySideA);
@@ -211,7 +211,7 @@ int NavEdge::Write(CJArchiveFm* pArchive)
 // NavEdge::vf03
 int NavEdge::Read(CJArchiveFm* pArchive)
 {
-    pArchive->Read(reinterpret_cast<char*>(&m_Line.line), 0x10);
+    pArchive->ReadRaw(&m_Line.line, 0x10);
     CRTNavEdge* pOwner = NavEdge_GetOwner(this);
     Archive_ReadByte(pArchive, &pOwner->m_byFlag30);
     Archive_ReadByte(pArchive, &pOwner->m_bySideA);

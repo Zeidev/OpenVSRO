@@ -25,7 +25,7 @@ public:
     // slot 0 (0x601600): the CNIFQuestReward_ConfirmWnd runtime-class record (0xEE91F8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x601620): the record's +0x0C dword (0xEE9204, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x601570 (scalar deleting 0x601660 frees through MemCacheFree).
     virtual ~CNIFQuestReward_ConfirmWnd();
     // slot 3 (0x600A50): the message map 0xD97714.

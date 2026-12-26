@@ -35,7 +35,7 @@ public:
     // slot 0 (0x55C1C0): the CIFGNGWCRankSlot runtime-class record (0xEE78F8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x55C1E0): the record's +0x0C dword (0xEE7904, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x55C160 (scalar deleting 0x55C250 frees through MemCacheFree).
     virtual ~CIFGNGWCRankSlot();
     // slot 3 (0x55C0A0): the CIFGNGWCRankSlot message map (0xD89390, no entries of its own).

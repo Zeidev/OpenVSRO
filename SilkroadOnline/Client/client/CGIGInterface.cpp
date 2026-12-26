@@ -50,9 +50,9 @@ void* CGIGInterface::GetClassMetadataAddress()
 }
 
 // slot 1: 0x8498C0 — return the CGIGInterface class-metadata value dword.
-int CGIGInterface::GetClassMetadataValue()
+INT_PTR CGIGInterface::GetClassMetadataValue()
 {
-    return (int)g_CGIGInterfaceRuntimeClass.pParent;
+    return (INT_PTR)g_CGIGInterfaceRuntimeClass.pParent;
 }
 
 // slot 12: 0x849750 — empty override.

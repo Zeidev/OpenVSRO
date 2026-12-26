@@ -22,7 +22,7 @@ public:
     // slot 0 (0x588FB0): the CNIFCollectionMsgBox runtime-class record (0xEE81B0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x589090): the record's +0x0C dword (0xEE81BC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x588FC0 (scalar deleting 0x589110 frees through MemCacheFree).
     virtual ~CNIFCollectionMsgBox();
     // slot 3 (0x588F70): the message map 0xD8DD34.

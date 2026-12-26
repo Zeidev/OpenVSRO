@@ -56,7 +56,7 @@ public:
     // 0x9C4960 (slot 0): return the class metadata address 0x00EEF6B0. No object access.
     virtual void* GetClassMetadataAddress();
     // 0x9C4970 (slot 1): return the class metadata dword 0x00EEF6BC. No object access.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0x9C4980; scalar deleting thunk 0x9C4A80 (slot 2, frees via MemCacheFree 0xB96130). Deletes the
     // owned model, then the CClassLink member unlinks and ~CIEntity runs.
     virtual ~CIObject();

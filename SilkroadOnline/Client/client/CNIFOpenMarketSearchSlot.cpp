@@ -88,9 +88,9 @@ void* CNIFOpenMarketSearchSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5F4560): the dword at record+0x0C (0xEE9144).
-int CNIFOpenMarketSearchSlot::GetClassMetadataValue()
+INT_PTR CNIFOpenMarketSearchSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFOpenMarketSearchSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFOpenMarketSearchSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x5F3740)

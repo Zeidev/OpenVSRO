@@ -41,7 +41,7 @@ public:
     // slot 0 (0x7B41E0): the CIFPetMiniInfo runtime-class record (0xEEC228).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7B4350): the record's +0x0C dword (0xEEC234, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7B43D0 (scalar deleting 0x7B4630 frees through MemCacheFree); the
     // pet face frame is released.
     virtual ~CIFPetMiniInfo();

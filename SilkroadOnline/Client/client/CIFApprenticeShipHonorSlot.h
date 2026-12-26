@@ -26,7 +26,7 @@ public:
     // slot 0 (0x807FB0): the CIFApprenticeShipHonorSlot runtime-class record (0xEEC988).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x807FF0): the record's +0x0C dword (0xEEC994, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x807FC0 (scalar deleting 0x808070 frees through MemCacheFree).
     virtual ~CIFApprenticeShipHonorSlot();
     // slot 10 (0x808090): CIFBarWnd's, then the layout's children; the icon control. AL=1.

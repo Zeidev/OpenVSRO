@@ -84,9 +84,9 @@ void* CIFHelperBubbleWindow::GetClassMetadataAddress()
 }
 
 // slot 1 (0x776B10): the dword at record+0x0C (0xEEBFE8).
-int CIFHelperBubbleWindow::GetClassMetadataValue()
+INT_PTR CIFHelperBubbleWindow::GetClassMetadataValue()
 {
-    return (int)g_CIFHelperBubbleWindowRuntimeClass.pParent;
+    return (INT_PTR)g_CIFHelperBubbleWindowRuntimeClass.pParent;
 }
 
 // slot 10 (0x776EA0)

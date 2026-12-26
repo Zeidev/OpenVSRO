@@ -23,7 +23,7 @@ public:
     // slot 0 (0x64D680): the CIFStatic runtime-class record (0xEE9720).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x64D8A0): the record's +0x0C dword (0xEE972C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x64D690 (scalar deleting 0x64D920 frees through MemCacheFree).
     virtual ~CIFStatic();
     // slot 10 (0x64D6B0): creation hook, accept (AL=1).

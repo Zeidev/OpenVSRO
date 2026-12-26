@@ -27,7 +27,7 @@ public:
     // slot 0 (0x62CF50): the CIFSlotView runtime-class record (0xEE942C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x62CF70): the record's +0x0C dword (0xEE9438, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x62CF10 (scalar deleting 0x62CF80 frees through MemCacheFree).
     virtual ~CIFSlotView();
     // slot 10 (0x62CEF0): accept. AL=1.

@@ -42,7 +42,7 @@ public:
     // slot 0 (0x741C90): the CIFAutoPotionSlot runtime-class record (0xEEB98C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x741E20): the record's +0x0C dword (0xEEB998, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x741CA0 (scalar deleting 0x741EA0 frees through MemCacheFree).
     virtual ~CIFAutoPotionSlot();
     // slot 10 (0x741F20): the controls, the shortcut lists, the slider (1 .. 100) and its labels; the

@@ -28,7 +28,7 @@ public:
     // slot 0 (0x86D130): return the CPSVersionCheck runtime-class record (0x00EEDBE4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x86D180): return the record's +0x0C dword (0x00EEDBF0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x86D140 (only the base destructor); scalar deleting thunk 0x86D200
     // is compiler-emitted and frees through MemCacheFree.
     virtual ~CPSVersionCheck();

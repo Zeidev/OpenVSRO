@@ -27,7 +27,7 @@ public:
     // slot 0 (0x6589E0): the CIFHorizontalScroll runtime-class record (0xEE9908).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x658BC0): the record's +0x0C dword (0xEE9914, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6589F0 (scalar deleting 0x658C40 frees through MemCacheFree).
     virtual ~CIFHorizontalScroll();
     // slot 10 (0x658C60): CIFScrollBar's reset, the layout's three parts with their pictures, the

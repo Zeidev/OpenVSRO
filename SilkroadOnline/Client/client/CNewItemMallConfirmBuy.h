@@ -55,7 +55,7 @@ public:
     // slot 0 (0x7E9910): the CNewItemMallConfirmBuy runtime-class record (0xEEC708).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7E9930): the record's +0x0C dword (0xEEC714, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7E9840 (scalar deleting 0x7E9A80 frees through MemCacheFree).
     virtual ~CNewItemMallConfirmBuy();
     // slot 3 (0x7E6950): the message map 0xDCD328.

@@ -29,7 +29,7 @@ public:
     // slot 0 (0x483030): the CNIFListCtrl runtime-class record (0x115E0F0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x483040): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x483390 (scalar deleting 0x483330 frees through MemCacheFree).
     virtual ~CNIFListCtrl();
     // slot 10 (0x483440): accept. AL=1.

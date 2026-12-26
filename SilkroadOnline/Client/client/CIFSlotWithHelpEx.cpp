@@ -53,9 +53,9 @@ void* CIFSlotWithHelpEx::GetClassMetadataAddress()
 }
 
 // 0x687DD0: the dword at record+0x0C.
-int CIFSlotWithHelpEx::GetClassMetadataValue()
+INT_PTR CIFSlotWithHelpEx::GetClassMetadataValue()
 {
-    return (int)g_CIFSlotWithHelpExRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSlotWithHelpExRuntimeClass.pParent;
 }
 
 // 0x687CD0

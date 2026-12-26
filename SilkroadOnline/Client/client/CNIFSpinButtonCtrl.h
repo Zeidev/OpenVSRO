@@ -29,7 +29,7 @@ public:
     // slot 0 (0x49D150): the CNIFSpinButtonCtrl runtime-class record (0x115E368).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x49D160): the record's +0x0C dword (0x115E374, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor (inlined; scalar deleting 0x49D290 frees through MemCacheFree).
     virtual ~CNIFSpinButtonCtrl();
     // slot 3 (0x49D240): the message map 0xE15EB8.

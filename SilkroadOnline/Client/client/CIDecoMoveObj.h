@@ -34,7 +34,7 @@ public:
     // 0xA4B1B0 (slot 0): the CIDecoMoveObj runtime-class record 0x0110A7B0.
     virtual void* GetClassMetadataAddress();
     // 0xA4B1C0 (slot 1): the record's +0x0C dword (0x0110A7BC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA4B0D0 (vptrs, the homing particle back to its pool, then the members and ~CIDecoStopObj); scalar
     // deleting thunk 0xA4B3D0 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CIDecoMoveObj();

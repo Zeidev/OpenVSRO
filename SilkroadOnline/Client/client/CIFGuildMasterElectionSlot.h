@@ -30,7 +30,7 @@ public:
     // slot 0 (0x709760): the CIFGuildMasterElectionSlot runtime-class record (0xEEB2E8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x709800): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x709770 (scalar deleting 0x709880 frees through MemCacheFree).
     virtual ~CIFGuildMasterElectionSlot();
     // slot 3 (0x709710): the message map 0xDAFEB0.

@@ -95,9 +95,9 @@ void* CNIFFreeBattlePvpSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5A5540): the dword at record+0x0C (0xEE863C).
-int CNIFFreeBattlePvpSlot::GetClassMetadataValue()
+INT_PTR CNIFFreeBattlePvpSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFFreeBattlePvpSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFFreeBattlePvpSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x5A4FB0)

@@ -46,7 +46,7 @@ public:
     // slot 0 (0x4854C0): the CNIFPageManager runtime-class record (0x115E110).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x4854D0): the record's +0x0C dword (0x115E11C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor (the scalar deleting 0x485600 frees the page buttons array, ~CNIFWnd,
     // then MemCacheFree).
     virtual ~CNIFPageManager();

@@ -107,9 +107,9 @@ void* CIFUnderBar::GetClassMetadataAddress()
 }
 
 // slot 1 (0x68CA50): the dword at record+0x0C (0xEEA544).
-int CIFUnderBar::GetClassMetadataValue()
+INT_PTR CIFUnderBar::GetClassMetadataValue()
 {
-    return (int)g_CIFUnderBarRuntimeClass.pParent;
+    return (INT_PTR)g_CIFUnderBarRuntimeClass.pParent;
 }
 
 // slot 3 (0x68C410)

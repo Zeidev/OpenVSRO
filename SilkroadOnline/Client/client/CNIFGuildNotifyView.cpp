@@ -54,9 +54,9 @@ void* CNIFGuildNotifyView::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5AA2A0): the dword at record+0x0C (0xEE86DC).
-int CNIFGuildNotifyView::GetClassMetadataValue()
+INT_PTR CNIFGuildNotifyView::GetClassMetadataValue()
 {
-    return (int)g_CNIFGuildNotifyViewRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFGuildNotifyViewRuntimeClass.pParent;
 }
 
 // slot 3 (0x5A9CA0)

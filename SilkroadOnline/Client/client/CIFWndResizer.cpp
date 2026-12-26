@@ -54,9 +54,9 @@ void* CIFWndResizer::GetClassMetadataAddress()
 }
 
 // slot 1 (0x56A5F0): the dword at record+0x0C.
-int CIFWndResizer::GetClassMetadataValue()
+INT_PTR CIFWndResizer::GetClassMetadataValue()
 {
-    return (int)g_CIFWndResizerRuntimeClass.pParent;
+    return (INT_PTR)g_CIFWndResizerRuntimeClass.pParent;
 }
 
 // slot 13 (0x56A770)

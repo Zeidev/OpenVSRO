@@ -57,9 +57,9 @@ void* CIFChattingBlockingSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x71F840): the dword at record+0x0C (0xEEB59C).
-int CIFChattingBlockingSlot::GetClassMetadataValue()
+INT_PTR CIFChattingBlockingSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFChattingBlockingSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFChattingBlockingSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x71F940)

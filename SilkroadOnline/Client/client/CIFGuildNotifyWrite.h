@@ -46,7 +46,7 @@ public:
     // slot 0 (0x70B500): the CIFGuildNotifyWrite runtime-class record (0xEEB368).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x70B610): the record's +0x0C dword (0xEEB374, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x70B510 (scalar deleting 0x70B6A0 frees through MemCacheFree).
     virtual ~CIFGuildNotifyWrite();
     // slot 3 (0x70B4A0): the CIFGuildNotifyWrite message map (0xDB048C).

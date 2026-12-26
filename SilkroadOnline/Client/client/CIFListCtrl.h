@@ -31,7 +31,7 @@ public:
     // slot 0 (0x6397B0): the CIFListCtrl runtime-class record (0xEE9580).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6397D0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x63AC60 (scalar deleting 0x63B0C0 frees through MemCacheFree).
     virtual ~CIFListCtrl();
     // slot 10 (0x638B20): accept. AL=1.

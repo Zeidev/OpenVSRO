@@ -84,9 +84,9 @@ void* CPSilkroad::GetClassMetadataAddress()
 }
 
 // slot 1 (0x84A1B0): the dword at record+0x0C (0x00EED858).
-int CPSilkroad::GetClassMetadataValue()
+INT_PTR CPSilkroad::GetClassMetadataValue()
 {
-    return (int)g_CPSilkroadRuntimeClass.pParent;
+    return (INT_PTR)g_CPSilkroadRuntimeClass.pParent;
 }
 
 // slot 5 (0x84A610)

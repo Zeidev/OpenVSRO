@@ -155,7 +155,7 @@ BOOL WriteAnimationCurve(CJArchiveFm* pAr, SAniTypeEntry::CurveVector& vecCurve,
     pAr->WriteValue((int)vecCurve.size());
     pAr->WriteValue(fScale);
     for (SAniTypeEntry::CurveVector::iterator it = vecCurve.begin(); it != vecCurve.end(); ++it)
-        pAr->Write(reinterpret_cast<const char*>(&*it), sizeof(D3DXVECTOR2));
+        pAr->WriteRaw(&*it, sizeof(D3DXVECTOR2));
     return TRUE;
 }
 
@@ -170,7 +170,7 @@ BOOL ReadAnimationCurve(CJArchiveFm* pAr, SAniTypeEntry::CurveVector& vecCurve, 
     pAr->ReadValue(*pfScale);
     vecCurve.resize(nCount, D3DXVECTOR2());
     if (nCount > 0)
-        pAr->Read(reinterpret_cast<char*>(&vecCurve[0]), nCount * sizeof(D3DXVECTOR2));
+        pAr->ReadRaw(&vecCurve[0], nCount * sizeof(D3DXVECTOR2));
     return TRUE;
 }
 

@@ -29,7 +29,7 @@ public:
     // slot 0 (0x75BCC0): the CIFFortressMakeItemWndSlot runtime-class record (0xEEBD78).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x75BCE0): the record's +0x0C dword (0xEEBD84, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x75BC40 (scalar deleting 0x75BCF0 frees through MemCacheFree): the
     // preview item (its deleting destructor), the request block.
     virtual ~CIFFortressMakeItemWndSlot();

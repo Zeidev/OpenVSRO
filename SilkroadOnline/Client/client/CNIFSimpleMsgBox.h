@@ -25,7 +25,7 @@ public:
     // slot 0 (0x59E230): the CNIFSimpleMsgBox runtime-class record (0xEE8568).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x59E250): the record's +0x0C dword (0xEE8574, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x59E190 (scalar deleting 0x59E610 frees through MemCacheFree).
     virtual ~CNIFSimpleMsgBox();
     // slot 3 (0x5917B0): the message map 0xD8ED0C.

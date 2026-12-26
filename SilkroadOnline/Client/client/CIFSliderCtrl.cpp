@@ -103,9 +103,9 @@ void* CIFSliderCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x659BF0): the dword at record+0x0C (0xEE9954).
-int CIFSliderCtrl::GetClassMetadataValue()
+INT_PTR CIFSliderCtrl::GetClassMetadataValue()
 {
-    return (int)g_CIFSliderCtrlRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSliderCtrlRuntimeClass.pParent;
 }
 
 // slot 3 (0x659550)

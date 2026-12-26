@@ -22,7 +22,7 @@ public:
     // slot 0 (0x5671A0): the CIFTradeInfoWndQuotationSlot runtime-class record (0xEE7BA8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x567640): the record's +0x0C dword (0xEE7BB4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5671B0 (scalar deleting 0x567750 frees through MemCacheFree).
     virtual ~CIFTradeInfoWndQuotationSlot();
     // slot 10 (0x568BE0): the layout's children. AL=1.

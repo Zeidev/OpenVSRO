@@ -100,9 +100,9 @@ void* CIFChatModule::GetClassMetadataAddress()
 }
 
 // slot 1 (0x65AE10): the dword at record+0x0C (0xEE9994).
-int CIFChatModule::GetClassMetadataValue()
+INT_PTR CIFChatModule::GetClassMetadataValue()
 {
-    return (int)g_CIFChatModuleRuntimeClass.pParent;
+    return (INT_PTR)g_CIFChatModuleRuntimeClass.pParent;
 }
 
 // slot 3 (0x65AC40)

@@ -32,7 +32,7 @@ public:
     // 0xA62570 (slot 0): the CIOBillboard runtime-class record 0x0110AA98.
     virtual void* GetClassMetadataAddress();
     // 0xA62580 (slot 1): the record's +0x0C dword (0x0110AAA4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA62500 (vptrs, the element vector's buffer freed, then ~CIObject); scalar deleting thunk 0xA62590
     // (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CIOBillboard();

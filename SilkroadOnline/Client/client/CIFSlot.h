@@ -22,7 +22,7 @@ public:
     // slot 0 (0x64D4B0): the CIFSlot runtime-class record (0xEE9700).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x64D530): the record's +0x0C dword (0xEE970C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x64D4C0 (scalar deleting 0x64D5B0 frees through MemCacheFree).
     virtual ~CIFSlot();
     // slot 29 (0x64D4E0): left button released over the slot: report command 0. Handled (1).

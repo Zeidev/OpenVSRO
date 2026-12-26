@@ -137,9 +137,9 @@ void* CIGIDObject::GetClassMetadataAddress()
 }
 
 // 0x9C2450 (slot 1)
-int CIGIDObject::GetClassMetadataValue()
+INT_PTR CIGIDObject::GetClassMetadataValue()
 {
-    return (int)g_CIGIDObjectRuntimeClass.pParent;
+    return (INT_PTR)g_CIGIDObjectRuntimeClass.pParent;
 }
 
 // 0x535520 (slot 33)

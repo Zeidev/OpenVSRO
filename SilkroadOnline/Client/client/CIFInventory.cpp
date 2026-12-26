@@ -296,9 +296,9 @@ void* CIFInventory::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6B5880): the dword at record+0x0C (0xEEA7D4).
-int CIFInventory::GetClassMetadataValue()
+INT_PTR CIFInventory::GetClassMetadataValue()
 {
-    return (int)g_CIFInventoryRuntimeClass.pParent;
+    return (INT_PTR)g_CIFInventoryRuntimeClass.pParent;
 }
 
 // slot 3 (0x6AEF10)

@@ -24,7 +24,7 @@ public:
     // slot 0 (0x7652D0): the CIFEventGuideSecond runtime-class record (0xEEBE80).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7653B0): the record's +0x0C dword (0xEEBE8C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7652E0 (scalar deleting 0x765430 frees through MemCacheFree).
     virtual ~CIFEventGuideSecond();
     // slot 10 (0x765450): the icon, the pulsing decoration (500 ms), "snd_quest". AL=1.

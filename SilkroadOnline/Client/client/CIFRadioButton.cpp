@@ -105,9 +105,9 @@ void* CIFRadioButton::GetClassMetadataAddress()
 }
 
 // slot 1 (0x657A30): the dword at record+0x0C (0xEE98B4).
-int CIFRadioButton::GetClassMetadataValue()
+INT_PTR CIFRadioButton::GetClassMetadataValue()
 {
-    return (int)g_CIFRadioButtonRuntimeClass.pParent;
+    return (INT_PTR)g_CIFRadioButtonRuntimeClass.pParent;
 }
 
 // slot 3 (0x6576E0)

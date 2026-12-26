@@ -179,9 +179,9 @@ void* CIFSpecialtyDeal::GetClassMetadataAddress()
 }
 
 // slot 1 (0x74E3F0): the dword at record+0x0C (0xEEBAC0).
-int CIFSpecialtyDeal::GetClassMetadataValue()
+INT_PTR CIFSpecialtyDeal::GetClassMetadataValue()
 {
-    return (int)g_CIFSpecialtyDealRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSpecialtyDealRuntimeClass.pParent;
 }
 
 // slot 3 (0x74E030)

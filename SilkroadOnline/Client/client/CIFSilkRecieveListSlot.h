@@ -23,7 +23,7 @@ public:
     // slot 0 (0x7D6970): the CIFSilkRecieveListSlot runtime-class record (0xEEC5C8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7D6A70): the record's +0x0C dword (0xEEC5D4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7D6980 (scalar deleting 0x7D6AF0 frees through MemCacheFree).
     virtual ~CIFSilkRecieveListSlot();
     // slot 10 (0x7D6C70): CIFBarWnd's, then the layout's children. AL=1.

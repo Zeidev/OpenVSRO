@@ -41,7 +41,7 @@ public:
     // slot 0 (0x806550): the CIFStateSlot runtime-class record (0xEEC948).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x806710): the record's +0x0C dword (0xEEC954, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x806A90 (scalar deleting 0x806D30 frees through MemCacheFree).
     virtual ~CIFStateSlot();
     // slot 5 (0x806790): timer 1, the next frame of the disappear effect; from frame 4 the slot fades

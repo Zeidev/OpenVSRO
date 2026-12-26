@@ -114,9 +114,9 @@ void* CIFListCtrl::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6397D0): the dword at record+0x0C (0xEE958C).
-int CIFListCtrl::GetClassMetadataValue()
+INT_PTR CIFListCtrl::GetClassMetadataValue()
 {
-    return (int)g_CIFListCtrlRuntimeClass.pParent;
+    return (INT_PTR)g_CIFListCtrlRuntimeClass.pParent;
 }
 
 // slot 10 (0x638B20)

@@ -58,9 +58,9 @@ void* CIFCheckBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x656E20): the dword at record+0x0C (0xEE9854).
-int CIFCheckBox::GetClassMetadataValue()
+INT_PTR CIFCheckBox::GetClassMetadataValue()
 {
-    return (int)g_CIFCheckBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CIFCheckBoxRuntimeClass.pParent;
 }
 
 // slot 10 (0x656F90)

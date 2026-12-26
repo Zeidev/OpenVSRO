@@ -57,7 +57,7 @@ public:
 
     // slot 0 0xA76870 / slot 1 0xA76890: the runtime-class record and its base.
     virtual void* GetClassMetadataAddress();
-    virtual int   GetClassMetadataValue();
+    virtual INT_PTR   GetClassMetadataValue();
 
     // slot 5 0xA73120 (index UpdateSounds): on TIMER_UPDATE_SOUNDS release the one-shot sounds that
     // stopped and replay the due interval ambient sounds of the area (unless the ambience is muted).

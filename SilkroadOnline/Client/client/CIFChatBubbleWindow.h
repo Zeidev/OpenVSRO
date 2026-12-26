@@ -26,7 +26,7 @@ public:
     // slot 0 (0x776540): the CIFChatBubbleWindow runtime-class record (0xEEBFBC).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7765E0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x776550 (scalar deleting 0x776660 frees through MemCacheFree).
     virtual ~CIFChatBubbleWindow();
     // slot 10 (0x776740): the layout and the three bubble textures, the text box shown and emptied; then CIFStatic's create.

@@ -224,9 +224,9 @@ void* CIFEdit::GetClassMetadataAddress()
 }
 
 // slot 1 (0x635CB0): the dword at record+0x0C (0xEE954C).
-int CIFEdit::GetClassMetadataValue()
+INT_PTR CIFEdit::GetClassMetadataValue()
 {
-    return (int)g_CIFEditRuntimeClass.pParent;
+    return (INT_PTR)g_CIFEditRuntimeClass.pParent;
 }
 
 // slot 3 (0x634BA0)

@@ -127,9 +127,9 @@ void* CIFExchange::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7B2560): the dword at record+0x0C (0xEEC1F4).
-int CIFExchange::GetClassMetadataValue()
+INT_PTR CIFExchange::GetClassMetadataValue()
 {
-    return (int)g_CIFExchangeRuntimeClass.pParent;
+    return (INT_PTR)g_CIFExchangeRuntimeClass.pParent;
 }
 
 // slot 3 (0x7B1FE0)

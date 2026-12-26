@@ -55,9 +55,9 @@ void* CNIFFortressMapFrame::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5A4BD0): the dword at record+0x0C (0xEE85D4).
-int CNIFFortressMapFrame::GetClassMetadataValue()
+INT_PTR CNIFFortressMapFrame::GetClassMetadataValue()
 {
-    return (int)g_CNIFFortressMapFrameRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFFortressMapFrameRuntimeClass.pParent;
 }
 
 // slot 3 (0x5A3A40)

@@ -34,7 +34,7 @@ public:
     // slot 0 (0x5AFB40): the CNIFGuildWar runtime-class record (0xEE86F0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5AFB60): the record's +0x0C dword (0xEE86FC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5AF9D0 (scalar deleting 0x5AFBE0 frees through MemCacheFree).
     virtual ~CNIFGuildWar();
     // slot 3 (0x5AD770): the message map 0xD91E0C.

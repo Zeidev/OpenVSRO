@@ -30,7 +30,7 @@ public:
     // slot 0 (0x471490): the CNIFButton runtime-class record (0x115DEC0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x4714A0): the record's +0x0C dword (0x115DECC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x471650 (scalar deleting 0x471630 frees through MemCacheFree): the
     // pressed and disabled pictures are released.
     virtual ~CNIFButton();

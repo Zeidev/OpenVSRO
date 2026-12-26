@@ -55,7 +55,7 @@ public:
     // slot 0 (0x7193D0): the CIFGuildWar runtime-class record (0xEEB4F0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7193F0): the record's +0x0C dword (0xEEB4FC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x719300 (scalar deleting 0x719620 frees through MemCacheFree).
     virtual ~CIFGuildWar();
     // slot 3 (0x7128C0): the message map 0xDB1584.

@@ -27,7 +27,7 @@ public:
     // slot 0 (0x5A4BB0): the CNIFFortressMapFrame runtime-class record (0xEE85C8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x5A4BD0): the record's +0x0C dword (0xEE85D4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x5A4B10 (scalar deleting 0x5A4C80 frees through MemCacheFree).
     virtual ~CNIFFortressMapFrame();
     // slot 3 (0x5A3A40): the message map 0xD91174.

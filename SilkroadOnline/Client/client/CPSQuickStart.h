@@ -38,7 +38,7 @@ public:
     // slot 0 (0x862B70): return the CPSQuickStart runtime-class record (0x00EED974).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x862DF0): return the record's +0x0C dword (0x00EED980, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x862B80 (~CPSOuterInterface only); scalar deleting thunk 0x862E70
     // frees through MemCacheFree.
     virtual ~CPSQuickStart();

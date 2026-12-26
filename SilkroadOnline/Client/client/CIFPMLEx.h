@@ -24,7 +24,7 @@ public:
     // slot 0 (0x55DA90): the CIFPMLEx runtime-class record (0xEE7980).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x55DB10): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x55DAA0 (scalar deleting 0x55DB90 frees through MemCacheFree).
     virtual ~CIFPMLEx();
     // slot 3 (0x55DA50): the message map 0xD89780.

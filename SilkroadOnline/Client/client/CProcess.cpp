@@ -57,9 +57,9 @@ void* CProcess::GetClassMetadataAddress()
 }
 
 // slot 1 (0xBA9760): the dword at record+0x0C (0x0110FA7C).
-int CProcess::GetClassMetadataValue()
+INT_PTR CProcess::GetClassMetadataValue()
 {
-    return (int)g_CProcessRuntimeClass.pParent;
+    return (INT_PTR)g_CProcessRuntimeClass.pParent;
 }
 
 // slot 10 (0x84A150; shared stub of the CPS vtables)

@@ -32,7 +32,7 @@ public:
     // slot 0 (0x60ED90): the CNIFVerticalSpinButtonCtrl runtime-class record (0xEE9318).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x60EF20): the record's +0x0C dword (0xEE9324, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x60EDA0 (scalar deleting 0x60EFA0 frees through MemCacheFree).
     virtual ~CNIFVerticalSpinButtonCtrl();
     // slot 3 (0x60ED30): the message map 0xD98F00.

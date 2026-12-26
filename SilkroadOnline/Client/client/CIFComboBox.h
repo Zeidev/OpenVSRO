@@ -34,7 +34,7 @@ public:
     // slot 0 (0x632750): the CIFComboBox runtime-class record (0xEE94D8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x632770): the record's +0x0C dword (0xEE94E4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x632EF0 (scalar deleting 0x633570 frees through MemCacheFree): the
     // entries are deleted.
     virtual ~CIFComboBox();

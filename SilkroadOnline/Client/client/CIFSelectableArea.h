@@ -24,7 +24,7 @@ public:
     // slot 0 (0x64CE00): the CIFSelectableArea runtime-class record (0xEE96C0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x64CE20): the record's +0x0C dword (0xEE96CC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x64D110 (scalar deleting 0x64D2F0 frees through MemCacheFree).
     virtual ~CIFSelectableArea();
     // slot 17 (0x64CB80): a left button press bubbles this window's control id (message 0) to the

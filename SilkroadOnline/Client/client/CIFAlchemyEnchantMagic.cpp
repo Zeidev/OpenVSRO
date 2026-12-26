@@ -148,9 +148,9 @@ void* CIFAlchemyEnchantMagic::GetClassMetadataAddress()
 }
 
 // slot 1 (0x722D10): the dword at record+0x0C (0xEEB61C).
-int CIFAlchemyEnchantMagic::GetClassMetadataValue()
+INT_PTR CIFAlchemyEnchantMagic::GetClassMetadataValue()
 {
-    return (int)g_CIFAlchemyEnchantMagicRuntimeClass.pParent;
+    return (INT_PTR)g_CIFAlchemyEnchantMagicRuntimeClass.pParent;
 }
 
 // slot 3 (0x722C10)

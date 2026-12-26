@@ -27,7 +27,7 @@ public:
     // slot 0 (0x7FA760): the CNIFServerEvent runtime-class record (0xEEC8E8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7FAAC0): the record's +0x0C dword (0xEEC8F4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7FA770 (scalar deleting 0x7FAB40 frees through MemCacheFree).
     virtual ~CNIFServerEvent();
     // slot 3 (0x7FA720): the message map 0xDCF3E4.

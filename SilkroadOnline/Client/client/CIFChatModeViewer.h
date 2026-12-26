@@ -26,7 +26,7 @@ public:
     // slot 0 (0x7A9830): the CIFChatModeViewer runtime-class record (0xEEC148).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7A9E70): the record's +0x0C dword (0xEEC154, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7A9840 (scalar deleting 0x7A9EF0 frees through MemCacheFree).
     virtual ~CIFChatModeViewer();
     // slot 3 (0x7A97F0): the message map 0xDBB6E8.

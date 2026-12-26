@@ -93,9 +93,9 @@ void* CNIFFriendWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5A74A0): the dword at record+0x0C (0xEE865C).
-int CNIFFriendWnd::GetClassMetadataValue()
+INT_PTR CNIFFriendWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFFriendWndRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFFriendWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x5A62F0)

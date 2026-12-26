@@ -180,9 +180,9 @@ void* CIFRenderStatic::GetClassMetadataAddress()
 }
 
 // slot 1 (0x55F870): the dword at record+0x0C (0xEE7A84).
-int CIFRenderStatic::GetClassMetadataValue()
+INT_PTR CIFRenderStatic::GetClassMetadataValue()
 {
-    return (int)g_CIFRenderStaticRuntimeClass.pParent;
+    return (INT_PTR)g_CIFRenderStaticRuntimeClass.pParent;
 }
 
 // slot 3 (0x55E5A0)

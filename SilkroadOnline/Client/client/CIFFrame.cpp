@@ -48,9 +48,9 @@ void* CIFFrame::GetClassMetadataAddress()
 }
 
 // slot 1 (0x815260): the dword at record+0x0C (0xEECB20).
-int CIFFrame::GetClassMetadataValue()
+INT_PTR CIFFrame::GetClassMetadataValue()
 {
-    return (int)g_CIFFrameRuntimeClass.pParent;
+    return (INT_PTR)g_CIFFrameRuntimeClass.pParent;
 }
 
 // slot 10 (0x815230)

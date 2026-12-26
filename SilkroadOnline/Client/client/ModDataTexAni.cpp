@@ -56,7 +56,7 @@ int ModDataTexAni::Serialize(SModDataArchive* ar)
     fm->WriteValue(m_animParam2);   // +0x2C
     fm->WriteValue(m_animParam3);   // +0x30
     fm->WriteValue(m_animParam4);   // +0x34
-    fm->Write((const char*)m_texMatrix, sizeof(m_texMatrix));   // +0x38, 64 bytes
+    fm->WriteRaw(m_texMatrix, sizeof(m_texMatrix));   // +0x38, 64 bytes
     return 1;
 }
 
@@ -72,6 +72,6 @@ int ModDataTexAni::DeserializePayload(SModDataArchive* ar)
     fm->ReadValue(m_animParam2);   // +0x2C
     fm->ReadValue(m_animParam3);   // +0x30
     fm->ReadValue(m_animParam4);   // +0x34
-    fm->Read((char*)m_texMatrix, sizeof(m_texMatrix));   // +0x38, 64 bytes
+    fm->ReadRaw(m_texMatrix, sizeof(m_texMatrix));   // +0x38, 64 bytes
     return 1;
 }

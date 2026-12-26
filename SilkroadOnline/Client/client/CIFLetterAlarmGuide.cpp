@@ -63,9 +63,9 @@ void* CIFLetterAlarmGuide::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7119A0): the dword at record+0x0C (0xEEB454).
-int CIFLetterAlarmGuide::GetClassMetadataValue()
+INT_PTR CIFLetterAlarmGuide::GetClassMetadataValue()
 {
-    return (int)g_CIFLetterAlarmGuideRuntimeClass.pParent;
+    return (INT_PTR)g_CIFLetterAlarmGuideRuntimeClass.pParent;
 }
 
 // slot 10 (0x711A40)

@@ -35,7 +35,7 @@ public:
     // slot 0 (0x60A5E0): the CNIFUnderMenuBar runtime-class record (0xEE92D8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x60AEC0): the record's +0x0C dword (0xEE92E4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x60A5F0 (scalar deleting 0x60AFC0 frees through MemCacheFree).
     virtual ~CNIFUnderMenuBar();
     // slot 3 (0x60A590): the message map 0xD98378.

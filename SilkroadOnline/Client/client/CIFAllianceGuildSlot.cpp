@@ -56,9 +56,9 @@ void* CIFAllianceGuildSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x70C9A0): the dword at record+0x0C (0xEEB3D4).
-int CIFAllianceGuildSlot::GetClassMetadataValue()
+INT_PTR CIFAllianceGuildSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFAllianceGuildSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFAllianceGuildSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x70CBE0)

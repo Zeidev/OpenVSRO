@@ -65,7 +65,7 @@ class CGInterface : public CIFWnd
 public:
     // --- slot overrides ---
     virtual void* GetClassMetadataAddress();          // slot 0  (0x78C8E0)
-    virtual int GetClassMetadataValue();               // slot 1  (0x78C900)
+    virtual INT_PTR GetClassMetadataValue();               // slot 1  (0x78C900)
     virtual ~CGInterface();                            // slot 2  (0x78C210; deleting 0x78D870)
     virtual void* GetSharedDispatchMetadata();         // slot 3  (0x7778A0)
     virtual void OnTimer(DWORD dwTimerId);             // slot 5  (0x789820)

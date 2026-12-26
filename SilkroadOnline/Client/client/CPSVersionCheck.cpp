@@ -73,9 +73,9 @@ void* CPSVersionCheck::GetClassMetadataAddress()
 }
 
 // slot 1 (0x86D180): the dword at record+0x0C (0x00EEDBF0).
-int CPSVersionCheck::GetClassMetadataValue()
+INT_PTR CPSVersionCheck::GetClassMetadataValue()
 {
-    return (int)g_CPSVersionCheckRuntimeClass.pParent;
+    return (INT_PTR)g_CPSVersionCheckRuntimeClass.pParent;
 }
 
 // slot 6 (0x86D2A0)

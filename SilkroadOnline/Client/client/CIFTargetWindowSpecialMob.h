@@ -34,7 +34,7 @@ public:
     // slot 0 (0x69B210): the CIFTargetWindowSpecialMob runtime-class record (0xEEA5FC).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x69B2E0): the record's +0x0C dword (0xEEA608, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x69B220 (scalar deleting 0x69B360 frees through MemCacheFree).
     virtual ~CIFTargetWindowSpecialMob();
     // slot 10 (0x69B410): the layout, the name, the rarity label and the gauge (ease 0.1, 208x4).

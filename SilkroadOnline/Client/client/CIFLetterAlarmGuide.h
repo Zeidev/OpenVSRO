@@ -23,7 +23,7 @@ public:
     // slot 0 (0x7118D0): the CIFLetterAlarmGuide runtime-class record (0xEEB448).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7119A0): the record's +0x0C dword (0xEEB454, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7118E0 (scalar deleting 0x711A20 frees through MemCacheFree).
     virtual ~CIFLetterAlarmGuide();
     // slot 10 (0x711A40): the icon, the pulsing decoration (500 ms). AL=1.

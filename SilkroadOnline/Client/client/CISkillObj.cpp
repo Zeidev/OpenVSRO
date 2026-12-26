@@ -90,9 +90,9 @@ void* CISkillObj::GetClassMetadataAddress()
 }
 
 // 0x9DFA60 (slot 1)
-int CISkillObj::GetClassMetadataValue()
+INT_PTR CISkillObj::GetClassMetadataValue()
 {
-    return (int)g_CISkillObjRuntimeClass.pParent;
+    return (INT_PTR)g_CISkillObjRuntimeClass.pParent;
 }
 
 // --- slots ---------------------------------------------------------------------------------------------

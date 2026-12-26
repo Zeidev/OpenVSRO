@@ -30,7 +30,7 @@ public:
     // slot 0 (0x811EB0): the CIFDurabilityErr runtime-class record (0xEECAB4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x811ED0): the record's +0x0C dword (0xEECAC0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x811E70 (scalar deleting 0x811F00 frees through MemCacheFree).
     virtual ~CIFDurabilityErr();
     // slot 5 (0x811B70): no timer handling.

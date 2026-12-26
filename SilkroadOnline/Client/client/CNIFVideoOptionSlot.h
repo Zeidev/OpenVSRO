@@ -24,7 +24,7 @@ public:
     // slot 0 (0x6F6C10): the CNIFVideoOptionSlot runtime-class record (0xEEB158).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6F6E60): the record's +0x0C dword (0xEEB164, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6F6C20 (scalar deleting 0x6F6F60 frees through MemCacheFree).
     virtual ~CNIFVideoOptionSlot();
     // slot 3 (0x6F6BD0): the message map 0xDAC5D4.

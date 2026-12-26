@@ -96,9 +96,9 @@ void* CIFSilkRecieveList::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7D5DA0): the dword at record+0x0C (0xEEC5B4).
-int CIFSilkRecieveList::GetClassMetadataValue()
+INT_PTR CIFSilkRecieveList::GetClassMetadataValue()
 {
-    return (int)g_CIFSilkRecieveListRuntimeClass.pParent;
+    return (INT_PTR)g_CIFSilkRecieveListRuntimeClass.pParent;
 }
 
 // slot 3 (0x7D5C90)

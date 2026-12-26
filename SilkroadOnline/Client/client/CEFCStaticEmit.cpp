@@ -40,7 +40,7 @@ void CEFCStaticEmit::Save(IEESaveArchive* pArchive)
 // 0xCBB0B0
 void CEFCStaticEmit::Load(CJArchiveFm* pArchive)
 {
-    pArchive->Read(reinterpret_cast<char*>(&m_settings), sizeof(m_settings));
+    pArchive->ReadRaw(&m_settings, sizeof(m_settings));
 }
 
 // 0xCB9310

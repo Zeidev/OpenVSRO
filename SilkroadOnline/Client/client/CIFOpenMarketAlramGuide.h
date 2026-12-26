@@ -23,7 +23,7 @@ public:
     // slot 0 (0x55D860): the CIFOpenMarketAlramGuide runtime-class record (0xEE7960).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x55D900): the record's +0x0C dword (0xEE796C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x55D870 (scalar deleting 0x55D980 frees through MemCacheFree).
     virtual ~CIFOpenMarketAlramGuide();
     // slot 10 (0x55D9A0): the icon, the pulsing decoration (500 ms). AL=1.

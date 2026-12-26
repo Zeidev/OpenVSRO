@@ -65,9 +65,9 @@ void* CNIFCheckBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x482940): the dword at record+0x0C (0x115E0DC).
-int CNIFCheckBox::GetClassMetadataValue()
+INT_PTR CNIFCheckBox::GetClassMetadataValue()
 {
-    return (int)g_CNIFCheckBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFCheckBoxRuntimeClass.pParent;
 }
 
 // slot 10 (0x482AA0)

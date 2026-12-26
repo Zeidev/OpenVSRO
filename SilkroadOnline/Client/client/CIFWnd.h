@@ -43,7 +43,7 @@ public:
     // slot 0 (0x653840): the CIFWnd runtime-class record (0xEE9808).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x653860): the record's +0x0C dword (0xEE9814, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x653720 (scalar deleting thunk 0x653870 frees through MemCacheFree).
     virtual ~CIFWnd();
     // slot 3 (0x652380): the CIFWnd message map (0xD9E6CC).

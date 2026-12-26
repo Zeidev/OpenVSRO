@@ -19,7 +19,7 @@ public:
     // 0xA44D70 (slot 0): the CWRainWaveSplash runtime-class record 0x0110A530.
     virtual void* GetClassMetadataAddress();
     // 0xA44D80 (slot 1): the record's +0x0C dword, its base-class link.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA44D90; scalar deleting thunk 0xA44EB0 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CWRainWaveSplash();
 

@@ -131,9 +131,9 @@ void* CICATStruct::GetClassMetadataAddress()
 }
 
 // 0x52EA80 (slot 1)
-int CICATStruct::GetClassMetadataValue()
+INT_PTR CICATStruct::GetClassMetadataValue()
 {
-    return (int)g_CICATStructRuntimeClass.pParent;
+    return (INT_PTR)g_CICATStructRuntimeClass.pParent;
 }
 
 // --- the visual stages -----------------------------------------------------------------------------------

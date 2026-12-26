@@ -21,7 +21,7 @@ public:
     // slot 0 (0x74D7D0): the CIFPrevJobInfo runtime-class record (0xEEBA94).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x74D840): the record's +0x0C dword (0xEEBAA0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x74D7E0 (scalar deleting 0x74D8C0 frees through MemCacheFree).
     virtual ~CIFPrevJobInfo();
     // slot 10 (0x74DFB0): CIFMainFrame's, then the layout. AL=1.

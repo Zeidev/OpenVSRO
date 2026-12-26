@@ -27,7 +27,7 @@ public:
     // slot 0 (0x4967B0): the CNIFHelperBubbleWindow runtime-class record (0x115E260).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x4967C0): the record's +0x0C dword (0x115E26C, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor (inlined; scalar deleting 0x4968C0 frees through MemCacheFree).
     virtual ~CNIFHelperBubbleWindow();
     // slot 10 (0x496910): the text box and the three marks, the tooltip frame (8 x 8 pieces,

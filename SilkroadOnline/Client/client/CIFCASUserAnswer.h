@@ -33,7 +33,7 @@ public:
     // slot 0 (0x7F6870): the CIFCASUserAnswer runtime-class record (0xEEC868).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7F6890): the record's +0x0C dword (0xEEC874, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7F68A0 (scalar deleting 0x7F69A0 frees through MemCacheFree).
     virtual ~CIFCASUserAnswer();
     // slot 3 (0x7F6780): the message map 0xDCEA98.

@@ -22,7 +22,7 @@ public:
     // slot 0 (0x8163D0): the CIFLattice runtime-class record (0xEECB34).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x816410): the record's +0x0C dword (0xEECB40, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x8163E0 (scalar deleting 0x816490 frees through MemCacheFree).
     virtual ~CIFLattice();
     // slot 13 (0x8165A0): draw the corner quads where they stand, then the lattice of corner pieces

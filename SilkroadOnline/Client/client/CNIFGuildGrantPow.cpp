@@ -64,9 +64,9 @@ void* CNIFGuildGrantPow::GetClassMetadataAddress()
 }
 
 // slot 1 (0x5AB000): the dword at record+0x0C (0xEE869C).
-int CNIFGuildGrantPow::GetClassMetadataValue()
+INT_PTR CNIFGuildGrantPow::GetClassMetadataValue()
 {
-    return (int)g_CNIFGuildGrantPowRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFGuildGrantPowRuntimeClass.pParent;
 }
 
 // slot 3 (0x5A9AD0)

@@ -85,9 +85,9 @@ void* CNIFQuestReward::GetClassMetadataAddress()
 }
 
 // slot 1 (0x600C50): the dword at record+0x0C (0xEE91E4).
-int CNIFQuestReward::GetClassMetadataValue()
+INT_PTR CNIFQuestReward::GetClassMetadataValue()
 {
-    return (int)g_CNIFQuestRewardRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFQuestRewardRuntimeClass.pParent;
 }
 
 // slot 3 (0x600950)

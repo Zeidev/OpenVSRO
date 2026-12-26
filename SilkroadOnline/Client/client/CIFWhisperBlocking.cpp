@@ -98,9 +98,9 @@ void* CIFWhisperBlocking::GetClassMetadataAddress()
 }
 
 // slot 1 (0x721D40): the dword at record+0x0C (0xEEB5BC).
-int CIFWhisperBlocking::GetClassMetadataValue()
+INT_PTR CIFWhisperBlocking::GetClassMetadataValue()
 {
-    return (int)g_CIFWhisperBlockingRuntimeClass.pParent;
+    return (INT_PTR)g_CIFWhisperBlockingRuntimeClass.pParent;
 }
 
 // slot 3 (0x71FBD0)

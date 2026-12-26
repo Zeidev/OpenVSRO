@@ -89,9 +89,9 @@ void* CIFGameGuide::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7657E0): the dword at record+0x0C (0xEEBEAC).
-int CIFGameGuide::GetClassMetadataValue()
+INT_PTR CIFGameGuide::GetClassMetadataValue()
 {
-    return (int)g_CIFGameGuideRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGameGuideRuntimeClass.pParent;
 }
 
 // slot 3 (0x765510)

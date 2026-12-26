@@ -26,7 +26,7 @@ public:
     // slot 0 (0x6F2A30): the CIFOption_Quit runtime-class record (0xEEB0D8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6F2B00): the record's +0x0C dword (0xEEB0E4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6F2A40 (scalar deleting 0x6F2B80 frees through MemCacheFree).
     virtual ~CIFOption_Quit();
     // slot 3 (0x6F2A00): the message map 0xDABEDC.

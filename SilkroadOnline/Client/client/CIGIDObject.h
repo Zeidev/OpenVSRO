@@ -40,7 +40,7 @@ public:
     // 0x9C2430 (slot 0): return the class metadata address 0x00EEF62C. No object access.
     virtual void* GetClassMetadataAddress();
     // 0x9C2450 (slot 1): return the class metadata dword 0x00EEF638. No object access.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0x9C2460; scalar deleting thunk 0x9C2690 (slot 2, frees via MemCacheFree 0xB96130). Clears the
     // interface's selection when this object is the selected one; the GID stays registered (the
     // owner unregisters through Despawn first).

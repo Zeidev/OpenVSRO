@@ -40,7 +40,7 @@ public:
     // 0xA56AD0 (slot 0): the CIDPHawk runtime-class record 0x0110A92C.
     virtual void* GetClassMetadataAddress();
     // 0xA56FF0 (slot 1): the record's +0x0C dword (0x0110A938, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0xA56AE0 (vptrs, then ~CIDPMover); scalar deleting thunk 0xA57070 (slot 2, frees via MemCacheFree
     // 0xB96130).
     virtual ~CIDPHawk();

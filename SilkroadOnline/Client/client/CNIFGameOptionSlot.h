@@ -25,7 +25,7 @@ public:
     // slot 0 (0x6EC9B0): the CNIFGameOptionSlot runtime-class record (0xEEAF98).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6ECDC0): the record's +0x0C dword (0xEEAFA4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6EC9C0 (scalar deleting 0x6ECEC0 frees through MemCacheFree).
     virtual ~CNIFGameOptionSlot();
     // slot 3 (0x6EC970): the message map 0xDAAFF8.

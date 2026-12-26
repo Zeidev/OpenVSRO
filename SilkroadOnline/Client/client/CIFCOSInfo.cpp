@@ -143,9 +143,9 @@ void* CIFCOSInfo::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7A5C10): the dword at record+0x0C (0xEEC094).
-int CIFCOSInfo::GetClassMetadataValue()
+INT_PTR CIFCOSInfo::GetClassMetadataValue()
 {
-    return (int)g_CIFCOSInfoRuntimeClass.pParent;
+    return (INT_PTR)g_CIFCOSInfoRuntimeClass.pParent;
 }
 
 // slot 3 (0x7A2E40)

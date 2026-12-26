@@ -36,7 +36,7 @@ BOOL CModDataSet::WriteToArchive(CJArchiveFm* ar)
     // count) but then wrote that many BYTES, truncating names with DBCS characters; the byte length is
     // written (the same value for single-byte names).
     DWORD len = (DWORD)strlen(name);
-    ar->Write((const char*)&len, sizeof(len));
+    ar->WriteRaw(&len, sizeof(len));
     ar->Write(name, len);
 
     ar->WriteValue((DWORD)m_mods.size());

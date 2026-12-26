@@ -68,9 +68,9 @@ void* CNIFVideoOptionSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6F6E60): the dword at record+0x0C (0xEEB164).
-int CNIFVideoOptionSlot::GetClassMetadataValue()
+INT_PTR CNIFVideoOptionSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFVideoOptionSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFVideoOptionSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x6F6BD0)

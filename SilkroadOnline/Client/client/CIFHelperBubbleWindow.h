@@ -26,7 +26,7 @@ public:
     // slot 0 (0x776970): the CIFHelperBubbleWindow runtime-class record (0xEEBFDC).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x776B10): the record's +0x0C dword (0xEEBFE8, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x776980 (scalar deleting 0x776B90 frees through MemCacheFree).
     virtual ~CIFHelperBubbleWindow();
     // slot 10 (0x776EA0): build the layout, set up the text box and the marks, the tooltip frame

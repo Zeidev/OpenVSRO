@@ -34,7 +34,7 @@ public:
     // slot 0 (0x65E8C0): the CIFExtQuickSlot runtime-class record (0xEE9A28).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x65E930): the record's +0x0C dword (0xEE9A34, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x65EAD0 (saves the options; scalar deleting 0x65EAF0 frees through
     // MemCacheFree).
     virtual ~CIFExtQuickSlot();

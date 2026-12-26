@@ -85,7 +85,7 @@ public:
     // slot 0 (0x848F00): return the CGame runtime-class record (0x00EED7E0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x848F10): return the record's +0x0C dword (0x00EED7EC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x848F20 (scalar deleting thunk 0x849650): delete the string
     // checker, hide the window, shut the async loaders down, then the member destructors.
     virtual ~CGame();

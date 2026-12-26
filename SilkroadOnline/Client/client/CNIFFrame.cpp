@@ -48,9 +48,9 @@ void* CNIFFrame::GetClassMetadataAddress()
 }
 
 // slot 1 (0x473560): the dword at record+0x0C (0x115DF34).
-int CNIFFrame::GetClassMetadataValue()
+INT_PTR CNIFFrame::GetClassMetadataValue()
 {
-    return (int)g_CNIFFrameRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFFrameRuntimeClass.pParent;
 }
 
 // slot 10 (0x473670): the inlined CNIFTileWnd::OnCreate body, run twice (harmless redundancy).

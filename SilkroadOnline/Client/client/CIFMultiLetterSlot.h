@@ -26,7 +26,7 @@ public:
     // slot 0 (0x712120): the CIFMultiLetterSlot runtime-class record (0xEEB488).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x712140): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x712150 (scalar deleting 0x712220 frees through MemCacheFree).
     virtual ~CIFMultiLetterSlot();
     // slot 3 (0x712030): the message map 0xDB130C.

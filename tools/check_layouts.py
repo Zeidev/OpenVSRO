@@ -24,7 +24,7 @@ import check_packets  # noqa: E402
 
 # Structures that carry a pointer of the sending process which nobody reads (the originals send
 # them like that). Their pointer is a 4-byte slot in every build, see BSLib\WirePtr.h.
-POINTERS_ALLOWED = set()
+POINTERS_ALLOWED = {'SERVER_BODY', 'CERT_SHARD', 'CERT_FARM_CONTENT'}
 
 SIMPLE = {0x10: ('i', 1), 0x20: ('u', 1), 0x68: ('i', 1), 0x69: ('u', 1), 0x70: ('i', 1),
           0x7c: ('u', 1), 0x30: ('b', 1), 0x11: ('i', 2), 0x21: ('u', 2), 0x71: ('u', 2),
@@ -219,6 +219,10 @@ def main():
             la, lb = sorted(la), sorted(lb)
             if sa != sb:
                 errors.add('%s (%s): %d and %d bytes' % (name, pdb, sa, sb))
+            if name in POINTERS_ALLOWED:
+                # (checked for the same offset and 4 bytes: u4 is the handle of the x64 build)
+                la, lb = ([(o, 'u' if k == 'pointer' and n == 4 else k, n) for o, k, n in x]
+                          for x in (la, lb))
             if la != lb:
                 first = next((p for p in zip(la, lb) if p[0] != p[1]), (la[-1:], lb[-1:]))
                 errors.add('%s (%s): the fields differ, first %s and %s' % ((name, pdb) + first))

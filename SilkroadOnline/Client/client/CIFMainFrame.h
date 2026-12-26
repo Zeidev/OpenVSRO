@@ -22,7 +22,7 @@ public:
     // slot 0 (0x816F50): the CIFMainFrame runtime-class record (0xEECB54).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x817260): the record's +0x0C dword (0xEECB60, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x816F60 (scalar deleting 0x8172E0 frees through MemCacheFree).
     virtual ~CIFMainFrame();
     // slot 3 (0x816F10): the CIFMainFrame message map (0xDD1ED0).

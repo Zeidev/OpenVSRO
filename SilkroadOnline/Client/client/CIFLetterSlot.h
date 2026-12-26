@@ -26,7 +26,7 @@ public:
     // slot 0 (0x711B20): the CIFLetterSlot runtime-class record (0xEEB468).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x711BF0): the record's +0x0C dword (0xEEB474, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x711B30 (scalar deleting 0x711C70 frees through MemCacheFree).
     virtual ~CIFLetterSlot();
     // slot 10 (0x711C90): the layout's children; the icon hidden, no letter. AL=1.

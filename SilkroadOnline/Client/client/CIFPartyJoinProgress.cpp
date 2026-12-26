@@ -81,9 +81,9 @@ void* CIFPartyJoinProgress::GetClassMetadataAddress()
 }
 
 // slot 1 (0x731F40): the dword at record+0x0C (0xEEB8B4).
-int CIFPartyJoinProgress::GetClassMetadataValue()
+INT_PTR CIFPartyJoinProgress::GetClassMetadataValue()
 {
-    return (int)g_CIFPartyJoinProgressRuntimeClass.pParent;
+    return (INT_PTR)g_CIFPartyJoinProgressRuntimeClass.pParent;
 }
 
 // slot 10 (0x7320E0)

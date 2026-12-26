@@ -13,5 +13,5 @@ void AnimationTrack::ReadFromArchive(CJArchiveFm& ar)
     STransform7 identity = { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
     vecKeys.resize(nKeys, identity);
     if (nKeys > 0)
-        ar.Read(reinterpret_cast<char*>(&vecKeys[0]), 28 * nKeys);
+        ar.ReadRaw(&vecKeys[0], 28 * nKeys);
 }

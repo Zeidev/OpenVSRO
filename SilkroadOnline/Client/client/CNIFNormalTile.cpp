@@ -57,9 +57,9 @@ void* CNIFNormalTile::GetClassMetadataAddress()
 }
 
 // slot 1 (0x49BE70): the dword at record+0x0C (0x115E334).
-int CNIFNormalTile::GetClassMetadataValue()
+INT_PTR CNIFNormalTile::GetClassMetadataValue()
 {
-    return (int)g_CNIFNormalTileRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFNormalTileRuntimeClass.pParent;
 }
 
 // Part of 0x49BF80.

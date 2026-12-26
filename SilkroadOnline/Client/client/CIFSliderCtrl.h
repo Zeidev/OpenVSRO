@@ -28,7 +28,7 @@ public:
     // slot 0 (0x659BD0): the CIFSliderCtrl runtime-class record (0xEE9948).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x659BF0): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x659C00 (scalar deleting 0x659CD0 frees through MemCacheFree).
     virtual ~CIFSliderCtrl();
     // slot 3 (0x659550): the CIFSliderCtrl message map (0xD9F640).

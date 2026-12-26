@@ -77,7 +77,7 @@ public:
     // slot 0 (0x7B4B00): the CIFPlayerMiniInfo runtime-class record (0xEEC248).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7B54B0): the record's +0x0C dword (0xEEC254, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7B5530 (scalar deleting 0x7B6080 frees through MemCacheFree).
     virtual ~CIFPlayerMiniInfo();
     // slot 3 (0x7B49F0): the message map 0xDBD474.

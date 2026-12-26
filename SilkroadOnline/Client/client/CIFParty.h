@@ -63,7 +63,7 @@ public:
     // slot 0 (0x6D5950): the CIFParty runtime-class record (0xEEADD0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x6D5B30): the record's +0x0C dword (0xEEADDC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x6D6560 (scalar deleting 0x6D6FA0 frees through MemCacheFree): the
     // shared face picture is released.
     virtual ~CIFParty();

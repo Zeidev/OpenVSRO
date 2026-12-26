@@ -54,9 +54,9 @@ void* CNIFGoldSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x602950): the dword at record+0x0C (0xEE9244).
-int CNIFGoldSlot::GetClassMetadataValue()
+INT_PTR CNIFGoldSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFGoldSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFGoldSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x602440)

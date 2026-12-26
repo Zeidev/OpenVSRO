@@ -80,7 +80,7 @@ public:
     // slot 0 (0x86CEF0): return the CPSTitle runtime-class record (0x00EEDBC4).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x86CF00): return the record's +0x0C dword (0x00EEDBD0, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor body 0x86CD60; scalar deleting thunk 0x86D050 is compiler-emitted and
     // frees through MemCacheFree.
     virtual ~CPSTitle();

@@ -159,7 +159,7 @@ int CDungeonObj::LoadArchive(CJArchiveFm& ar, const SDunFileHeader* header)
     ar.Flush();
     ar.m_pFileManager->Seek(ar.m_hFile, (LONG)header->offBounds, FILE_BEGIN);
     ar.ReadValue(m_word178);
-    ar.Read((char*)&m_bounds, sizeof(m_bounds));   // 24 bytes
+    ar.ReadRaw(&m_bounds, sizeof(m_bounds));   // 24 bytes
     ar.ReadValue(m_field04);
 
     // --- block section ---
@@ -214,7 +214,7 @@ int CDungeonObj::LoadArchive(CJArchiveFm& ar, const SDunFileHeader* header)
             if (cnt > 0)
             {
                 indices.resize(cnt);
-                ar.Read((char*)&indices[0], 4 * cnt);
+                ar.ReadRaw(&indices[0], 4 * cnt);
             }
             m_cellGrid.m_mapCell.insert(std::make_pair(key, indices));
         }

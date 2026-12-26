@@ -42,7 +42,7 @@ public:
     // slot 0 (0x7D9300): the CIFNewItemMallConfirmSlot runtime-class record (0xEEC608).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7D9380): the record's +0x0C dword (0xEEC614, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7D9310 (scalar deleting 0x7D9400 frees through MemCacheFree).
     virtual ~CIFNewItemMallConfirmSlot();
     // slot 3 (0x7D92C0): the message map 0xDCC208.

@@ -23,7 +23,7 @@ public:
     // slot 0 (0x74D410): the CIFJobRankSlot runtime-class record (0xEEBA74).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x74D4F0): the record's +0x0C dword (0xEEBA80, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x74D420 (scalar deleting 0x74D570 frees through MemCacheFree).
     virtual ~CIFJobRankSlot();
     // slot 10 (0x74D720): CIFBarWnd's, then the layout's children. AL=1.

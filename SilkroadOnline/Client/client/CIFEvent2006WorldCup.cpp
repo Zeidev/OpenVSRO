@@ -87,9 +87,9 @@ void* CIFEvent2006WorldCup::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7F7700): the dword at record+0x0C (0xEEC894).
-int CIFEvent2006WorldCup::GetClassMetadataValue()
+INT_PTR CIFEvent2006WorldCup::GetClassMetadataValue()
 {
-    return (int)g_CIFEvent2006WorldCupRuntimeClass.pParent;
+    return (INT_PTR)g_CIFEvent2006WorldCupRuntimeClass.pParent;
 }
 
 // slot 43 (0x7F6C50)

@@ -112,9 +112,9 @@ void* CICScriptObj::GetClassMetadataAddress()
 }
 
 // 0x9E45C0 (slot 1)
-int CICScriptObj::GetClassMetadataValue()
+INT_PTR CICScriptObj::GetClassMetadataValue()
 {
-    return (int)g_CICScriptObjRuntimeClass.pParent;
+    return (INT_PTR)g_CICScriptObjRuntimeClass.pParent;
 }
 
 // --- slots ---------------------------------------------------------------------------------------------

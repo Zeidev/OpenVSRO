@@ -30,7 +30,7 @@ public:
     // slot 0 (0x7A93D0): the CIFChatOptionBoard runtime-class record (0xEEC128).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7A9470): the record's +0x0C dword (0xEEC134, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7A93E0 (scalar deleting 0x7A94F0 frees through MemCacheFree).
     virtual ~CIFChatOptionBoard();
     // slot 3 (0x7A93A0): the message map 0xDBB584.

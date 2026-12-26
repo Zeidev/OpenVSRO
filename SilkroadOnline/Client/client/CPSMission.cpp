@@ -231,9 +231,9 @@ void* CPSMission::GetClassMetadataAddress()
 }
 
 // slot 1 (0x84B250): the dword at record+0x0C (0x00EED880).
-int CPSMission::GetClassMetadataValue()
+INT_PTR CPSMission::GetClassMetadataValue()
 {
-    return (int)g_CPSMissionRuntimeClass.pParent;
+    return (INT_PTR)g_CPSMissionRuntimeClass.pParent;
 }
 
 // slot 5 (0x84AC30)

@@ -58,9 +58,9 @@ void* CIFItemMallAlchemy::GetClassMetadataAddress()
 }
 
 // slot 1 (0x7C6900): the dword at record+0x0C (0xEEC394).
-int CIFItemMallAlchemy::GetClassMetadataValue()
+INT_PTR CIFItemMallAlchemy::GetClassMetadataValue()
 {
-    return (int)g_CIFItemMallAlchemyRuntimeClass.pParent;
+    return (INT_PTR)g_CIFItemMallAlchemyRuntimeClass.pParent;
 }
 
 // slot 10 (0x7C6E60)

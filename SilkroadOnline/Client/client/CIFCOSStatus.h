@@ -37,7 +37,7 @@ public:
     // slot 0 (0x7A88D0): the CIFCOSStatus runtime-class record (0xEEC108).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7A8BA0): the record's +0x0C dword (0xEEC114, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7A88E0 (scalar deleting 0x7A8C20 frees through MemCacheFree).
     virtual ~CIFCOSStatus();
     // slot 3 (0x7A8870): the message map 0xDBB3C4.

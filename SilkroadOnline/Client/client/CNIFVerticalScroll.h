@@ -27,7 +27,7 @@ public:
     // slot 0 (0x478CD0): the CNIFVerticalScroll runtime-class record (0x115DF88).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x478CE0): the record's +0x0C dword (0x115DF94, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x478E20 (inlined into the scalar deleting 0x478DF0, which frees
     // through MemCacheFree).
     virtual ~CNIFVerticalScroll();

@@ -104,9 +104,9 @@ void* CNIFComboBox::GetClassMetadataAddress()
 }
 
 // slot 1 (0x4869D0): the dword at record+0x0C (0x115E13C).
-int CNIFComboBox::GetClassMetadataValue()
+INT_PTR CNIFComboBox::GetClassMetadataValue()
 {
-    return (int)g_CNIFComboBoxRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFComboBoxRuntimeClass.pParent;
 }
 
 // slot 3 (0x486A70)

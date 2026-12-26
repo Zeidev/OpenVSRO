@@ -26,7 +26,7 @@ public:
     // slot 0 (0x7B3C80): the CIFNotify runtime-class record (0xEEC208).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7B3D80): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7B3C90 (scalar deleting 0x7B3E00 frees through MemCacheFree).
     virtual ~CIFNotify();
     // slot 10 (0x7B3FE0): the layout, the text (control 0), the frame pieces (edges and the shared corner, orientation 0); inactive. (CIFStretchWnd::OnCreate is not called.) AL=1.

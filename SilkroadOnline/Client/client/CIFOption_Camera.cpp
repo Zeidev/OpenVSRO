@@ -64,9 +64,9 @@ void* CIFOption_Camera::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6EFC00): the dword at record+0x0C (0xEEB084).
-int CIFOption_Camera::GetClassMetadataValue()
+INT_PTR CIFOption_Camera::GetClassMetadataValue()
 {
-    return (int)g_CIFOption_CameraRuntimeClass.pParent;
+    return (INT_PTR)g_CIFOption_CameraRuntimeClass.pParent;
 }
 
 // slot 3 (0x6EF950)

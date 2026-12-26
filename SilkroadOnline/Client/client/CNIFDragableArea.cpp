@@ -56,9 +56,9 @@ void* CNIFDragableArea::GetClassMetadataAddress()
 }
 
 // slot 1 (0x482650): the dword at record+0x0C (0x115E0BC).
-int CNIFDragableArea::GetClassMetadataValue()
+INT_PTR CNIFDragableArea::GetClassMetadataValue()
 {
-    return (int)g_CNIFDragableAreaRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFDragableAreaRuntimeClass.pParent;
 }
 
 // slot 10 (0x482790)

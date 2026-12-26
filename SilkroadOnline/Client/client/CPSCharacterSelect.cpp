@@ -289,9 +289,9 @@ void* CPSCharacterSelect::GetClassMetadataAddress()
 }
 
 // slot 1 (0x860810): the dword at record+0x0C (0x00EED920).
-int CPSCharacterSelect::GetClassMetadataValue()
+INT_PTR CPSCharacterSelect::GetClassMetadataValue()
 {
-    return (int)g_CPSCharacterSelectRuntimeClass.pParent;
+    return (INT_PTR)g_CPSCharacterSelectRuntimeClass.pParent;
 }
 
 // slot 3 (0x854850)

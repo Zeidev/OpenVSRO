@@ -80,9 +80,9 @@ void* CNIFStallNetworkSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6CA770): the dword at record+0x0C (0xEEAD1C).
-int CNIFStallNetworkSlot::GetClassMetadataValue()
+INT_PTR CNIFStallNetworkSlot::GetClassMetadataValue()
 {
-    return (int)g_CNIFStallNetworkSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFStallNetworkSlotRuntimeClass.pParent;
 }
 
 // slot 3 (0x6CA5A0)

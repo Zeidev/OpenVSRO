@@ -23,7 +23,7 @@ public:
     // slot 0 (0x62CA80): the CIFConfirmbox runtime-class record (0xEE940C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x62CB40): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x62CA90 (scalar deleting 0x62CBC0 frees through MemCacheFree).
     virtual ~CIFConfirmbox();
     // slot 3 (0x62CA40): the CIFConfirmbox message map (0xD9A3F4).

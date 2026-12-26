@@ -228,9 +228,9 @@ void* CPSCharacterCreateChina::GetClassMetadataAddress()
 }
 
 // slot 1 (0x84E5E0): the dword at record+0x0C (0x00EED8C0).
-int CPSCharacterCreateChina::GetClassMetadataValue()
+INT_PTR CPSCharacterCreateChina::GetClassMetadataValue()
 {
-    return (int)g_CPSCharacterCreateChinaRuntimeClass.pParent;
+    return (INT_PTR)g_CPSCharacterCreateChinaRuntimeClass.pParent;
 }
 
 // slot 3 (0x84CE40)

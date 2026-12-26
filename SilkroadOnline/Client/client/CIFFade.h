@@ -22,7 +22,7 @@ public:
     // slot 0 (0x80C6E0): the CIFFade runtime-class record (0xEECA34).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x80C730): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x80C6F0 (scalar deleting 0x80C7B0 frees through MemCacheFree).
     virtual ~CIFFade();
     // slot 10 (0x80C710): the fill colour opaque black; accept. (CIFWnd::OnCreate is not called.)

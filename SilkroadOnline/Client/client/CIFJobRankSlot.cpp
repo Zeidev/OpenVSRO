@@ -54,9 +54,9 @@ void* CIFJobRankSlot::GetClassMetadataAddress()
 }
 
 // slot 1 (0x74D4F0): the dword at record+0x0C (0xEEBA80).
-int CIFJobRankSlot::GetClassMetadataValue()
+INT_PTR CIFJobRankSlot::GetClassMetadataValue()
 {
-    return (int)g_CIFJobRankSlotRuntimeClass.pParent;
+    return (INT_PTR)g_CIFJobRankSlotRuntimeClass.pParent;
 }
 
 // slot 10 (0x74D720)

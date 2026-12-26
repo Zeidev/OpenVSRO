@@ -56,9 +56,9 @@ void* CNIFAlchemySubWndType2::GetClassMetadataAddress()
 }
 
 // slot 1 (0x59E9E0): the dword at record+0x0C (0xEE8534).
-int CNIFAlchemySubWndType2::GetClassMetadataValue()
+INT_PTR CNIFAlchemySubWndType2::GetClassMetadataValue()
 {
-    return (int)g_CNIFAlchemySubWndType2RuntimeClass.pParent;
+    return (INT_PTR)g_CNIFAlchemySubWndType2RuntimeClass.pParent;
 }
 
 // slot 3 (0x5916C0)

@@ -145,9 +145,9 @@ void* CIFStall::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6BA320): the dword at record+0x0C (0xEEA814).
-int CIFStall::GetClassMetadataValue()
+INT_PTR CIFStall::GetClassMetadataValue()
 {
-    return (int)g_CIFStallRuntimeClass.pParent;
+    return (INT_PTR)g_CIFStallRuntimeClass.pParent;
 }
 
 // slot 3 (0x6B9660)

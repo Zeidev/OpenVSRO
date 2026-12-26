@@ -186,7 +186,7 @@ BOOL CMapLoader::LoadMapInfo(CJArchiveFm* pArchive)
     return pArchive->m_hFile != INVALID_HANDLE_VALUE
         && pArchive->TryReadValue(adwHeader)
         && pArchive->TryReadValue(m_MapInfo)
-        && pArchive->Read((char*)m_abRegionBit, sizeof(m_abRegionBit)) == sizeof(m_abRegionBit);
+        && pArchive->ReadRaw(m_abRegionBit, sizeof(m_abRegionBit)) == sizeof(m_abRegionBit);
 }
 
 BOOL CMapLoader::LoadObjectInfo(HANDLE hSrc)
@@ -450,7 +450,7 @@ BOOL CMapLoader::FindNvmObject(SNvmObjEntry* pOut, DWORD dwID)
         return FALSE;
     for (int i = 0; i < (int)wCount; ++i)
     {
-        if (ar.Read((char*)pOut, sizeof(SNvmObjEntry)) != sizeof(SNvmObjEntry))
+        if (ar.ReadRaw(pOut, sizeof(SNvmObjEntry)) != sizeof(SNvmObjEntry))
             return FALSE;
         if (pOut->wUID == LOWORD(dwID))
             return TRUE;

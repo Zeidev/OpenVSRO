@@ -26,7 +26,7 @@ public:
     // slot 0 (0x7D3420): the CIFItemMallTrunk runtime-class record (0xEEC548).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7D3480): the record's +0x0C dword (its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7D3430 (scalar deleting 0x7D3500 frees through MemCacheFree).
     virtual ~CIFItemMallTrunk();
     // slot 10 (0x7D3520): the layout with its inventory and storage pages; the inventory shown, the storage hidden. (CIFWnd::OnCreate is not called.) AL=1.

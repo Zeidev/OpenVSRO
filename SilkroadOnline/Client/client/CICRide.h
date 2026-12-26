@@ -16,7 +16,7 @@ public:
     // 0x9DAAF0 (slot 0): the runtime-class record 0x00EF1B98. No object access.
     virtual void* GetClassMetadataAddress();
     // 0x9DAB30 (slot 1): the class id dword 0x00EF1BA4. No object access.
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // 0x9DAB00; scalar deleting dtor 0x9DABB0 (slot 2, frees via MemCacheFree 0xB96130).
     virtual ~CICRide();
 

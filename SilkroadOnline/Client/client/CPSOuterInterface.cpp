@@ -93,9 +93,9 @@ void* CPSOuterInterface::GetClassMetadataAddress()
 }
 
 // slot 1 (0x862990): the dword at record+0x0C (0x00EED960).
-int CPSOuterInterface::GetClassMetadataValue()
+INT_PTR CPSOuterInterface::GetClassMetadataValue()
 {
-    return (int)g_CPSOuterInterfaceRuntimeClass.pParent;
+    return (INT_PTR)g_CPSOuterInterfaceRuntimeClass.pParent;
 }
 
 CIFTextBox* CPSOuterInterface::FindLogTextBox()

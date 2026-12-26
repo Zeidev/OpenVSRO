@@ -76,7 +76,7 @@ IEESaveArchive& operator<<(IEESaveArchive& archive, SEFRenderData& data)
 CJArchiveFm& operator>>(CJArchiveFm& archive, SEFRenderData& data)
 {
     data.Reset();
-    archive.Read(reinterpret_cast<char*>(&data.states), sizeof(data.states));
+    archive.ReadRaw(&data.states, sizeof(data.states));
     if (data.states.dwCullMode == 2)
         data.states.dwCullMode = 3;     // old files: CULL_NONE becomes CULL_CCW
 

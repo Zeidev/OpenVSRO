@@ -165,9 +165,9 @@ void* CNIFStretchWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x498D80): the dword at record+0x0C (0x115E2AC).
-int CNIFStretchWnd::GetClassMetadataValue()
+INT_PTR CNIFStretchWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFStretchWndRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFStretchWndRuntimeClass.pParent;
 }
 
 // slot 10 (0x49AEA0)

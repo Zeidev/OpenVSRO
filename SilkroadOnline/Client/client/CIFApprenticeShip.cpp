@@ -205,9 +205,9 @@ void* CIFApprenticeShip::GetClassMetadataAddress()
 }
 
 // slot 1 (0x6E8890): the dword at record+0x0C (0xEEAF64).
-int CIFApprenticeShip::GetClassMetadataValue()
+INT_PTR CIFApprenticeShip::GetClassMetadataValue()
 {
-    return (int)g_CIFApprenticeShipRuntimeClass.pParent;
+    return (INT_PTR)g_CIFApprenticeShipRuntimeClass.pParent;
 }
 
 // slot 3 (0x6E8680)

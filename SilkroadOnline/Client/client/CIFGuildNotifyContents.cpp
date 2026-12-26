@@ -69,9 +69,9 @@ void* CIFGuildNotifyContents::GetClassMetadataAddress()
 }
 
 // slot 1 (0x70B170): the dword at record+0x0C (0xEEB354).
-int CIFGuildNotifyContents::GetClassMetadataValue()
+INT_PTR CIFGuildNotifyContents::GetClassMetadataValue()
 {
-    return (int)g_CIFGuildNotifyContentsRuntimeClass.pParent;
+    return (INT_PTR)g_CIFGuildNotifyContentsRuntimeClass.pParent;
 }
 
 // slot 3 (0x70AFB0)

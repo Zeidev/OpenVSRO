@@ -21,7 +21,7 @@ public:
     // slot 0 (0x4F6C90): the CEScript runtime-class record (0xEE74A0).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x4F6CB0): the record's +0x0C dword (0xEE74AC, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x4F6B50 (scalar deleting 0x4F6DD0 frees through MemCacheFree): ClearObjects,
     // then the four containers and ~CGWnd.
     virtual ~CEScript();

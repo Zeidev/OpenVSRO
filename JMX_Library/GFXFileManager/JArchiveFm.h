@@ -44,6 +44,18 @@ public:
     // straight to the file (abort() when the file manager writes fewer) and the rest into the
     // buffer. eax: memcpy's destination (void here).
     void Write(const char* pSrc, UINT_PTR nSize);
+    // Read / Write of anything but characters (not in the original, where the callers cast to
+    // char*): the type stays visible to the file layout check (BSLib\WireCheck.h).
+    template <class T> UINT ReadRaw(T* pDst, UINT nSize)
+    {
+        BS_WIRE_TYPE(T);
+        return Read((char*)pDst, nSize);
+    }
+    template <class T> void WriteRaw(const T* pSrc, UINT_PTR nSize)
+    {
+        BS_WIRE_TYPE(T);
+        Write((const char*)pSrc, nSize);
+    }
     // sub_99ED70 (archive in eax): a DWORD length, then that many bytes skipped: in the buffer
     // when reading and they are all buffered, else Flush and a seek from the current position
     // (slot 38 of the file manager). The new read position or the seek's result.
@@ -86,6 +98,7 @@ public:
     template <class T>
     bool TryReadValue(T& value)
     {
+        BS_WIRE_TYPE(T);
         if (!EnsureBuffered(sizeof(T)))
             return false;
         memcpy(&value, m_pCur, sizeof(T));

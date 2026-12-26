@@ -380,9 +380,9 @@ void* CIDecoSkill::GetClassMetadataAddress()
 }
 
 // 0xA53FB0 (slot 1)
-int CIDecoSkill::GetClassMetadataValue()
+INT_PTR CIDecoSkill::GetClassMetadataValue()
 {
-    return (int)g_CIDecoSkillRuntimeClass.pParent;
+    return (INT_PTR)g_CIDecoSkillRuntimeClass.pParent;
 }
 
 // 0xA51100 (slot 5)

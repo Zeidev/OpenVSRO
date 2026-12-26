@@ -73,9 +73,9 @@ void* CNIFBattleArenaScoreWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x584FA0): the dword at record+0x0C (0xEE813C).
-int CNIFBattleArenaScoreWnd::GetClassMetadataValue()
+INT_PTR CNIFBattleArenaScoreWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFBattleArenaScoreWndRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFBattleArenaScoreWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x584E00)

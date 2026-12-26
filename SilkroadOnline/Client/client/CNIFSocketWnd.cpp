@@ -168,9 +168,9 @@ void* CNIFSocketWnd::GetClassMetadataAddress()
 }
 
 // slot 1 (0x592040): the dword at record+0x0C (0xEE8594).
-int CNIFSocketWnd::GetClassMetadataValue()
+INT_PTR CNIFSocketWnd::GetClassMetadataValue()
 {
-    return (int)g_CNIFSocketWndRuntimeClass.pParent;
+    return (INT_PTR)g_CNIFSocketWndRuntimeClass.pParent;
 }
 
 // slot 3 (0x591820)

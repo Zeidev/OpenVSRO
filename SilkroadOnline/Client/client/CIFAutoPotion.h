@@ -55,7 +55,7 @@ public:
     // slot 0 (0x741380): the CIFAutoPotion runtime-class record (0xEEB96C).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7417E0): the record's +0x0C dword (0xEEB978, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x741390 (scalar deleting 0x741860 frees through MemCacheFree).
     virtual ~CIFAutoPotion();
     // slot 3 (0x741310): the CIFAutoPotion message map (0xDB441C).

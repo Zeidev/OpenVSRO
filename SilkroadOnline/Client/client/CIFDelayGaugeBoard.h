@@ -26,7 +26,7 @@ public:
     // slot 0 (0x7B0B90): the CIFDelayGaugeBoard runtime-class record (0xEEC1A8).
     virtual void* GetClassMetadataAddress();
     // slot 1 (0x7B0BB0): the record's +0x0C dword (0xEEC1B4, its base-class link).
-    virtual int GetClassMetadataValue();
+    virtual INT_PTR GetClassMetadataValue();
     // slot 2: real destructor 0x7B0B40 (scalar deleting 0x7B0C20 frees through MemCacheFree).
     virtual ~CIFDelayGaugeBoard();
     // slot 10 (0x7B0760): nothing to build (the gauges are created per delay). AL=1.
